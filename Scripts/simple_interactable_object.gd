@@ -1,14 +1,15 @@
 class_name SimpleInteractableObject extends Node
 
 @onready var interaction_label: Label = $Label
-@export var interaction_text: String = ""
+@export var text_interaction_start: String = ""
+@export var text_interaction_exit: String = ""
 @export var interaction_animation_name: String = ""
 @export var visual_node: Node2D
 
 @export_group("Player Interaction with Object")
 @export var freeze_player: bool = false
 @export var hide_player: bool = false
-@export_enum("Animation Finished", "Interaction Input") var end_interaction: String
+@export_enum("Animation Finished", "Input") var interactions_ends_on: String
 
 var is_interactable: bool = true
 var is_busy: bool = false
@@ -16,7 +17,7 @@ var is_busy: bool = false
 func _ready() -> void:
 	visual_node.frame = 0
 	interaction_label.hide()
-	interaction_label.text = "Press [F] " + interaction_text #TODO #7
+	interaction_label.text = "Press [F] " + text_interaction_start #TODO #7
 
 func play_animation(animation_name: String):
 	if visual_node is AnimatedSprite2D:
@@ -38,9 +39,10 @@ func exit_interaction(player: CharacterBody2D):
 	if freeze_player:
 		player.set_physics_process(true)
 	is_busy = false
+	interaction_label.text = "Press [F] " + text_interaction_start
 
 func interact(player: CharacterBody2D):
-	if is_busy and end_interaction == "Interaction Input":
+	if is_busy and  interactions_ends_on == "Input":
 		if visual_node is AnimatedSprite2D:
 			visual_node.stop()
 		exit_interaction(player)
@@ -51,10 +53,12 @@ func interact(player: CharacterBody2D):
 		start_interaction(player)
 		play_animation(interaction_animation_name)
 		
-		if end_interaction == "Animation Finished":
+		if interactions_ends_on == "Animation Finished":
 			if visual_node is AnimatedSprite2D:
 				await visual_node.animation_finished
 				exit_interaction(player)
+		elif interactions_ends_on == "Input":
+			interaction_label.text = "Press [F] " + text_interaction_exit
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if body.name == "Player":

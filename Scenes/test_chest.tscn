@@ -87,8 +87,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="TestChest" unique_id=901439738 instance=ExtResource("1_3yari")]
+[node name="TestChest" unique_id=901439738 node_paths=PackedStringArray("visual_node") instance=ExtResource("1_3yari")]
 script = ExtResource("2_ndsx7")
+text_interaction_start = "to open chest"
+text_interaction_exit = "to close chest"
+interaction_animation_name = "chest_opens"
+visual_node = NodePath("AnimatedSprite2D")
+freeze_player = true
+interactions_ends_on = "Animation Finished"
 
 [node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(621885858) index="0" unique_id=261024482]
 shape = SubResource("CircleShape2D_qjadi")
