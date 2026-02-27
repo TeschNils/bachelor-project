@@ -29,6 +29,8 @@ func start_interaction(player: CharacterBody2D):
 		player.set_physics_process(false)
 	if hide_player:
 		player.hide()
+	var player_animation = player.get_node("AnimatedSprite2D")
+	player_animation.play("idle_" + player.current_direction)
 	
 func exit_interaction(player: CharacterBody2D):
 	if hide_player:

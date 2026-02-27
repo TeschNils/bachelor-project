@@ -19,8 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://cios17ghrxbf" path="res://Assets/Character/Idle/idle_W.png" id="9_bi64h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
-radius = 8.0
-height = 24.0
+radius = 7.6923075
+height = 15.384615
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cg4bv"]
 atlas = ExtResource("2_tx1dd")
@@ -3133,7 +3133,7 @@ animations = [{
 script = ExtResource("8_h4iuc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
-position = Vector2(0, -9.42)
+position = Vector2(0, -5.9604645e-08)
 scale = Vector2(0.91, 0.91)
 shape = SubResource("CapsuleShape2D_fd4e3")
 
