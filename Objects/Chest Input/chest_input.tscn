@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b5joqx1ybyxao"]
+
+[ext_resource type="Script" uid="uid://dyl7w6cwwhp7k" path="res://Objects/Chest Input/chest_input.gd" id="1_iv8r8"]
+[ext_resource type="PackedScene" uid="uid://ofkx58rx5ajk" path="res://Interactables/Input/interactable_input.tscn" id="2_rvfp0"]
+[ext_resource type="PackedScene" uid="uid://d1yieemsbil8k" path="res://Controller/LabelController/label_controller.tscn" id="3_tmn1k"]
+[ext_resource type="PackedScene" uid="uid://chdadx2hgpwlu" path="res://Controller/AnimationController/animation_controller.tscn" id="4_iv8r8"]
+[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="5_gd3sm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv8r8"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvfp0"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqqb3"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndsx7"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjadi"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsaya"]
+atlas = ExtResource("5_gd3sm")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ys3qy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iv8r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvfp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqqb3")
+}],
+"loop": false,
+"name": &"end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndsx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjadi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsaya")
+}],
+"loop": false,
+"name": &"start",
+"speed": 5.0
+}]
+
+[node name="Chest Input" type="Node2D" unique_id=901439738 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_iv8r8")
+interactable = NodePath("InteractableInput")
+
+[node name="InteractableInput" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "label_controller") instance=ExtResource("2_rvfp0")]
+animation_controller = NodePath("../AnimationController")
+label_controller = NodePath("../LabelController")
+
+[node name="LabelController" parent="." unique_id=204795639 node_paths=PackedStringArray("label") instance=ExtResource("3_tmn1k")]
+label = NodePath("../Label")
+text_to_start_interaction = "to open chest"
+text_to_end_interaction = "to close chest"
+
+[node name="AnimationController" parent="." unique_id=1856126183 node_paths=PackedStringArray("sprite") instance=ExtResource("4_iv8r8")]
+sprite = NodePath("../AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1924378302]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ys3qy")
+animation = &"start"
+
+[node name="Label" type="Label" parent="." unique_id=2076462602]
+offset_right = 40.0
+offset_bottom = 23.0

@@ -14,9 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://c8bhcqp4myfx8" path="res://Assets/Character/Walk/walk_cycle_SE.png" id="6_ukyrk"]
 [ext_resource type="Texture2D" uid="uid://bw330iroliuhx" path="res://Assets/Character/Walk/walk_cycle_SW.png" id="7_7dp3o"]
 [ext_resource type="Texture2D" uid="uid://cjo45v20rfqq1" path="res://Assets/Character/Idle/idle_SE.png" id="7_olqyp"]
-[ext_resource type="Script" uid="uid://cuntdvxwinrbs" path="res://Scripts/player.gd" id="8_h4iuc"]
+[ext_resource type="Script" uid="uid://cuntdvxwinrbs" path="res://Player/player.gd" id="8_h4iuc"]
 [ext_resource type="Texture2D" uid="uid://dbnrokg620c1c" path="res://Assets/Character/Idle/idle_SW.png" id="8_wpjfl"]
 [ext_resource type="Texture2D" uid="uid://cios17ghrxbf" path="res://Assets/Character/Idle/idle_W.png" id="9_bi64h"]
+[ext_resource type="PackedScene" uid="uid://b1t7h7fjn2t4l" path="res://Controller/InputController/input_controller.tscn" id="18_igrcy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
 radius = 7.6923075
@@ -3141,3 +3142,5 @@ shape = SubResource("CapsuleShape2D_fd4e3")
 scale = Vector2(0.045479354, 0.045479354)
 sprite_frames = SubResource("SpriteFrames_clpr6")
 animation = &"idle_north_east"
+
+[node name="InputController" parent="." unique_id=855670420 instance=ExtResource("18_igrcy")]

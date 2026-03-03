@@ -7,14 +7,10 @@ var current_interactable = null
 func _ready() -> void:
 	$AnimatedSprite2D.play("idle_north")
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and current_interactable != null:
-		current_interactable.interact(self)
-
 func _physics_process(delta: float) -> void:
 	player_movement(delta)
 
-func player_movement(delta: float) -> void:
+func player_movement(_delta: float) -> void:
 	if Input.is_action_pressed("walk_north"):
 		current_direction = "north_east"
 		velocity.x = speed * 0.707
