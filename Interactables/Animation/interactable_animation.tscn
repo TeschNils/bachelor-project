@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://v2c0kwu4c56q"]
+
+[ext_resource type="Script" uid="uid://d1axqu2ya5ayt" path="res://Interactables/Animation/interactable_animation.gd" id="1_1mkv1"]
+[ext_resource type="Resource" uid="uid://b026bydjqnecd" path="res://Resource/InteractionManager/interaction_manager.tres" id="2_jvk2m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qjadi"]
+radius = 19.026299
+
+[node name="InteractableAnimation" type="Area2D" unique_id=2063768346]
+script = ExtResource("1_1mkv1")
+interaction_manager = ExtResource("2_jvk2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769369220]
+shape = SubResource("CircleShape2D_qjadi")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

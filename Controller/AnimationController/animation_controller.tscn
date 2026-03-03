@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chdadx2hgpwlu"]
+
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="1_rvsd4"]
+
+[node name="AnimationController" type="Node" unique_id=1856126183]
+script = ExtResource("1_rvsd4")
