@@ -83,5 +83,5 @@ sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
 
 [node name="Label" type="Label" parent="." unique_id=2076462602]
-offset_right = 40.0
+offset_right = 1.0
 offset_bottom = 23.0
