@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://gga12xuvf463"]
+
+[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operactional_costs_controller.gd" id="1_dija6"]
+
+[node name="OperationalCostsController" type="Node" unique_id=588749460]
+script = ExtResource("1_dija6")
