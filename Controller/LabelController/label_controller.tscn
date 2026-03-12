@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://d1yieemsbil8k"]
-
-[ext_resource type="Script" uid="uid://nrqkbbrwvm3l" path="res://Controller/LabelController/label_controller.gd" id="1_bu2ln"]
-
-[node name="LabelController" type="Node" unique_id=204795639]
-script = ExtResource("1_bu2ln")
