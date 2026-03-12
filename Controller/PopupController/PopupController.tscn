@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://becdmaun4g0fi"]
+
+[ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="1_wodob"]
+
+[node name="PopupController" type="Node" unique_id=1292621343]
+script = ExtResource("1_wodob")
