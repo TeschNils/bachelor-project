@@ -3,7 +3,8 @@ class_name Interactable extends Area2D
 @export_group("Controller")
 @export var interaction_manager: InteractionManager
 @export var animation_controller: AnimationController
-@export var label_controller: LabelController
+@export var popup_controller: PopupController
+@export var operactional_costs_controller: OperationalCostsController
 
 @export_group("Player Behavior")
 @export var freeze_player: bool = false
@@ -32,9 +33,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		interaction_manager.register(self)
 	if is_interactable:
-		label_controller.show_label()
+		popup_controller.show_popup()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		interaction_manager.unregister()
-	label_controller.hide_label()
+	popup_controller.hide_popup()
