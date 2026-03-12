@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="2_oialy"]
 [ext_resource type="PackedScene" uid="uid://v2c0kwu4c56q" path="res://Interactables/Animation/interactable_animation.tscn" id="2_qjadi"]
 [ext_resource type="PackedScene" uid="uid://chdadx2hgpwlu" path="res://Controller/AnimationController/animation_controller.tscn" id="4_eebte"]
-[ext_resource type="PackedScene" uid="uid://d1yieemsbil8k" path="res://Controller/LabelController/label_controller.tscn" id="5_xsaya"]
+[ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="5_i4u37"]
+[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operactional_costs_controller.gd" id="6_hqv2b"]
+[ext_resource type="PackedScene" path="res://UI/Object PopUp.tscn" id="6_nre8e"]
+[ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="7_i4u37"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndsx7"]
 atlas = ExtResource("2_oialy")
@@ -57,14 +60,15 @@ animations = [{
 script = ExtResource("2_ndsx7")
 interactable = NodePath("InteractableAnimation")
 
-[node name="InteractableAnimation" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "label_controller") instance=ExtResource("2_qjadi")]
+[node name="InteractableAnimation" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "popup_controller", "operactional_costs_controller") instance=ExtResource("2_qjadi")]
 animation_controller = NodePath("../AnimationController")
-label_controller = NodePath("../LabelController")
-
-[node name="LabelController" parent="." unique_id=204795639 node_paths=PackedStringArray("label") instance=ExtResource("5_xsaya")]
-label = NodePath("../Label")
-text_to_start_interaction = "to open chest"
-text_to_end_interaction = "to close chest"
+popup_controller = NodePath("../PopupController")
+operactional_costs_controller = NodePath("../OperationalCostsController")
+object_name = "Chest Animation"
+object_description = "Test"
+object_energy = 100
+object_water = 200
+text_to_start_interaction = "Open Chest"
 
 [node name="AnimationController" parent="." unique_id=1856126183 node_paths=PackedStringArray("sprite") instance=ExtResource("4_eebte")]
 sprite = NodePath("../AnimatedSprite2D")
@@ -74,6 +78,26 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
 
-[node name="Label" type="Label" parent="." unique_id=2076462602]
-offset_right = 1.0
-offset_bottom = 23.0
+[node name="PopupController" type="Node" parent="." unique_id=671249908 node_paths=PackedStringArray("popup")]
+script = ExtResource("5_i4u37")
+popup = NodePath("../PopUp")
+metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
+
+[node name="OperationalCostsController" type="Node" parent="." unique_id=1614216411 node_paths=PackedStringArray("oc_label")]
+script = ExtResource("6_hqv2b")
+oc_label = NodePath("../OperationalCostsLabel")
+metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
+
+[node name="PopUp" parent="." unique_id=1027475333 instance=ExtResource("6_nre8e")]
+offset_left = 11.999999
+offset_top = -33.999996
+offset_right = 311.0
+offset_bottom = 308.0
+scale = Vector2(0.2, 0.2)
+
+[node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("7_i4u37")]
+offset_left = -16.999998
+offset_top = -17.999998
+offset_right = 124.0
+offset_bottom = 21.000002
+scale = Vector2(0.2, 0.2)

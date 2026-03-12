@@ -9,6 +9,7 @@ func _ready() -> void:
 func open():
 	interactable.start_visual_interaction()
 	interactable.animation_controller.play_start()
+	interactable.calculate_operational_costs()
 	
 func close():
 	interactable.animation_controller.play_end()

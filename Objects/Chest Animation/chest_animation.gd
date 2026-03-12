@@ -8,5 +8,6 @@ func _ready() -> void:
 func open():
 	interactable.start_visual_interaction()
 	interactable.animation_controller.play_start()
-	await interactable.animation_controller.wait_on_finished()
+	interactable.calculate_operational_costs()
+	await interactable.animation_controller.wait_on_finished() #Animation muss lang genug sein, um max Verbrauch anzuzeigen
 	interactable.end_visual_interaction()
