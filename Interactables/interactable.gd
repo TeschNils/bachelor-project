@@ -10,10 +10,23 @@ class_name Interactable extends Area2D
 @export var freeze_player: bool = false
 @export var hide_player: bool = false
 
+@export_group("PopUp")
+@export var object_name: String
+@export var object_description: String
+@export_range(0, 1000, 1, "or_greater") var object_energy: int = 0
+@export_range(0, 1000, 1, "or_greater") var object_water: int = 0
+@export var text_to_start_interaction: String
+@export var text_to_end_interaction: String
+@export var calculation_timer: float = 0.2
+
 var is_interactable: bool = true
 var is_busy: bool = false
 
 signal player_interaction_started
+
+func _ready() -> void:
+	if popup_controller != null:
+		popup_controller.popup_text_requested.connect(_set_popup_labels)
 
 func disable_interaction():
 	is_interactable = false
@@ -28,6 +41,9 @@ func start_visual_interaction():
 func end_visual_interaction():
 	interaction_manager.player_end_interaction_requested.emit()
 	is_busy = false
+	
+func _set_popup_labels():
+	popup_controller.set_popup_labels(object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
