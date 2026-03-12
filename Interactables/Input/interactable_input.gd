@@ -1,4 +1,4 @@
-extends Interactable
+class_name InteractableInput extends Interactable
 
 signal player_interaction_ended
 

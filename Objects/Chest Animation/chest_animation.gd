@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var interactable: Interactable
+@export var interactable: InteractableAnimation
 
 func _ready() -> void:
 	interactable.player_interaction_started.connect(open)

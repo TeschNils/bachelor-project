@@ -5,4 +5,4 @@
 
 [node name="InputController" type="Node" unique_id=855670420]
 script = ExtResource("1_yxke6")
-interactionManager = ExtResource("2_dshox")
+interaction_manager = ExtResource("2_dshox")

@@ -1,7 +1,7 @@
 class_name InputController extends Node
 
-@export var interactionManager: InteractionManager
+@export var interaction_manager: InteractionManager
 
 func _input(event):
 	if event.is_action_pressed("interact"):
-		interactionManager.interact()
+		interaction_manager.interact()

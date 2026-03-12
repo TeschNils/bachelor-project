@@ -1,4 +1,4 @@
-extends Interactable
+class_name InteractableAnimation extends Interactable
 
 func start_visual_interaction():
 	label_controller.hide_label()
