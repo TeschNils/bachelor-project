@@ -13,13 +13,6 @@ signal popup_text_requested
 func _ready() -> void:
 	popup.hide()
 	popup_text_requested.emit()
-	
-#func _assign_nodes_to_var():
-	#object_name 
-	#object_description 
-	#object_energy 
-	#object_water 
-	#object_button 
 
 func set_popup_labels(object: String, description: String, energy: String, water: String, button: String):
 	object_name.text = object

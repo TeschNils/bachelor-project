@@ -11,20 +11,21 @@ func end_visual_interaction():
 
 func calculate_operational_costs():
 	if object_energy > 0 or object_water > 0:
-		operactional_costs_controller.show_oc_label()
-		var energy: int = 0
-		var water: int = 0
-		var timer = Timer.new()
-		add_child(timer)
-		while energy != object_energy or water != object_water:
-			if energy != object_energy:
-				energy += 1
-			if water != object_water:
-				water += 1
-			timer.start(calculation_timer)
-			await timer.timeout
-			operactional_costs_controller.set_operational_costs_text(str(energy), str(water))
-		timer.queue_free()
+		operational_costs_controller.show_oc_label()
+		var tween = create_tween()
+		var duration = animation_controller.get_animation_duration()
+		
+		tween.tween_method(
+			func(progress: float):
+				var current_energy = int(lerp(0.0, float(object_energy), progress))
+				var current_water = int(lerp(0.0, float(object_water), progress))
+				operational_costs_controller.set_operational_costs_text(str(current_energy),str(current_water)),
+			0.0,
+			1.0,
+			duration
+		)
+		await tween.finished
 		interaction_manager.update_operational_costs_requested.emit(str(object_energy), str(object_water))
-		operactional_costs_controller.hide_oc_label()
-		operactional_costs_controller.reset_oc_label()
+		await get_tree().create_timer(0.5).timeout
+		operational_costs_controller.hide_oc_label()
+		operational_costs_controller.reset_oc_label()

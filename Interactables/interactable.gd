@@ -4,7 +4,7 @@ class_name Interactable extends Area2D
 @export var interaction_manager: InteractionManager
 @export var animation_controller: AnimationController
 @export var popup_controller: PopupController
-@export var operactional_costs_controller: OperationalCostsController
+@export var operational_costs_controller: OperationalCostsController
 
 @export_group("Player Behavior")
 @export var freeze_player: bool = false
@@ -17,7 +17,6 @@ class_name Interactable extends Area2D
 @export_range(0, 1000, 1, "or_greater") var object_water: int = 0
 @export var text_to_start_interaction: String
 @export var text_to_end_interaction: String
-@export var calculation_timer: float = 0.2
 
 var is_interactable: bool = true
 var is_busy: bool = false
@@ -41,7 +40,7 @@ func start_visual_interaction():
 func end_visual_interaction():
 	interaction_manager.player_end_interaction_requested.emit()
 	is_busy = false
-	
+
 func _set_popup_labels():
 	popup_controller.set_popup_labels(object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
 

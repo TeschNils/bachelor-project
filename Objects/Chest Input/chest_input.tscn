@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://ofkx58rx5ajk" path="res://Interactables/Input/interactable_input.tscn" id="2_rvfp0"]
 [ext_resource type="PackedScene" uid="uid://chdadx2hgpwlu" path="res://Controller/AnimationController/animation_controller.tscn" id="4_iv8r8"]
 [ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="5_gd3sm"]
-[ext_resource type="PackedScene" path="res://UI/Object PopUp.tscn" id="6_yqqb3"]
-[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operactional_costs_controller.gd" id="7_ji41v"]
+[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operational_costs_controller.gd" id="7_ji41v"]
 [ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="7_xvh8x"]
 [ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="8_cx71y"]
+[ext_resource type="PackedScene" path="res://UI/object_popup.tscn" id="8_xvh8x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iv8r8"]
 atlas = ExtResource("5_gd3sm")
@@ -68,10 +68,11 @@ animations = [{
 script = ExtResource("1_iv8r8")
 interactable = NodePath("InteractableInput")
 
-[node name="InteractableInput" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "popup_controller", "operactional_costs_controller") instance=ExtResource("2_rvfp0")]
+[node name="InteractableInput" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") instance=ExtResource("2_rvfp0")]
+calculation_timer = 3.0
 animation_controller = NodePath("../AnimationController")
 popup_controller = NodePath("../PopupController")
-operactional_costs_controller = NodePath("../OperationalCostsController")
+operational_costs_controller = NodePath("../OperationalCostsController")
 object_name = "Chest"
 object_description = "Das ist eine sehr alte Truhe die auf den Input hört. Wenn ein Input kommt, öffnet sie sich und wenn ein zweiter Input kommt, dann schließt sie sich wieder"
 object_energy = 50
@@ -82,17 +83,20 @@ text_to_end_interaction = "Close Chest"
 [node name="AnimationController" parent="." unique_id=1856126183 node_paths=PackedStringArray("sprite") instance=ExtResource("4_iv8r8")]
 sprite = NodePath("../AnimatedSprite2D")
 
+[node name="OperationalCostsController" type="Node" parent="." unique_id=1982137578 node_paths=PackedStringArray("oc_label")]
+script = ExtResource("7_ji41v")
+oc_label = NodePath("../OperationalCostsLabel")
+metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
+
+[node name="PopupController" type="Node" parent="." unique_id=662724565 node_paths=PackedStringArray("popup")]
+script = ExtResource("8_cx71y")
+popup = NodePath("../PopUp")
+metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1924378302]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
-
-[node name="Advanced PopUp" parent="." unique_id=1027475333 instance=ExtResource("6_yqqb3")]
-offset_left = 10.0
-offset_top = -35.0
-offset_right = 309.0
-offset_bottom = 307.0
-scale = Vector2(0.2, 0.2)
 
 [node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("7_xvh8x")]
 offset_left = -22.000006
@@ -101,12 +105,9 @@ offset_right = 118.99999
 offset_bottom = 20.999998
 scale = Vector2(0.2, 0.2)
 
-[node name="OperationalCostsController" type="Node" parent="." unique_id=1982137578 node_paths=PackedStringArray("oc_label")]
-script = ExtResource("7_ji41v")
-oc_label = NodePath("../OperationalCostsLabel")
-metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
-
-[node name="PopupController" type="Node" parent="." unique_id=662724565 node_paths=PackedStringArray("popup")]
-script = ExtResource("8_cx71y")
-popup = NodePath("../Advanced PopUp")
-metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
+[node name="PopUp" parent="." unique_id=1027475333 instance=ExtResource("8_xvh8x")]
+offset_left = 13.0
+offset_top = -34.0
+offset_right = 312.0
+offset_bottom = 308.0
+scale = Vector2(0.2, 0.2)

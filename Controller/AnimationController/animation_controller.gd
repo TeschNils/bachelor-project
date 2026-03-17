@@ -21,3 +21,12 @@ func stop():
 func wait_on_finished():
 	if sprite.is_playing():
 		await sprite.animation_finished
+
+func get_animation_duration():
+	var animations: SpriteFrames = sprite.sprite_frames
+	var frame_count = animations.get_frame_count(start_animation)
+	var fps = animations.get_animation_speed(start_animation)
+	
+	if fps > 0:
+		return (float(frame_count) / fps) / sprite.speed_scale
+	return 0.0
