@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://dd8cvu5exi7w3"]
+
+[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="1_s04bl"]
+[ext_resource type="Theme" uid="uid://b5fry6p0k054i" path="res://Themes/p_bold.theme" id="2_5bqoq"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
+[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_qbrru"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tpbx"]
+bg_color = Color(0, 0, 0, 0.26200002)
+
+[node name="GameHUD" type="CanvasLayer" unique_id=1306443805]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2063021572]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="TopUI" type="HBoxContainer" parent="MarginContainer" unique_id=214693637]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Energy + Water" type="HBoxContainer" parent="MarginContainer/TopUI" unique_id=1908876633]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Energy" type="HBoxContainer" parent="MarginContainer/TopUI/Energy + Water" unique_id=1877434840]
+layout_mode = 2
+
+[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/TopUI/Energy + Water/Energy" unique_id=1732357885]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TopUI/Energy + Water/Energy/IconFrame" unique_id=1710478112]
+layout_mode = 2
+texture = ExtResource("1_s04bl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/Energy + Water/Energy" unique_id=192604711]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/Energy + Water/Energy/EnergyPanelContainer" unique_id=224526876]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/TopUI/Energy + Water/Energy/EnergyPanelContainer/EnergyMarginContainer" unique_id=47497285]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("2_5bqoq")
+text = "00000"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/TopUI/Energy + Water/Energy" unique_id=975169491]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/TopUI/Energy + Water/Energy/Control" unique_id=870630478]
+layout_mode = 2
+texture_normal = ExtResource("3_5bqoq")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Water" type="HBoxContainer" parent="MarginContainer/TopUI/Energy + Water" unique_id=607255912]
+layout_mode = 2
+
+[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/TopUI/Energy + Water/Water" unique_id=1919621205]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TopUI/Energy + Water/Water/IconFrame" unique_id=1389432733]
+layout_mode = 2
+texture = ExtResource("3_qbrru")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WaterPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/Energy + Water/Water" unique_id=1364511107]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/Energy + Water/Water/WaterPanelContainer" unique_id=1340792115]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/TopUI/Energy + Water/Water/WaterPanelContainer/WaterMarginContainer" unique_id=1555953637]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("2_5bqoq")
+text = "00000"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/TopUI/Energy + Water/Water" unique_id=1415028844]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/TopUI/Energy + Water/Water/Control" unique_id=218181619]
+layout_mode = 2
+texture_normal = ExtResource("3_5bqoq")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Container" type="Control" parent="MarginContainer/TopUI" unique_id=118406240]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClockPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI" unique_id=734494535]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ClockMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/ClockPanelContainer" unique_id=1801560874]
+custom_minimum_size = Vector2(56, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="ClockLabel" type="RichTextLabel" parent="MarginContainer/TopUI/ClockPanelContainer/ClockMarginContainer" unique_id=72591716]
+layout_mode = 2
+theme = ExtResource("2_5bqoq")
+text = "00:00"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomUI" type="MarginContainer" parent="MarginContainer" unique_id=308081287]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 96
+
+[node name="InteractionPanelContainer" type="PanelContainer" parent="MarginContainer/BottomUI" unique_id=1404552271]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
+
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/BottomUI/InteractionPanelContainer" unique_id=1020138457]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer" unique_id=1608778465]
+layout_mode = 2
+text = "Press [F] To Interact"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
