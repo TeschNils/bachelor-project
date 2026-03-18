@@ -5,23 +5,28 @@
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="3_5a7ea"]
 [ext_resource type="Resource" uid="uid://b026bydjqnecd" path="res://Resource/InteractionManager/interaction_manager.tres" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://b5joqx1ybyxao" path="res://Objects/Chest Input/chest_input.tscn" id="5_fo5ed"]
+[ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="6_5ukr8"]
 
 [node name="World" type="Node2D" unique_id=1675025248]
 
-[node name="PlayerController" type="Node" parent="." unique_id=246868291 node_paths=PackedStringArray("player")]
+[node name="Level" type="Node2D" parent="." unique_id=677582567]
+
+[node name="PlayerController" type="Node" parent="Level" unique_id=246868291 node_paths=PackedStringArray("player")]
 script = ExtResource("3_5a7ea")
 player = NodePath("../Player")
 interaction_manager = ExtResource("4_8j60k")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
-[node name="Player" parent="." unique_id=408542324 instance=ExtResource("1_a02cp")]
+[node name="Player" parent="Level" unique_id=408542324 instance=ExtResource("1_a02cp")]
 position = Vector2(423, 390)
 scale = Vector2(6.935, 6.935)
 
-[node name="Chest Animation" parent="." unique_id=901439738 instance=ExtResource("2_go701")]
+[node name="Chest Animation" parent="Level" unique_id=901439738 instance=ExtResource("2_go701")]
 position = Vector2(621, 231)
 scale = Vector2(5.33, 5.33)
 
-[node name="Chest Input" parent="." unique_id=1941415522 instance=ExtResource("5_fo5ed")]
+[node name="Chest Input" parent="Level" unique_id=1941415522 instance=ExtResource("5_fo5ed")]
 position = Vector2(255, 222)
 scale = Vector2(5.33, 5.33)
+
+[node name="GameHUD" parent="." unique_id=1306443805 instance=ExtResource("6_5ukr8")]
