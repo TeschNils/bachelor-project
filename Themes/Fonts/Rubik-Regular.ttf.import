@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://br5ymwn0t45d5"
-path="res://.godot/imported/GoogleSans-Bold.ttf-37feada0e13bd9149adf25ec4b8d177d.fontdata"
+uid="uid://bykb56hmxucw1"
+path="res://.godot/imported/Rubik-Regular.ttf-9e9530d3438f09f5e4b67125dd6b12f6.fontdata"
 
 [deps]
 
-source_file="res://Themes/Fonts/GoogleSans-Bold.ttf"
-dest_files=["res://.godot/imported/GoogleSans-Bold.ttf-37feada0e13bd9149adf25ec4b8d177d.fontdata"]
+source_file="res://Themes/Fonts/Rubik-Regular.ttf"
+dest_files=["res://.godot/imported/Rubik-Regular.ttf-9e9530d3438f09f5e4b67125dd6b12f6.fontdata"]
 
 [params]
 

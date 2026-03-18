@@ -19,13 +19,15 @@ func calculate_operational_costs():
 			func(progress: float):
 				var current_energy = int(lerp(0.0, float(object_energy), progress))
 				var current_water = int(lerp(0.0, float(object_water), progress))
-				operational_costs_controller.set_operational_costs_text(str(current_energy),str(current_water)),
+				var current_energy_to_str = str(current_energy)
+				var current_water_to_str = str(current_water)
+				operational_costs_controller.set_operational_costs_text(current_energy_to_str.lpad(5, "0"), current_water_to_str.lpad(5, "0")),
 			0.0,
 			1.0,
 			duration
 		)
 		await tween.finished
-		interaction_manager.update_operational_costs_requested.emit(str(object_energy), str(object_water))
+		interaction_manager.update_operational_costs_requested.emit(object_energy, object_water)
 		await get_tree().create_timer(0.5).timeout
 		operational_costs_controller.hide_oc_label()
 		operational_costs_controller.reset_oc_label()

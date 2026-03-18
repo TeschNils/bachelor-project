@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="5_i4u37"]
 [ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operational_costs_controller.gd" id="6_hqv2b"]
 [ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="7_i4u37"]
-[ext_resource type="PackedScene" path="res://UI/object_popup.tscn" id="8_i4u37"]
+[ext_resource type="PackedScene" uid="uid://b2gxdsw8yr1r7" path="res://UI/object_popup.tscn" id="8_i4u37"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndsx7"]
 atlas = ExtResource("2_oialy")
@@ -67,7 +67,7 @@ operational_costs_controller = NodePath("../OperationalCostsController")
 object_name = "Chest Animation"
 object_description = "Test"
 object_energy = 100
-object_water = 1000
+object_water = 99000
 text_to_start_interaction = "Open Chest"
 
 [node name="AnimationController" parent="." unique_id=1856126183 node_paths=PackedStringArray("sprite") instance=ExtResource("4_eebte")]
@@ -89,10 +89,10 @@ sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
 
 [node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("7_i4u37")]
-offset_left = -16.999998
-offset_top = -17.999998
-offset_right = 124.0
-offset_bottom = 21.000002
+offset_left = -9.000002
+offset_top = -23.000002
+offset_right = 87.0
+offset_bottom = 37.0
 scale = Vector2(0.2, 0.2)
 
 [node name="PopUp" parent="." unique_id=1027475333 instance=ExtResource("8_i4u37")]

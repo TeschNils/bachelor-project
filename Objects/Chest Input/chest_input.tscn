@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operational_costs_controller.gd" id="7_ji41v"]
 [ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="7_xvh8x"]
 [ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="8_cx71y"]
-[ext_resource type="PackedScene" path="res://UI/object_popup.tscn" id="8_xvh8x"]
+[ext_resource type="PackedScene" uid="uid://b2gxdsw8yr1r7" path="res://UI/object_popup.tscn" id="8_xvh8x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iv8r8"]
 atlas = ExtResource("5_gd3sm")
@@ -99,10 +99,10 @@ sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
 
 [node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("7_xvh8x")]
-offset_left = -22.000006
-offset_top = -18.000002
-offset_right = 118.99999
-offset_bottom = 20.999998
+offset_left = -9.000002
+offset_top = -23.0
+offset_right = 87.0
+offset_bottom = 37.0
 scale = Vector2(0.2, 0.2)
 
 [node name="PopUp" parent="." unique_id=1027475333 instance=ExtResource("8_xvh8x")]
