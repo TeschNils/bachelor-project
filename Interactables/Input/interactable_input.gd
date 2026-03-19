@@ -3,11 +3,6 @@ class_name InteractableInput extends Interactable
 @export_group("PopUp")
 @export var calculation_timer: float = 1.0
 
-signal player_interaction_ended
-
-func end_interaction():
-	player_interaction_ended.emit()
-
 func start_visual_interaction():
 	super()
 	popup_controller.set_button_text(text_to_end_interaction)

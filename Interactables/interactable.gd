@@ -21,17 +21,12 @@ class_name Interactable extends Area2D
 var is_interactable: bool = true
 var is_busy: bool = false
 
-signal player_interaction_started
-
 func _ready() -> void:
 	if popup_controller != null:
 		InteractionManager.popup_text_requested.connect(_set_popup_labels)
 
 func disable_interaction():
 	is_interactable = false
-
-func start_interaction():
-	player_interaction_started.emit()
 	
 func start_visual_interaction():
 	is_busy = true

@@ -3,8 +3,8 @@ extends Node2D
 @export var interactable: InteractableInput
 
 func _ready() -> void:
-	interactable.player_interaction_started.connect(open)
-	interactable.player_interaction_ended.connect(close)
+	InteractionManager.player_interaction_started.connect(_on_player_interaction_started)
+	InteractionManager.player_interaction_ended.connect(_on_player_interaction_ended)
 	
 func open():
 	interactable.start_visual_interaction()
@@ -14,3 +14,12 @@ func open():
 func close():
 	interactable.animation_controller.play_end()
 	interactable.end_visual_interaction()
+
+func _on_player_interaction_started(target: Interactable):
+	if target == interactable:
+		print("input")
+		open()
+		
+func _on_player_interaction_ended(target: Interactable):
+	if target == interactable:
+		close()

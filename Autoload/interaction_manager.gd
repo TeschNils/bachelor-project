@@ -2,6 +2,8 @@ extends Node
 
 var current_interactable: Interactable = null
 
+signal player_interaction_started(target: Interactable)
+signal player_interaction_ended(target: Interactable)
 @warning_ignore("unused_signal")
 signal player_start_interaction_requested(interactable: Interactable)
 @warning_ignore("unused_signal")
@@ -25,13 +27,13 @@ func unregister():
 func interact():
 	if current_interactable != null:
 		if current_interactable.is_interactable and current_interactable.is_busy:
-			if current_interactable.has_method("end_interaction"):
-				current_interactable.end_interaction()
+			if current_interactable is InteractableInput:
+				self.player_interaction_ended.emit(current_interactable)
 				return
 			else:
 				return
 		
 		if current_interactable.is_interactable and not current_interactable.is_busy:
-			current_interactable.start_interaction()
+			self.player_interaction_started.emit(current_interactable)
 			
 		
