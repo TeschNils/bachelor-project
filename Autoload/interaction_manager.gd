@@ -1,4 +1,4 @@
-class_name InteractionManager extends Resource
+extends Node
 
 var current_interactable: Interactable = null
 
@@ -11,7 +11,9 @@ signal update_operational_costs_requested(energy: int, water: int)
 @warning_ignore("unused_signal")
 signal show_interaction_container_requested(text: String)
 @warning_ignore("unused_signal")
-signal hide_interaction_container_requested()
+signal hide_interaction_container_requested
+@warning_ignore("unused_signal")
+signal popup_text_requested
 
 
 func register(interactable: Interactable):

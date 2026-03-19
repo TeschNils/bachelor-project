@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://ccbw3ywk5y1x" path="res://Objects/Chest Animation/chest_animation.tscn" id="2_go701"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="3_5a7ea"]
-[ext_resource type="Resource" uid="uid://b026bydjqnecd" path="res://Resource/InteractionManager/interaction_manager.tres" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://b5joqx1ybyxao" path="res://Objects/Chest Input/chest_input.tscn" id="5_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="6_5ukr8"]
 [ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/GameStateController/game_state_controller.gd" id="6_o06y3"]
@@ -15,7 +14,6 @@
 [node name="PlayerController" type="Node" parent="Level" unique_id=246868291 node_paths=PackedStringArray("player")]
 script = ExtResource("3_5a7ea")
 player = NodePath("../Player")
-interaction_manager = ExtResource("4_8j60k")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="Level" unique_id=408542324 instance=ExtResource("1_a02cp")]
@@ -34,7 +32,6 @@ scale = Vector2(5.33, 5.33)
 
 [node name="GameStateController" type="Node" parent="HUD" unique_id=1862015700 node_paths=PackedStringArray("current_game_hud")]
 script = ExtResource("6_o06y3")
-interaction_manager = ExtResource("4_8j60k")
 current_game_hud = NodePath("../GameHUD")
 metadata/_custom_type_script = "uid://m8n5modanmjq"
 

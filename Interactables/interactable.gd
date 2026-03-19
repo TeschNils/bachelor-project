@@ -1,7 +1,6 @@
 class_name Interactable extends Area2D
 
 @export_group("Controller")
-@export var interaction_manager: InteractionManager
 @export var animation_controller: AnimationController
 @export var popup_controller: PopupController
 @export var operational_costs_controller: OperationalCostsController
@@ -26,7 +25,7 @@ signal player_interaction_started
 
 func _ready() -> void:
 	if popup_controller != null:
-		popup_controller.popup_text_requested.connect(_set_popup_labels)
+		InteractionManager.popup_text_requested.connect(_set_popup_labels)
 
 func disable_interaction():
 	is_interactable = false
@@ -36,10 +35,10 @@ func start_interaction():
 	
 func start_visual_interaction():
 	is_busy = true
-	interaction_manager.player_start_interaction_requested.emit(self)
+	InteractionManager.player_start_interaction_requested.emit(self)
 
 func end_visual_interaction():
-	interaction_manager.player_end_interaction_requested.emit()
+	InteractionManager.player_end_interaction_requested.emit()
 	is_busy = false
 
 func _set_popup_labels():
@@ -47,16 +46,16 @@ func _set_popup_labels():
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		interaction_manager.register(self)
+		InteractionManager.register(self)
 	if is_interactable:
 		popup_controller.show_popup()
 		if hud_interaction_text.strip_edges().is_empty():
-			interaction_manager.show_interaction_container_requested.emit("[F] To Interact")
+			InteractionManager.show_interaction_container_requested.emit("[F] To Interact")
 		else:
-			interaction_manager.show_interaction_container_requested.emit(hud_interaction_text)
+			InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
-		interaction_manager.unregister()
+		InteractionManager.unregister()
 	popup_controller.hide_popup()
-	interaction_manager.hide_interaction_container_requested.emit()
+	InteractionManager.hide_interaction_container_requested.emit()

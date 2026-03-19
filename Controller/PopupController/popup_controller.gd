@@ -8,11 +8,9 @@ class_name PopupController extends Node
 @onready var object_water = popup.get_node("ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Water/WaterLabel")
 @onready var object_button = popup.get_node("ContentMargin/Content/Button")
 
-signal popup_text_requested
-
 func _ready() -> void:
 	popup.hide()
-	popup_text_requested.emit()
+	InteractionManager.popup_text_requested.emit()
 
 func set_popup_labels(object: String, description: String, energy: String, water: String, button: String):
 	object_name.text = object

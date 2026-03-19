@@ -6,7 +6,7 @@ func start_visual_interaction():
 	
 func end_visual_interaction():
 	super()
-	if interaction_manager.current_interactable != null and is_interactable:
+	if InteractionManager.current_interactable != null and is_interactable:
 		popup_controller.show_popup()
 
 func calculate_operational_costs():
@@ -27,7 +27,7 @@ func calculate_operational_costs():
 			duration
 		)
 		await tween.finished
-		interaction_manager.update_operational_costs_requested.emit(object_energy, object_water)
+		InteractionManager.update_operational_costs_requested.emit(object_energy, object_water)
 		await get_tree().create_timer(0.5).timeout
 		operational_costs_controller.hide_oc_label()
 		operational_costs_controller.reset_oc_label()

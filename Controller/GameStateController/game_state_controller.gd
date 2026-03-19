@@ -1,6 +1,5 @@
 class_name GameStateController extends Node
 
-@export var interaction_manager: InteractionManager
 @export var current_game_hud: CanvasLayer
 
 @onready var energy_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/Energy/EnergyPanelContainer/EnergyMarginContainer/EnergyLabel")
@@ -12,9 +11,9 @@ var current_energy: int = 0
 var current_water: int = 0
 
 func _ready():
-	interaction_manager.update_operational_costs_requested.connect(_calculate_operational_costs)
-	interaction_manager.show_interaction_container_requested.connect(_show_interaction_container)
-	interaction_manager.hide_interaction_container_requested.connect(_hide_interaction_container)
+	InteractionManager.update_operational_costs_requested.connect(_calculate_operational_costs)
+	InteractionManager.show_interaction_container_requested.connect(_show_interaction_container)
+	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
 	_hide_interaction_container()
 
 func _calculate_operational_costs(energy: int, water: int):

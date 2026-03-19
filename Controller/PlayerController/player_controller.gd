@@ -1,11 +1,10 @@
 class_name PlayerController extends Node
 
 @export var player: CharacterBody2D
-@export var interaction_manager: InteractionManager
 
 func _ready() -> void:
-	interaction_manager.player_start_interaction_requested.connect(_on_start_interaction_requested)
-	interaction_manager.player_end_interaction_requested.connect(_on_end_interaction_requested)
+	InteractionManager.player_start_interaction_requested.connect(_on_start_interaction_requested)
+	InteractionManager.player_end_interaction_requested.connect(_on_end_interaction_requested)
 	
 func _on_start_interaction_requested(interactable: Interactable):
 	if interactable.freeze_player:

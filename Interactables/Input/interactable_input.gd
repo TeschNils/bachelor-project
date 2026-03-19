@@ -52,7 +52,7 @@ func calculate_operational_costs():
 		)
 		await tween.finished
 
-	interaction_manager.update_operational_costs_requested.emit(current_energy, current_water)
+	InteractionManager.update_operational_costs_requested.emit(current_energy, current_water)
 	await get_tree().create_timer(0.5).timeout
 	operational_costs_controller.hide_oc_label()
 	operational_costs_controller.reset_oc_label()
