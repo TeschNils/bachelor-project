@@ -17,7 +17,6 @@ func close():
 
 func _on_player_interaction_started(target: Interactable):
 	if target == interactable:
-		print("input")
 		open()
 		
 func _on_player_interaction_ended(target: Interactable):

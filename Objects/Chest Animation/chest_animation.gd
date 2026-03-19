@@ -14,5 +14,4 @@ func open():
 
 func _on_player_interaction_started(target: Interactable):
 	if target == interactable:
-		print("anim")
 		open()
