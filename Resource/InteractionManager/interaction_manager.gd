@@ -8,6 +8,11 @@ signal player_start_interaction_requested(interactable: Interactable)
 signal player_end_interaction_requested
 @warning_ignore("unused_signal")
 signal update_operational_costs_requested(energy: int, water: int)
+@warning_ignore("unused_signal")
+signal show_interaction_container_requested(text: String)
+@warning_ignore("unused_signal")
+signal hide_interaction_container_requested()
+
 
 func register(interactable: Interactable):
 	current_interactable = interactable

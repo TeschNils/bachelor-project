@@ -6,14 +6,18 @@ class_name GameStateController extends Node
 @onready var energy_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/Energy/EnergyPanelContainer/EnergyMarginContainer/EnergyLabel")
 @onready var water_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/Water/WaterPanelContainer/WaterMarginContainer/WaterLabel")
 @onready var interaction_label = current_game_hud.get_node("MarginContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer/InteractionLabel")
+@onready var interaction_container = current_game_hud.get_node("MarginContainer/BottomUI/InteractionPanelContainer")
 
 var current_energy: int = 0
 var current_water: int = 0
 
 func _ready():
-	interaction_manager.update_operational_costs_requested.connect(calculate_operational_costs)
+	interaction_manager.update_operational_costs_requested.connect(_calculate_operational_costs)
+	interaction_manager.show_interaction_container_requested.connect(_show_interaction_container)
+	interaction_manager.hide_interaction_container_requested.connect(_hide_interaction_container)
+	_hide_interaction_container()
 
-func calculate_operational_costs(energy: int, water: int):
+func _calculate_operational_costs(energy: int, water: int):
 	_update_energy(energy)
 	_update_water(water)
 
@@ -49,3 +53,13 @@ func _update_water(value: int):
 		1.0,
 		0.25
 	)
+	
+func _update_interaction_text(interaction_text: String):
+	_set_text(interaction_label, interaction_text)
+
+func _show_interaction_container(interaction_text: String):
+	_update_interaction_text(interaction_text)
+	interaction_container.show()
+	
+func _hide_interaction_container():
+	interaction_container.hide()

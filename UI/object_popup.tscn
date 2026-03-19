@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2gxdsw8yr1r7"]
 
-[ext_resource type="FontFile" uid="uid://br5ymwn0t45d5" path="res://Themes/Fonts/GoogleSans-Bold.ttf" id="1_3d0l1"]
+[ext_resource type="FontFile" uid="uid://bykb56hmxucw1" path="res://Themes/Fonts/Rubik-Regular.ttf" id="1_3d0l1"]
 [ext_resource type="Theme" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
 [ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="3_wtkhs"]
 [ext_resource type="Theme" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_gqclk"]
@@ -159,6 +159,5 @@ layout_mode = 2
 mouse_filter = 2
 theme = ExtResource("8_wtkhs")
 theme_override_colors/font_color = Color(0.109375, 0.109375, 0.109375, 1)
-theme_override_constants/h_separation = 4
 theme_override_styles/normal = SubResource("StyleBoxFlat_s6quk")
 text = "Button"

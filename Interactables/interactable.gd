@@ -17,6 +17,7 @@ class_name Interactable extends Area2D
 @export_range(0, 1000, 1, "or_greater") var object_water: int = 0
 @export var text_to_start_interaction: String
 @export var text_to_end_interaction: String
+@export var hud_interaction_text: String
 
 var is_interactable: bool = true
 var is_busy: bool = false
@@ -49,8 +50,13 @@ func _on_body_entered(body: Node2D) -> void:
 		interaction_manager.register(self)
 	if is_interactable:
 		popup_controller.show_popup()
+		if hud_interaction_text.strip_edges().is_empty():
+			interaction_manager.show_interaction_container_requested.emit("[F] To Interact")
+		else:
+			interaction_manager.show_interaction_container_requested.emit(hud_interaction_text)
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		interaction_manager.unregister()
 	popup_controller.hide_popup()
+	interaction_manager.hide_interaction_container_requested.emit()
