@@ -31,7 +31,6 @@ func calculate_operational_costs():
 		await get_tree().create_timer(calculation_timer).timeout
 		
 		if my_session_id != calculation_session_id or not is_busy:
-			print("wird abgebrochen")
 			break
 
 		var old_energy = current_energy
