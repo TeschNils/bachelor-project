@@ -35,6 +35,9 @@ func start_visual_interaction():
 func end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
 	is_busy = false
+	await get_tree().create_timer(0.5).timeout
+	operational_costs_controller.hide_oc_label()
+	operational_costs_controller.reset_oc_label()
 
 func _set_popup_labels():
 	popup_controller.set_popup_labels(object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
