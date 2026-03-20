@@ -76,7 +76,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/Energy/Control" unique_id=870630478]
+[node name="EnergyButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/Energy/Control" unique_id=870630478]
 layout_mode = 2
 texture_normal = ExtResource("3_5bqoq")
 ignore_texture_size = true
@@ -128,7 +128,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/Water/Control" unique_id=218181619]
+[node name="WaterButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/Water/Control" unique_id=218181619]
 layout_mode = 2
 texture_normal = ExtResource("3_5bqoq")
 ignore_texture_size = true
