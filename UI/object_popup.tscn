@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://b2gxdsw8yr1r7"]
+
+[ext_resource type="FontFile" uid="uid://bykb56hmxucw1" path="res://Themes/Fonts/Rubik-Regular.ttf" id="1_3d0l1"]
+[ext_resource type="Theme" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
+[ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="3_wtkhs"]
+[ext_resource type="Theme" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_gqclk"]
+[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="4_kx48h"]
+[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="5_5wcp5"]
+[ext_resource type="Theme" path="res://Themes/Mono/p_rubik_mono.theme" id="6_svuna"]
+[ext_resource type="Theme" path="res://Themes/Mono/h4_rubik_mono.theme" id="8_wtkhs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbd06"]
+bg_color = Color(0.14117648, 0.1764706, 0.3372549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.29411766, 0.36078432, 0.64705884, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_bu38d"]
+default_font = ExtResource("1_3d0l1")
+default_font_size = 29
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xmieq"]
+bg_color = Color(0.29411766, 0.36078432, 0.64705884, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6quk"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.7647059, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PopUp" type="PanelContainer" unique_id=1027475333]
+custom_minimum_size = Vector2(300, 350)
+offset_right = 299.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dbd06")
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1626988666]
+layout_mode = 2
+theme = SubResource("Theme_bu38d")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="ContentMargin" unique_id=1948100435]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="VBoxContainer" parent="ContentMargin/Content" unique_id=1627765433]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Name" type="RichTextLabel" parent="ContentMargin/Content/Header" unique_id=1991103061]
+layout_mode = 2
+theme = ExtResource("2_gqclk")
+text = "Name"
+fit_content = true
+scroll_active = false
+
+[node name="Description" type="RichTextLabel" parent="ContentMargin/Content/Header" unique_id=1532820836]
+layout_mode = 2
+theme = ExtResource("3_wtkhs")
+text = "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the"
+fit_content = true
+
+[node name="Panel" type="PanelContainer" parent="ContentMargin/Content" unique_id=275792064]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xmieq")
+
+[node name="MarginContainer" type="MarginContainer" parent="ContentMargin/Content/Panel" unique_id=1088579160]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="OperationalCosts" type="VBoxContainer" parent="ContentMargin/Content/Panel/MarginContainer" unique_id=1124514792]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeadlineOC" type="RichTextLabel" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts" unique_id=416412838]
+layout_mode = 2
+theme = ExtResource("4_gqclk")
+text = "Operational Costs"
+fit_content = true
+
+[node name="OCLabels" type="HBoxContainer" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts" unique_id=1072765830]
+layout_mode = 2
+
+[node name="Energy" type="HBoxContainer" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels" unique_id=1617981176]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IconFrame" type="Control" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Energy" unique_id=990899481]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Energy/IconFrame" unique_id=1197960862]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_kx48h")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="EnergyLabel" type="RichTextLabel" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Energy" unique_id=756729531]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("6_svuna")
+text = "Energy"
+fit_content = true
+vertical_alignment = 1
+
+[node name="Water" type="HBoxContainer" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels" unique_id=1922466173]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IconFrame" type="Control" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Water" unique_id=446834155]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Water/IconFrame" unique_id=175764113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5wcp5")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="WaterLabel" type="RichTextLabel" parent="ContentMargin/Content/Panel/MarginContainer/OperationalCosts/OCLabels/Water" unique_id=1350089619]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("6_svuna")
+text = "Water"
+fit_content = true
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="ContentMargin/Content" unique_id=412823019]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("8_wtkhs")
+theme_override_colors/font_color = Color(0.109375, 0.109375, 0.109375, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_s6quk")
+text = "Button"

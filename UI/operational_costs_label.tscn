@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://rmevtd51c6f4"]
+
+[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="1_b5506"]
+[ext_resource type="Theme" path="res://Themes/Mono/p_rubik_mono.theme" id="2_jyn1t"]
+[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_sfi0y"]
+
+[node name="OperationalCostsCounter" type="PanelContainer" unique_id=2107821977]
+offset_right = 96.0
+offset_bottom = 60.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1430679020]
+custom_minimum_size = Vector2(96, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="OCLabels" type="VBoxContainer" parent="MarginContainer" unique_id=1595995158]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Energy" type="HBoxContainer" parent="MarginContainer/OCLabels" unique_id=1113735670]
+layout_mode = 2
+
+[node name="IconFrame" type="Control" parent="MarginContainer/OCLabels/Energy" unique_id=1674942158]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/OCLabels/Energy/IconFrame" unique_id=1042589123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_b5506")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/OCLabels/Energy" unique_id=174605812]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_jyn1t")
+text = "00000"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Water" type="HBoxContainer" parent="MarginContainer/OCLabels" unique_id=1427241451]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IconFrame" type="Control" parent="MarginContainer/OCLabels/Water" unique_id=1007060002]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/OCLabels/Water/IconFrame" unique_id=654052087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_sfi0y")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/OCLabels/Water" unique_id=1720594478]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme = ExtResource("2_jyn1t")
+text = "00000"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1

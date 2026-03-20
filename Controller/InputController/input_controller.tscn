@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1t7h7fjn2t4l"]
+
+[ext_resource type="Script" uid="uid://bs6jmjcbjucnc" path="res://Controller/InputController/input_controller.gd" id="1_yxke6"]
+
+[node name="InputController" type="Node" unique_id=855670420]
+script = ExtResource("1_yxke6")
