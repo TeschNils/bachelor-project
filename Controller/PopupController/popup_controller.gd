@@ -11,6 +11,7 @@ class_name PopupController extends Node
 func _ready() -> void:
 	popup.hide()
 	InteractionManager.popup_text_requested.emit()
+	InteractionManager.hide_popup_button_requested.connect(_hide_button)
 
 func set_popup_labels(object: String, description: String, energy: String, water: String, button: String):
 	object_name.text = object
@@ -27,3 +28,8 @@ func show_popup():
 	
 func hide_popup():
 	popup.hide()
+	
+func _hide_button(target: PopupController):
+	if target == self:
+		object_button.hide()
+		popup.size = Vector2.ZERO
