@@ -425,11 +425,11 @@ vertical_alignment = 1
 [node name="TaskListMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1378360396]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/margin_top = 80
 
 [node name="TasklistController" parent="MarginContainer/VBoxContainer/TaskListMarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 4
 
 [node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
