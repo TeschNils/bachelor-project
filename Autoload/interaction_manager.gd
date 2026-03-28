@@ -18,6 +18,13 @@ signal hide_interaction_container_requested
 signal popup_text_requested
 @warning_ignore("unused_signal")
 signal hide_popup_button_requested(target: PopupController)
+@warning_ignore("unused_signal")
+signal instantiate_task_requested(key: String)
+@warning_ignore("unused_signal")
+signal cross_out_task_requested(key: String)
+@warning_ignore("unused_signal")
+signal remove_task_requested(key: String)
+
 
 
 func register(interactable: Interactable):

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b063h4dluu8yq"]
+
+[ext_resource type="Texture2D" uid="uid://ckco3dsgwn030" path="res://Assets/UI/Icons/checkbox_unchecked.svg" id="1_h8x3h"]
+[ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="2_6po5n"]
+
+[node name="TaskItem" type="PanelContainer" unique_id=647695027]
+offset_right = 90.0
+offset_bottom = 30.0
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1633302941]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=709541839]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="MarginContainer/HBoxContainer" unique_id=1212646553]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="CheckBox" type="TextureRect" parent="MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=1583472851]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("1_h8x3h")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Control" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=37574576]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TaskLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/Control" unique_id=333073772]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("2_6po5n")
+bbcode_enabled = true
+text = "this is a dummy task"
+fit_content = true
