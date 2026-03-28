@@ -2,21 +2,21 @@ class_name GameStateController extends Node
 
 @export var current_game_hud: CanvasLayer
 
-@onready var conversion_energy_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/EnergyPanelContainer/EnergyMarginContainer/EnergyLabel")
-@onready var conversion_water_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer/WaterMarginContainer/WaterLabel")
-@onready var energy_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy/EnergyPanelContainer2/EnergyMarginContainer/EnergyLabel")
-@onready var energy_hbox = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy")
-@onready var water_label = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water/WaterPanelContainer2/WaterMarginContainer/WaterLabel")
-@onready var water_hbox = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water")
-@onready var interaction_label = current_game_hud.get_node("MarginContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer/InteractionLabel")
-@onready var interaction_container = current_game_hud.get_node("MarginContainer/BottomUI/InteractionPanelContainer")
-@onready var energy_button = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/Control/EnergyButton")
-@onready var water_button = current_game_hud.get_node("MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
+@onready var conversion_energy_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer/EnergyMarginContainer/ConversionEnergyLabel")
+@onready var conversion_water_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer/WaterMarginContainer/ConversionWaterLabel")
+@onready var energy_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer/EnergyMarginContainer/EnergyLabel")
+@onready var energy_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox")
+@onready var water_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer/WaterMarginContainer/WaterLabel")
+@onready var water_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox")
+@onready var interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer/InteractionLabel")
+@onready var interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer")
+@onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
+@onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 
-@onready var clock_hour_label = current_game_hud.get_node("MarginContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
-@onready var clock_minute_label = current_game_hud.get_node("MarginContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
-@onready var clock_suffix_label = current_game_hud.get_node("MarginContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer/TimeSuffixLabel")
-@onready var clock_container = current_game_hud.get_node("MarginContainer/TopUI/ClockContainer")
+@onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
+@onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
+@onready var clock_suffix_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer/TimeSuffixLabel")
+@onready var clock_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer")
 
 var current_energy: int = 0
 var current_water: int = 0

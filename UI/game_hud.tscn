@@ -36,26 +36,30 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="TopUI" type="HBoxContainer" parent="MarginContainer" unique_id=214693637]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1657443702]
+layout_mode = 2
+
+[node name="TopUI" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=214693637]
 custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="GlobalConsumptionContainer" type="HBoxContainer" parent="MarginContainer/TopUI" unique_id=1908876633]
+[node name="GlobalConsumptionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1908876633]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 16
 
-[node name="EnergyVBox" type="VBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer" unique_id=1821165281]
+[node name="EnergyVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer" unique_id=1821165281]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/separation = -3
 
-[node name="ConversionEnergy" type="HBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1877434840]
+[node name="ConversionEnergyHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1877434840]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy" unique_id=1966221760]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=1966221760]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -64,24 +68,24 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
-[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/MarginContainer" unique_id=1732357885]
+[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/MarginContainer" unique_id=1732357885]
 custom_minimum_size = Vector2(25, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/MarginContainer/IconFrame" unique_id=1710478112]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/MarginContainer/IconFrame" unique_id=1710478112]
 layout_mode = 2
 texture = ExtResource("1_s04bl")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EnergyPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy" unique_id=192604711]
+[node name="EnergyPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=192604711]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/EnergyPanelContainer" unique_id=224526876]
+[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer" unique_id=224526876]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -91,7 +95,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/EnergyPanelContainer/EnergyMarginContainer" unique_id=47497285]
+[node name="ConversionEnergyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer/EnergyMarginContainer" unique_id=47497285]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -102,27 +107,28 @@ autowrap_mode = 0
 horizontal_alignment = 3
 vertical_alignment = 1
 
-[node name="Control" type="AspectRatioContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy" unique_id=975169491]
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=975169491]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="EnergyButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergy/Control" unique_id=870630478]
+[node name="EnergyButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control" unique_id=870630478]
+unique_name_in_owner = true
 layout_mode = 2
 texture_normal = ExtResource("3_5bqoq")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Energy" type="HBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1403050129]
+[node name="EnergyHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1403050129]
 layout_mode = 2
 
-[node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy" unique_id=1518299484]
+[node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox" unique_id=1518299484]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy/UnitPanelContainer" unique_id=1432712392]
+[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer" unique_id=1432712392]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -132,7 +138,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy/UnitPanelContainer/UnitMarginContainer" unique_id=1451088077]
+[node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer/UnitMarginContainer" unique_id=1451088077]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -144,12 +150,12 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnergyPanelContainer2" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy" unique_id=921272338]
+[node name="EnergyPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox" unique_id=921272338]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy/EnergyPanelContainer2" unique_id=37213239]
+[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer" unique_id=37213239]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -159,7 +165,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/Energy/EnergyPanelContainer2/EnergyMarginContainer" unique_id=360826646]
+[node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer/EnergyMarginContainer" unique_id=360826646]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -170,16 +177,16 @@ autowrap_mode = 0
 horizontal_alignment = 3
 vertical_alignment = 1
 
-[node name="WaterVBox" type="VBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer" unique_id=1826353821]
+[node name="WaterVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer" unique_id=1826353821]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/separation = -3
 
-[node name="ConversionWater" type="HBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=607255912]
+[node name="ConversionWater" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=607255912]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1538773906]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1538773906]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -188,24 +195,24 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
-[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer" unique_id=1689505971]
+[node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer" unique_id=1689505971]
 custom_minimum_size = Vector2(25, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer/IconFrame" unique_id=1802681338]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer/IconFrame" unique_id=1802681338]
 layout_mode = 2
 texture = ExtResource("3_qbrru")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="WaterPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1364511107]
+[node name="WaterPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1364511107]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer" unique_id=1340792115]
+[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer" unique_id=1340792115]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -215,7 +222,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer/WaterMarginContainer" unique_id=1555953637]
+[node name="ConversionWaterLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer/WaterMarginContainer" unique_id=1555953637]
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -225,27 +232,28 @@ fit_content = true
 autowrap_mode = 0
 vertical_alignment = 1
 
-[node name="Control" type="AspectRatioContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1415028844]
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1415028844]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="WaterButton" type="TextureButton" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control" unique_id=218181619]
+[node name="WaterButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control" unique_id=218181619]
+unique_name_in_owner = true
 layout_mode = 2
 texture_normal = ExtResource("3_5bqoq")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Water" type="HBoxContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=772420341]
+[node name="WaterHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=772420341]
 layout_mode = 2
 
-[node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water" unique_id=492601244]
+[node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox" unique_id=492601244]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water/UnitPanelContainer" unique_id=1166090031]
+[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer" unique_id=1166090031]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -255,7 +263,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water/UnitPanelContainer/UnitMarginContainer" unique_id=543751298]
+[node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer/UnitMarginContainer" unique_id=543751298]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -267,12 +275,12 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WaterPanelContainer2" type="PanelContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water" unique_id=364811538]
+[node name="WaterPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox" unique_id=364811538]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water/WaterPanelContainer2" unique_id=196378660]
+[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer" unique_id=196378660]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -282,7 +290,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/TopUI/GlobalConsumptionContainer/WaterVBox/Water/WaterPanelContainer2/WaterMarginContainer" unique_id=1824253745]
+[node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer/WaterMarginContainer" unique_id=1824253745]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -293,27 +302,28 @@ autowrap_mode = 0
 horizontal_alignment = 3
 vertical_alignment = 1
 
-[node name="Container" type="Control" parent="MarginContainer/TopUI" unique_id=118406240]
+[node name="Container" type="Control" parent="MarginContainer/VBoxContainer/TopUI" unique_id=118406240]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/TopUI" unique_id=1608119913]
+[node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1608119913]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(101, 34)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TopUI/ClockContainer" unique_id=1984560205]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer" unique_id=1984560205]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="HourPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer" unique_id=734494535]
+[node name="HourPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer" unique_id=734494535]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_qbrru")
 
-[node name="HourMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer" unique_id=1801560874]
+[node name="HourMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer" unique_id=1801560874]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -322,7 +332,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 4
 
-[node name="HourLabel" type="RichTextLabel" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer" unique_id=72591716]
+[node name="HourLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer" unique_id=72591716]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -333,13 +344,13 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ColonPanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer" unique_id=1791571469]
+[node name="ColonPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer" unique_id=1791571469]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_1rc8h")
 
-[node name="ColonMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/ColonPanelContainer" unique_id=1094022416]
+[node name="ColonMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/ColonPanelContainer" unique_id=1094022416]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -348,7 +359,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 4
 
-[node name="ColonLabel" type="RichTextLabel" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/ColonPanelContainer/ColonMarginContainer" unique_id=703460062]
+[node name="ColonLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/ColonPanelContainer/ColonMarginContainer" unique_id=703460062]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -359,13 +370,13 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MinutePanelContainer" type="PanelContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer" unique_id=1180096333]
+[node name="MinutePanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer" unique_id=1180096333]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_qod3x")
 
-[node name="MinuteMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer" unique_id=1133536416]
+[node name="MinuteMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer" unique_id=1133536416]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -373,7 +384,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="MinuteLabel" type="RichTextLabel" parent="MarginContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer" unique_id=649390485]
+[node name="MinuteLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer" unique_id=649390485]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -384,12 +396,12 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimeSuffixPanelContainer2" type="PanelContainer" parent="MarginContainer/TopUI/ClockContainer" unique_id=466472961]
+[node name="TimeSuffixPanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer" unique_id=466472961]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TimeSuffixMarginContainer" type="MarginContainer" parent="MarginContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2" unique_id=2025113547]
+[node name="TimeSuffixMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2" unique_id=2025113547]
 custom_minimum_size = Vector2(56, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -399,7 +411,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="TimeSuffixLabel" type="RichTextLabel" parent="MarginContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer" unique_id=897819258]
+[node name="TimeSuffixLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer" unique_id=897819258]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("2_5bqoq")
@@ -409,31 +422,29 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="Control" parent="MarginContainer" unique_id=1623439997]
+[node name="TaskListMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1378360396]
 layout_mode = 2
+size_flags_vertical = 3
 
-[node name="TasklistController" parent="MarginContainer/MarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
-layout_mode = 0
-offset_left = 904.0
-offset_top = 275.0
-offset_right = 1104.0
-offset_bottom = 325.0
+[node name="TasklistController" parent="MarginContainer/VBoxContainer/TaskListMarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
+layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 
-[node name="BottomUI" type="MarginContainer" parent="MarginContainer" unique_id=308081287]
+[node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/margin_bottom = 96
 
-[node name="InteractionPanelContainer" type="PanelContainer" parent="MarginContainer/BottomUI" unique_id=1404552271]
+[node name="InteractionPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=1404552271]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
 
-[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/BottomUI/InteractionPanelContainer" unique_id=1020138457]
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer" unique_id=1020138457]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -443,7 +454,8 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer" unique_id=1608778465]
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer" unique_id=1608778465]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_5bqoq")
 text = "Press [F] To Interact"
