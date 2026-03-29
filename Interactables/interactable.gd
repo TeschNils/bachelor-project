@@ -39,6 +39,7 @@ func end_visual_interaction():
 	await get_tree().create_timer(0.5).timeout
 	operational_costs_controller.hide_oc_label()
 	operational_costs_controller.reset_oc_label()
+	InteractionManager.cross_out_task_requested.emit(object_name)
 
 func _disable_interaction_check():
 	if is_oneshot_interaction:

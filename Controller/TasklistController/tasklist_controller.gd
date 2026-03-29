@@ -21,13 +21,13 @@ var task_dict: Dictionary[String, String] = {
 func _instantiate_task(key: String):
 	var instance = task_item.instantiate()
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
-	var text = task_dict[key]
-	instance.name = key
+	var text = task_dict[key.replace(" ", "")]
+	instance.name = key.replace(" ", "")
 	instance_label.text = text
 	task_list.add_child(instance)
 
 func _cross_out_task(key: String):
-	var instance = task_list.get_node(key)
+	var instance = task_list.get_node(key.replace(" ", ""))
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
 	var instance_icon = instance.get_node("MarginContainer/HBoxContainer/AspectRatioContainer/CheckBox")
 	var current_text = instance_label.text
@@ -36,5 +36,5 @@ func _cross_out_task(key: String):
 	instance_icon.texture = checkbox_checked
 
 func _remove_task(key: String):
-	var instance = task_list.get_node(key)
+	var instance = task_list.get_node(key.replace(" ", ""))
 	instance.queue_free()
