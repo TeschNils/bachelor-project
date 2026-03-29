@@ -20,8 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://b1t7h7fjn2t4l" path="res://Controller/InputController/input_controller.tscn" id="18_igrcy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
-radius = 7.6923075
-height = 15.384615
+radius = 3.296703
+height = 6.593406
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cg4bv"]
 atlas = ExtResource("2_tx1dd")

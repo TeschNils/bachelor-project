@@ -10,6 +10,7 @@
 [node name="World" type="Node2D" unique_id=1675025248]
 
 [node name="Level" type="Node2D" parent="." unique_id=677582567]
+y_sort_enabled = true
 
 [node name="PlayerController" type="Node" parent="Level" unique_id=246868291 node_paths=PackedStringArray("player")]
 script = ExtResource("3_5a7ea")
@@ -17,8 +18,10 @@ player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="Level" unique_id=408542324 instance=ExtResource("1_a02cp")]
-position = Vector2(423, 390)
+position = Vector2(422, 372)
 scale = Vector2(6.935, 6.935)
+
+[node name="Camera2D" type="Camera2D" parent="Level/Player" unique_id=731361049]
 
 [node name="Chest Animation" parent="Level" unique_id=901439738 instance=ExtResource("2_go701")]
 position = Vector2(621, 231)

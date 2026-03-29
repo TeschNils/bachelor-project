@@ -42,6 +42,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [node name="PopUp" type="PanelContainer" unique_id=1027475333]
+z_index = 1
 custom_minimum_size = Vector2(300, 0)
 offset_right = 300.0
 offset_bottom = 283.0

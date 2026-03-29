@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: int = 80
+@export var speed: int = 160
 var current_direction: String = "none"
 var current_interactable = null
 

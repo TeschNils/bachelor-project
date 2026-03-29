@@ -53,13 +53,13 @@ func _set_popup_labels():
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
-	if is_interactable:
-		
-		if hud_interaction_text.strip_edges().is_empty():
-			InteractionManager.show_interaction_container_requested.emit("[F] To Interact")
-		else:
-			InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
-	popup_controller.show_popup()
+		if is_interactable:
+			
+			if hud_interaction_text.strip_edges().is_empty():
+				InteractionManager.show_interaction_container_requested.emit("[F] Interact")
+			else:
+				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
+		popup_controller.show_popup()
 	
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
