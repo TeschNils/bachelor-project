@@ -5,6 +5,9 @@ class_name Interactable extends Area2D
 @export var popup_controller: PopupController
 @export var operational_costs_controller: OperationalCostsController
 
+@export_group("Object")
+@export var is_oneshot_interaction: bool
+
 @export_group("Player Behavior")
 @export var freeze_player: bool = false
 @export var hide_player: bool = false
@@ -25,19 +28,24 @@ func _ready() -> void:
 	if popup_controller != null:
 		InteractionManager.popup_text_requested.connect(_set_popup_labels)
 
-func disable_interaction():
-	is_interactable = false
-	
 func start_visual_interaction():
 	is_busy = true
 	InteractionManager.player_start_interaction_requested.emit(self)
 
 func end_visual_interaction():
+	_disable_interaction_check()
 	InteractionManager.player_end_interaction_requested.emit()
 	is_busy = false
 	await get_tree().create_timer(0.5).timeout
 	operational_costs_controller.hide_oc_label()
 	operational_costs_controller.reset_oc_label()
+	InteractionManager.cross_out_task_requested.emit(object_name)
+
+func _disable_interaction_check():
+	if is_oneshot_interaction:
+		is_interactable = false
+		InteractionManager.hide_interaction_container_requested.emit()
+		InteractionManager.hide_popup_button_requested.emit(popup_controller)
 
 func _set_popup_labels():
 	popup_controller.set_popup_labels(object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
@@ -45,13 +53,14 @@ func _set_popup_labels():
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
-	if is_interactable:
+		if is_interactable:
+			
+			if hud_interaction_text.strip_edges().is_empty():
+				InteractionManager.show_interaction_container_requested.emit("[F] Interact")
+			else:
+				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
 		popup_controller.show_popup()
-		if hud_interaction_text.strip_edges().is_empty():
-			InteractionManager.show_interaction_container_requested.emit("[F] To Interact")
-		else:
-			InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
-
+	
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.unregister()

@@ -16,6 +16,15 @@ signal show_interaction_container_requested(text: String)
 signal hide_interaction_container_requested
 @warning_ignore("unused_signal")
 signal popup_text_requested
+@warning_ignore("unused_signal")
+signal hide_popup_button_requested(target: PopupController)
+@warning_ignore("unused_signal")
+signal instantiate_task_requested(key: String)
+@warning_ignore("unused_signal")
+signal cross_out_task_requested(key: String)
+@warning_ignore("unused_signal")
+signal remove_task_requested(key: String)
+
 
 
 func register(interactable: Interactable):
@@ -32,8 +41,8 @@ func interact():
 				return
 			else:
 				return
-		
-		if current_interactable.is_interactable and not current_interactable.is_busy:
+		elif current_interactable.is_interactable and not current_interactable.is_busy:
 			self.player_interaction_started.emit(current_interactable)
-			
+		elif not current_interactable.is_interactable:
+			return
 		

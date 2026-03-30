@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_sfi0y"]
 
 [node name="OperationalCostsCounter" type="PanelContainer" unique_id=2107821977]
+z_index = 1
 offset_right = 96.0
 offset_bottom = 60.0
 size_flags_horizontal = 4

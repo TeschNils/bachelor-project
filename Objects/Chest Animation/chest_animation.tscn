@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="7_i4u37"]
 [ext_resource type="PackedScene" uid="uid://b2gxdsw8yr1r7" path="res://UI/object_popup.tscn" id="8_i4u37"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4u37"]
+size = Vector2(16, 8)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndsx7"]
 atlas = ExtResource("2_oialy")
 region = Rect2(64, 0, 16, 16)
@@ -56,9 +59,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Chest Animation" type="Node2D" unique_id=901439738 node_paths=PackedStringArray("interactable")]
+[node name="Chest Animation" type="StaticBody2D" unique_id=976500219 node_paths=PackedStringArray("interactable")]
 script = ExtResource("2_ndsx7")
 interactable = NodePath("InteractableAnimation")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083594579]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_i4u37")
 
 [node name="InteractableAnimation" parent="." unique_id=2063768346 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") instance=ExtResource("2_qjadi")]
 animation_controller = NodePath("../AnimationController")
@@ -87,12 +94,13 @@ metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ys3qy")
 animation = &"start"
+offset = Vector2(0, -5)
 
 [node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("7_i4u37")]
-offset_left = -9.000002
-offset_top = -23.000002
-offset_right = 87.0
-offset_bottom = 37.0
+offset_left = -10.0
+offset_top = -33.0
+offset_right = 86.0
+offset_bottom = 27.0
 scale = Vector2(0.2, 0.2)
 
 [node name="PopUp" parent="." unique_id=1027475333 instance=ExtResource("8_i4u37")]
