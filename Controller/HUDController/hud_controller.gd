@@ -1,4 +1,4 @@
-class_name GameStateController extends Node
+class_name HUDController extends Node
 
 @export var current_game_hud: CanvasLayer
 
