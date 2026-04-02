@@ -17,7 +17,7 @@ signal hide_interaction_container_requested
 signal popup_text_requested
 signal hide_popup_button_requested(target: PopupController)
 #Tasklist
-signal instantiate_task_requested(key: String)
+signal instantiate_task_requested(key: String, index: int)
 signal cross_out_task_requested(key: String)
 signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)

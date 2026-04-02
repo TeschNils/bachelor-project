@@ -18,13 +18,15 @@ var task_dict: Dictionary[String, String] = {
 	"AI": "Chat with an AI"
 }
 
-func _instantiate_task(key: String):
+func _instantiate_task(key: String, index: int = -1):
 	var instance = task_item.instantiate()
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
 	var text = task_dict[key.replace(" ", "")]
 	instance.name = key.replace(" ", "")
 	instance_label.text = text
 	task_list.add_child(instance)
+	var instantiated_task = task_list.get_node(key.replace(" ",""))
+	task_list.move_child(instantiated_task, index)
 
 func _cross_out_task(key: String):
 	var instance = task_list.get_node(key.replace(" ", ""))
