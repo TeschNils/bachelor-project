@@ -1,65 +1,36 @@
 extends CharacterBody2D
 
 @export var speed: int = 160
-var current_direction: String = "none"
-var current_interactable = null
+var input_axis: Vector2 = Vector2.ZERO
+var current_direction_name: String = "south_west"
 
 func _ready() -> void:
-	$AnimatedSprite2D.play("idle_north")
+	InteractionManager.player_direction_changed.connect(_on_direction_changed)
 
-func _physics_process(delta: float) -> void:
-	player_movement(delta)
+func _on_direction_changed(direction: Vector2) -> void:
+	input_axis = direction
 
-func player_movement(_delta: float) -> void:
-	if Input.is_action_pressed("walk_north"):
-		current_direction = "north_east"
-		velocity.x = speed * 0.707
-		velocity.y = -speed * 0.707
-		movement_animation(true)
-	elif Input.is_action_pressed("walk_east"):
-		current_direction = "south_east"
-		velocity.x = speed * 0.707
-		velocity.y = speed * 0.707
-		movement_animation(true)
-	elif Input.is_action_pressed("walk_south"):
-		current_direction = "south_west"
-		velocity.x = -speed * 0.707
-		velocity.y = speed * 0.707
-		movement_animation(true)
-	elif Input.is_action_pressed("walk_west"):
-		current_direction = "north_west"
-		velocity.x = -speed * 0.707
-		velocity.y = -speed * 0.707
-		movement_animation(true)
+func _physics_process(_delta: float) -> void:
+	velocity = input_axis * speed
+	if input_axis.length() > 0:
+		current_direction_name = _get_direction_name(input_axis)
+		_play_animation("walk")
 	else:
-		velocity.x = 0
-		velocity.y = 0
-		movement_animation(false)
-		
+		_play_animation("idle")
 	move_and_slide()
 
+func stop_movement():
+	input_axis = Vector2.ZERO
+	velocity = Vector2.ZERO
+	_play_animation("idle")
 
-func movement_animation(movement: bool) -> void:
-	var dir = current_direction
-	var animation = $AnimatedSprite2D
-	
-	if dir == "north_east":
-		if movement == true:
-			animation.play("walk_north_east")
-		elif movement == false:
-			animation.play("idle_north_east")
-	elif dir == "south_east":
-		if movement == true:
-			animation.play("walk_south_east")
-		elif movement == false:
-			animation.play("idle_south_east")
-	elif dir == "south_west":
-		if movement == true:
-			animation.play("walk_south_west")
-		elif movement == false:
-			animation.play("idle_south_west")
-	elif dir == "north_west":
-		if movement == true:
-			animation.play("walk_north_west")
-		elif movement == false:
-			animation.play("idle_north_west")
+func _get_direction_name(v: Vector2) -> String:
+	if v.x > 0 and v.y < 0: return "north_east"
+	if v.x > 0 and v.y > 0: return "south_east"
+	if v.x < 0 and v.y > 0: return "south_west"
+	if v.x < 0 and v.y < 0: return "north_west"
+	return current_direction_name
+
+func _play_animation(state: String) -> void:
+	var anim_name = state + "_" + current_direction_name
+	$AnimatedSprite2D.play(anim_name)

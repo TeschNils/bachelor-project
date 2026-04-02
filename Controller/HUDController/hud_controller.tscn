@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c0ltvt71m15y3"]
 
-[ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/GameStateController/game_state_controller.gd" id="1_guqru"]
+[ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/HUDController/hud_controller.gd" id="1_guqru"]
 
-[node name="GameStateController" type="Node" unique_id=1978926062]
+[node name="HUDController" type="Node" unique_id=1978926062]
 script = ExtResource("1_guqru")
 
 [node name="Timer" type="Timer" parent="." unique_id=1220864332]

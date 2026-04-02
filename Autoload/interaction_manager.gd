@@ -2,30 +2,25 @@ extends Node
 
 var current_interactable: Interactable = null
 
+#Interactable
 signal player_interaction_started(target: Interactable)
 signal player_interaction_ended(target: Interactable)
-@warning_ignore("unused_signal")
+#Player
+signal player_direction_changed(direction: Vector2)
 signal player_start_interaction_requested(interactable: Interactable)
-@warning_ignore("unused_signal")
 signal player_end_interaction_requested
-@warning_ignore("unused_signal")
+#HUD
 signal update_operational_costs_requested(energy: int, water: int)
-@warning_ignore("unused_signal")
 signal show_interaction_container_requested(text: String)
-@warning_ignore("unused_signal")
 signal hide_interaction_container_requested
-@warning_ignore("unused_signal")
+#PopUp
 signal popup_text_requested
-@warning_ignore("unused_signal")
 signal hide_popup_button_requested(target: PopupController)
-@warning_ignore("unused_signal")
-signal instantiate_task_requested(key: String)
-@warning_ignore("unused_signal")
+#Tasklist
+signal instantiate_task_requested(key: String, index: int)
 signal cross_out_task_requested(key: String)
-@warning_ignore("unused_signal")
+signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)
-
-
 
 func register(interactable: Interactable):
 	current_interactable = interactable
