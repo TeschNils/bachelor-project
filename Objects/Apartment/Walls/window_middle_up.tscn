@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b1egde686cuh3"]
+
+[ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="1_n76j8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ngo7"]
+atlas = ExtResource("1_n76j8")
+region = Rect2(128, 364, 64, 91)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nncpu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ngo7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="WindowMiddleUp" type="Node2D" unique_id=16344515]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1952629982]
+sprite_frames = SubResource("SpriteFrames_nncpu")
+offset = Vector2(0, -20)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1391197733]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1390653627]
+polygon = PackedVector2Array(-8, 26, -8, -19, 8, -19, 8, 26)
