@@ -50,9 +50,10 @@ size = Vector2(16, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8bpe"]
 size = Vector2(16, 14)
 
-[node name="DoorHorizontal" type="Node2D" unique_id=197897582]
+[node name="DoorHorizontal" type="Node2D" unique_id=197897582 node_paths=PackedStringArray("interactable")]
 y_sort_enabled = true
 script = ExtResource("1_0m4s0")
+interactable = NodePath("Area2D")
 
 [node name="AnimationController" type="Node" parent="." unique_id=1147614798 node_paths=PackedStringArray("sprite")]
 script = ExtResource("2_wgdqv")
