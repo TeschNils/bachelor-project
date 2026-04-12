@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: int = 160
+@export var speed: int = 40
 var input_axis: Vector2 = Vector2.ZERO
 var current_direction_name: String = "south_west"
 
