@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://0opigpnyes58"]
+
+[ext_resource type="Script" uid="uid://bdxeb4cn0333g" path="res://Objects/Apartment/Doors/Door Blueprint/door_blueprint.gd" id="1_4e4xx"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_ja2yb"]
+[ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="3_drny5"]
+[ext_resource type="Script" uid="uid://b561pkqhbppg" path="res://Interactables/interactable.gd" id="4_7dytm"]
+[ext_resource type="Script" uid="uid://bemu4n2ya1502" path="res://Controller/CollisionController/collision_controller.gd" id="5_n8eiw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e4xx"]
+atlas = ExtResource("3_drny5")
+region = Rect2(128, 455, 64, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja2yb"]
+atlas = ExtResource("3_drny5")
+region = Rect2(192, 455, 64, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drny5"]
+atlas = ExtResource("3_drny5")
+region = Rect2(256, 455, 64, 91)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r3geq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4e4xx")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_ja2yb")
+}, {
+"duration": 30.0,
+"texture": SubResource("AtlasTexture_drny5")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_ja2yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4e4xx")
+}],
+"loop": false,
+"name": &"start",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws51s"]
+size = Vector2(32, 25)
+
+[node name="DoorRightTShape" type="Node2D" unique_id=197897582 node_paths=PackedStringArray("interactable")]
+y_sort_enabled = true
+script = ExtResource("1_4e4xx")
+interactable = NodePath("Area2D")
+
+[node name="AnimationController" type="Node" parent="." unique_id=1147614798 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_ja2yb")
+sprite = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2086862130]
+sprite_frames = SubResource("SpriteFrames_r3geq")
+animation = &"start"
+frame_progress = 1.0
+offset = Vector2(0, -20)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1186149980 node_paths=PackedStringArray("animation_controller", "collision_controller")]
+script = ExtResource("4_7dytm")
+animation_controller = NodePath("../AnimationController")
+collision_controller = NodePath("../CollisionController")
+hud_interaction_text = "[F] Open"
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Area2D" unique_id=377933500]
+position = Vector2(32, 3.5)
+shape = SubResource("RectangleShape2D_ws51s")
+debug_color = Color(0.70196074, 0, 0, 0.41960785)
+
+[node name="CollisionController" type="Node" parent="." unique_id=279001379 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("5_n8eiw")
+collision_shape = NodePath("../StaticBody2D/Door")
+metadata/_custom_type_script = "uid://bemu4n2ya1502"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1098488167]
+
+[node name="Door" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2051731266]
+polygon = PackedVector2Array(16, -6, 48, -6, 48, 8, 16, 8)
+
+[node name="Wall" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=117978145]
+polygon = PackedVector2Array(-32, -6, 16, -6, 16, 8, 8, 8, 8, 26, -8, 26, -8, 8, -32, 8)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
