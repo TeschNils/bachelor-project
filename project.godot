@@ -25,6 +25,13 @@ InputManager="*uid://bs6jmjcbjucnc"
 
 gdscript/warnings/unused_signal=0
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
+
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
@@ -72,6 +79,7 @@ interact={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
