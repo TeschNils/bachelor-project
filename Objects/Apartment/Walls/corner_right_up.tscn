@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv6p2"]
 atlas = ExtResource("2_xrops")
-region = Rect2(128, 0, 64, 91)
+region = Rect2(131, 1, 64, 91)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nncpu"]
 animations = [{

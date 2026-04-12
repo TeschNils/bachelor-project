@@ -2,15 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="1_n76j8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ngo7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_n76j8"]
 atlas = ExtResource("1_n76j8")
-region = Rect2(128, 364, 64, 91)
+region = Rect2(131, 369, 64, 91)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nncpu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1ngo7")
+"texture": SubResource("AtlasTexture_n76j8")
 }],
 "loop": true,
 "name": &"default",

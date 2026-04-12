@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://3alfox51awae" path="res://Objects/Apartment/Walls/wall.gd" id="1_lhg6p"]
 [ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="2_lnfj3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_abbfh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhg6p"]
 atlas = ExtResource("2_lnfj3")
-region = Rect2(320, 91, 64, 91)
+region = Rect2(326, 93, 64, 91)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nncpu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_abbfh")
+"texture": SubResource("AtlasTexture_lhg6p")
 }],
 "loop": true,
 "name": &"default",

@@ -8,15 +8,15 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_flgun"]
 atlas = ExtResource("3_a0w1f")
-region = Rect2(512, 455, 64, 91)
+region = Rect2(521, 461, 64, 91)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hfir8"]
 atlas = ExtResource("3_a0w1f")
-region = Rect2(576, 455, 64, 91)
+region = Rect2(586, 461, 64, 91)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a0w1f"]
 atlas = ExtResource("3_a0w1f")
-region = Rect2(0, 546, 64, 91)
+region = Rect2(1, 553, 64, 91)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r3geq"]
 animations = [{

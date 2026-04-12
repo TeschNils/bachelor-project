@@ -74,6 +74,8 @@ scenes/16/scene = ExtResource("11_ovmi3")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_100uc"]
 texture = ExtResource("6_4o2wb")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
 texture_region_size = Vector2i(64, 91)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 20)

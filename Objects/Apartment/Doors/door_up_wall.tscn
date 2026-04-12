@@ -6,35 +6,35 @@
 [ext_resource type="Script" uid="uid://b561pkqhbppg" path="res://Interactables/interactable.gd" id="4_7vg7j"]
 [ext_resource type="Script" uid="uid://bemu4n2ya1502" path="res://Controller/CollisionController/collision_controller.gd" id="5_0h4nq"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1yaai"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpeim"]
 atlas = ExtResource("3_xo1cu")
-region = Rect2(64, 546, 64, 91)
+region = Rect2(66, 553, 64, 91)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u020t"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhpa4"]
 atlas = ExtResource("3_xo1cu")
-region = Rect2(128, 546, 64, 91)
+region = Rect2(131, 553, 64, 91)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xcvwy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo1cu"]
 atlas = ExtResource("3_xo1cu")
-region = Rect2(192, 546, 64, 91)
+region = Rect2(196, 553, 64, 91)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r3geq"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1yaai")
+"texture": SubResource("AtlasTexture_vpeim")
 }, {
 "duration": 3.0,
-"texture": SubResource("AtlasTexture_u020t")
+"texture": SubResource("AtlasTexture_bhpa4")
 }, {
 "duration": 30.0,
-"texture": SubResource("AtlasTexture_xcvwy")
+"texture": SubResource("AtlasTexture_xo1cu")
 }, {
 "duration": 3.0,
-"texture": SubResource("AtlasTexture_u020t")
+"texture": SubResource("AtlasTexture_bhpa4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1yaai")
+"texture": SubResource("AtlasTexture_vpeim")
 }],
 "loop": false,
 "name": &"start",
