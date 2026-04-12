@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://di3bl63gt0kdd"]
+
+[ext_resource type="Script" uid="uid://bemu4n2ya1502" path="res://Controller/CollisionController/collision_controller.gd" id="1_28g5s"]
+
+[node name="CollisionController" type="Node" unique_id=514661716]
+script = ExtResource("1_28g5s")
