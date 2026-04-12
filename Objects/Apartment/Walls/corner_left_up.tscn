@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6ua5dbukdaw7"]
 
-[ext_resource type="Script" uid="uid://3alfox51awae" path="res://Objects/Apartment/wall.gd" id="1_wqnje"]
+[ext_resource type="Script" uid="uid://3alfox51awae" path="res://Objects/Apartment/Walls/wall.gd" id="1_wqnje"]
 [ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="2_sk3d0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4701l"]
