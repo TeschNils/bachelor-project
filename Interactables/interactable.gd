@@ -4,9 +4,13 @@ class_name Interactable extends Area2D
 @export var animation_controller: AnimationController
 @export var popup_controller: PopupController
 @export var operational_costs_controller: OperationalCostsController
+@export var collision_controller: CollisionController
 
 @export_group("Object")
 @export var is_oneshot_interaction: bool
+@export var show_popup: bool = false
+@export var crossout_task: bool = false
+@export var hud_interaction_text: String
 
 @export_group("Player Behavior")
 @export var freeze_player: bool = false
@@ -19,7 +23,6 @@ class_name Interactable extends Area2D
 @export_range(0, 1000, 1, "or_greater") var object_water: int = 0
 @export var text_to_start_interaction: String
 @export var text_to_end_interaction: String
-@export var hud_interaction_text: String
 
 var is_interactable: bool = true
 var is_busy: bool = false
@@ -37,9 +40,12 @@ func end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
 	is_busy = false
 	await get_tree().create_timer(0.5).timeout
-	operational_costs_controller.hide_oc_label()
-	operational_costs_controller.reset_oc_label()
-	InteractionManager.cross_out_task_requested.emit(object_name)
+	if show_popup:
+		operational_costs_controller.hide_oc_label()
+		operational_costs_controller.reset_oc_label()
+	if crossout_task:
+		InteractionManager.cross_out_task_requested.emit(object_name)
+	InteractionManager.interaction_ended.emit(object_name)
 
 func _disable_interaction_check():
 	if is_oneshot_interaction:
@@ -59,10 +65,12 @@ func _on_body_entered(body: Node2D) -> void:
 				InteractionManager.show_interaction_container_requested.emit("[F] Interact")
 			else:
 				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
-		popup_controller.show_popup()
+		if show_popup:
+			popup_controller.show_popup()
 	
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
-		InteractionManager.unregister()
-	popup_controller.hide_popup()
+		InteractionManager.unregister(self)
+	if show_popup:
+		popup_controller.hide_popup()
 	InteractionManager.hide_interaction_container_requested.emit()
