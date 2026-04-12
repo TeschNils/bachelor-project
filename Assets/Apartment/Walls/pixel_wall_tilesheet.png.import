@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vi7vhotndgvc"
-path="res://.godot/imported/wall_tilesheet.png-c43198c5ce1f1cdbca9244d36a1c6380.ctex"
+uid="uid://x7n7mvp202qx"
+path="res://.godot/imported/pixel_wall_tilesheet.png-929133a9f206b547a5c1b524548b2054.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Apartment/Walls/yellow green/wall_tilesheet.png"
-dest_files=["res://.godot/imported/wall_tilesheet.png-c43198c5ce1f1cdbca9244d36a1c6380.ctex"]
+source_file="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png"
+dest_files=["res://.godot/imported/pixel_wall_tilesheet.png-929133a9f206b547a5c1b524548b2054.ctex"]
 
 [params]
 
