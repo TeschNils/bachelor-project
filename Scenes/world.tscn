@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dxyvpqhshl30b"]
 
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="1_a02cp"]
-[ext_resource type="PackedScene" uid="uid://ccbw3ywk5y1x" path="res://Objects/Chest Animation/chest_animation.tscn" id="2_go701"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="3_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://c0ltvt71m15y3" path="res://Controller/GameStateController/game_state_controller.tscn" id="5_5ukr8"]
 [ext_resource type="PackedScene" uid="uid://b5joqx1ybyxao" path="res://Objects/Chest Input/chest_input.tscn" id="5_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="6_5ukr8"]
+[ext_resource type="PackedScene" uid="uid://bu4cfavbru6jn" path="res://Objects/Apartment/apartment.tscn" id="6_k7acu"]
 
 [node name="World" type="Node2D" unique_id=1675025248]
 
@@ -18,18 +18,15 @@ player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="Level" unique_id=408542324 instance=ExtResource("1_a02cp")]
-position = Vector2(422, 372)
-scale = Vector2(6.935, 6.935)
+position = Vector2(495, 232.00002)
+scale = Vector2(0.75, 0.75)
 
 [node name="Camera2D" type="Camera2D" parent="Level/Player" unique_id=731361049]
+zoom = Vector2(11.575, 11.575)
 
-[node name="Chest Animation" parent="Level" unique_id=901439738 instance=ExtResource("2_go701")]
-position = Vector2(621, 231)
-scale = Vector2(5.33, 5.33)
-
-[node name="Chest Input" parent="Level" unique_id=1941415522 instance=ExtResource("5_fo5ed")]
-position = Vector2(255, 222)
-scale = Vector2(5.33, 5.33)
+[node name="Apartment" parent="Level" unique_id=680913284 instance=ExtResource("6_k7acu")]
+position = Vector2(469, 295)
+scale = Vector2(0.41, 0.41)
 
 [node name="HUD" type="Node" parent="." unique_id=360735404]
 
