@@ -1,10 +1,11 @@
 extends Node
 
-var current_interactable: Interactable = null
+var current_interactable_list: Array[Interactable] = []
 
 #Interactable
 signal player_interaction_started(target: Interactable)
 signal player_interaction_ended(target: Interactable)
+signal interaction_ended(object: String)
 #Player
 signal player_direction_changed(direction: Vector2)
 signal player_start_interaction_requested(interactable: Interactable)
@@ -13,6 +14,8 @@ signal player_end_interaction_requested
 signal update_operational_costs_requested(energy: int, water: int)
 signal show_interaction_container_requested(text: String)
 signal hide_interaction_container_requested
+signal show_tasklist_requested
+signal hide_tasklist_requested
 #PopUp
 signal popup_text_requested
 signal hide_popup_button_requested(target: PopupController)
@@ -23,21 +26,22 @@ signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)
 
 func register(interactable: Interactable):
-	current_interactable = interactable
-	
-func unregister():
-	current_interactable = null
+	current_interactable_list.append(interactable)
+
+func unregister(interactable: Interactable):
+	current_interactable_list.erase(interactable)
 
 func interact():
-	if current_interactable != null:
-		if current_interactable.is_interactable and current_interactable.is_busy:
-			if current_interactable is InteractableInput:
-				self.player_interaction_ended.emit(current_interactable)
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			if interactable.is_interactable and interactable.is_busy:
+				if interactable is InteractableInput:
+					self.player_interaction_ended.emit(interactable)
+					return
+				else:
+					return
+			elif interactable.is_interactable and not interactable.is_busy:
+				self.player_interaction_started.emit(interactable)
+			elif not interactable.is_interactable:
 				return
-			else:
-				return
-		elif current_interactable.is_interactable and not current_interactable.is_busy:
-			self.player_interaction_started.emit(current_interactable)
-		elif not current_interactable.is_interactable:
-			return
 		
