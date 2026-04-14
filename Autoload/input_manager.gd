@@ -7,8 +7,8 @@ func _process(_delta: float) -> void:
 			direction.y = 0
 		else:
 			direction.x = 0
-	direction = _direction_to_iso(direction)
-	InteractionManager.player_direction_changed.emit(direction)
+
+	InteractionManager.player_direction_changed.emit(direction.normalized() if direction.length() > 0 else Vector2.ZERO)
 
 func _input(event):
 	if event.is_action_pressed("interact"):
