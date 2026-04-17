@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5joqx1ybyxao"]
 
-[ext_resource type="Script" uid="uid://dyl7w6cwwhp7k" path="res://Objects/Chest Input/chest_input.gd" id="1_iv8r8"]
+[ext_resource type="Script" uid="uid://dyl7w6cwwhp7k" path="res://Objects/Blueprint Objects/Chest Input/object_input.gd" id="1_iv8r8"]
 [ext_resource type="PackedScene" uid="uid://ofkx58rx5ajk" path="res://Interactables/Input/interactable_input.tscn" id="2_rvfp0"]
 [ext_resource type="PackedScene" uid="uid://chdadx2hgpwlu" path="res://Controller/AnimationController/animation_controller.tscn" id="4_iv8r8"]
 [ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="5_gd3sm"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccbw3ywk5y1x"]
 
-[ext_resource type="Script" uid="uid://bpxdi6l4genkl" path="res://Objects/Chest Animation/chest_animation.gd" id="2_ndsx7"]
+[ext_resource type="Script" uid="uid://bpxdi6l4genkl" path="res://Objects/Blueprint Objects/Object Animation/object_animation.gd" id="2_ndsx7"]
 [ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="2_oialy"]
 [ext_resource type="PackedScene" uid="uid://v2c0kwu4c56q" path="res://Interactables/Animation/interactable_animation.tscn" id="2_qjadi"]
 [ext_resource type="PackedScene" uid="uid://chdadx2hgpwlu" path="res://Controller/AnimationController/animation_controller.tscn" id="4_eebte"]
@@ -59,7 +59,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Chest Animation" type="StaticBody2D" unique_id=976500219 node_paths=PackedStringArray("interactable")]
+[node name="Object Animation" type="StaticBody2D" unique_id=976500219 node_paths=PackedStringArray("interactable")]
 script = ExtResource("2_ndsx7")
 interactable = NodePath("InteractableAnimation")
 
@@ -71,11 +71,6 @@ shape = SubResource("RectangleShape2D_i4u37")
 animation_controller = NodePath("../AnimationController")
 popup_controller = NodePath("../PopupController")
 operational_costs_controller = NodePath("../OperationalCostsController")
-object_name = "Chest Animation"
-object_description = "Test"
-object_energy = 100
-object_water = 99000
-text_to_start_interaction = "Open Chest"
 
 [node name="AnimationController" parent="." unique_id=1856126183 node_paths=PackedStringArray("sprite") instance=ExtResource("4_eebte")]
 sprite = NodePath("../AnimatedSprite2D")

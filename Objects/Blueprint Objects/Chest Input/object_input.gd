@@ -13,6 +13,7 @@ func open():
 	
 func close():
 	interactable.animation_controller.play_end()
+	await interactable.animation_controller.wait_on_finished()
 	interactable.end_visual_interaction()
 
 func _on_player_interaction_started(target: Interactable):
