@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dd8cvu5exi7w3"]
 
 [ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="1_s04bl"]
-[ext_resource type="Theme" path="res://Themes/Mono/h4_rubik_mono.theme" id="2_5bqoq"]
+[ext_resource type="Theme" uid="uid://b2lvbrs88oos3" path="res://Themes/Mono/h4_rubik_mono.theme" id="2_5bqoq"]
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
 [ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_qbrru"]
-[ext_resource type="Theme" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
+[ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
 [ext_resource type="PackedScene" uid="uid://c6hsn4jllbuk0" path="res://Controller/TasklistController/tasklist_controller.tscn" id="6_4tpbx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbrru"]

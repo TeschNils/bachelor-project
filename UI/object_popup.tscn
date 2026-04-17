@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b2gxdsw8yr1r7"]
 
 [ext_resource type="FontFile" uid="uid://bykb56hmxucw1" path="res://Themes/Fonts/Rubik-Regular.ttf" id="1_3d0l1"]
-[ext_resource type="Theme" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
+[ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
 [ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="3_wtkhs"]
-[ext_resource type="Theme" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_gqclk"]
+[ext_resource type="Theme" uid="uid://d4i7o8d2nfufc" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_gqclk"]
 [ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="4_kx48h"]
 [ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="5_5wcp5"]
-[ext_resource type="Theme" path="res://Themes/Mono/p_rubik_mono.theme" id="6_svuna"]
-[ext_resource type="Theme" path="res://Themes/Mono/h4_rubik_mono.theme" id="8_wtkhs"]
+[ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="6_svuna"]
+[ext_resource type="Theme" uid="uid://b2lvbrs88oos3" path="res://Themes/Mono/h4_rubik_mono.theme" id="8_wtkhs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbd06"]
 bg_color = Color(0.14117648, 0.1764706, 0.3372549, 1)
@@ -45,7 +45,7 @@ corner_radius_bottom_left = 4
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 offset_right = 300.0
-offset_bottom = 283.0
+offset_bottom = 349.0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dbd06")
 
