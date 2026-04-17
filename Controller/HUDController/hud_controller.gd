@@ -13,6 +13,8 @@ class_name HUDController extends Node
 @onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 
+@onready var tasklist = current_game_hud.get_node("MarginContainer/VBoxContainer/TaskListMarginContainer/TasklistController")
+
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
 @onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
 @onready var clock_suffix_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer/TimeSuffixLabel")
@@ -34,6 +36,8 @@ func _ready():
 	InteractionManager.update_operational_costs_requested.connect(_calculate_operational_costs)
 	InteractionManager.show_interaction_container_requested.connect(_show_interaction_container)
 	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
+	InteractionManager.show_tasklist_requested.connect(_show_tasklist)
+	InteractionManager.hide_tasklist_requested.connect(_hide_tasklist)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
 	_hide_interaction_container()
@@ -148,6 +152,12 @@ func _show_interaction_container(interaction_text: String):
 
 func _hide_interaction_container():
 	interaction_container.hide()
+
+func _show_tasklist():
+	tasklist.show()
+
+func _hide_tasklist():
+	tasklist.hide()
 
 func _convert_wh_to_kwh(wh: int):
 	@warning_ignore("integer_division")
