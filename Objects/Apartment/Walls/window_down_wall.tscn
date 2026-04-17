@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://c4exa8x7vk2yh"]
 
-[ext_resource type="Texture2D" uid="uid://x7n7mvp202qx" path="res://Assets/Apartment/Walls/pixel_wall_tilesheet.png" id="1_1ngo7"]
+[ext_resource type="Texture2D" uid="uid://crpg7yftpvwhb" path="res://Assets/Apartment/Walls/brick wall render/brick_tilesheet.png" id="1_ohl0m"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ngo7"]
-atlas = ExtResource("1_1ngo7")
-region = Rect2(261, 369, 64, 91)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohl0m"]
+atlas = ExtResource("1_ohl0m")
+region = Rect2(646, 1, 128, 182)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nncpu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1ngo7")
+"texture": SubResource("AtlasTexture_ohl0m")
 }],
 "loop": true,
 "name": &"default",
@@ -21,9 +21,9 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1952629982]
 sprite_frames = SubResource("SpriteFrames_nncpu")
-offset = Vector2(0, -20)
+offset = Vector2(0, -46)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1391197733]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1390653627]
-polygon = PackedVector2Array(-8, 26, -8, -19, 8, -19, 8, 26)
+polygon = PackedVector2Array(-25, 45, -25, -46, 25, -46, 25, 45)
