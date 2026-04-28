@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://jbmihumsi751"]
+
+[ext_resource type="Script" uid="uid://b5mqxigr2qxhc" path="res://Interactables/Buzzer/interactable_buzzer.gd" id="1_qstii"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc51o"]
+
+[node name="InteractableBuzzer" type="Area2D" unique_id=2096119478]
+script = ExtResource("1_qstii")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1732693072]
+shape = SubResource("RectangleShape2D_fc51o")
