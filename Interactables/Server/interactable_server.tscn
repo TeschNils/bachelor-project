@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dn8gyri4sjvep"]
+
+[ext_resource type="Script" uid="uid://8fxpnpl884ln" path="res://Interactables/Server/interactable_server.gd" id="1_jk26f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jk26f"]
+radius = 8.0
+
+[node name="InteractableServer" type="Area2D" unique_id=633583721]
+script = ExtResource("1_jk26f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=629826245]
+shape = SubResource("CapsuleShape2D_jk26f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
