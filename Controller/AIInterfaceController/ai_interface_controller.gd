@@ -1,0 +1,99 @@
+class_name AIInterfaceController extends Node
+
+@export var ai_interface: CanvasLayer
+
+@onready var si_container = ai_interface.get_node("MarginContainer/SelectionInstructionContainer")
+@onready var task_text_label = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/PanelContainer/MarginContainer/TaskRichText")
+@onready var button_q = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/QButton/TextureButton")
+@onready var button_r = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/RButton/TextureButton")
+@onready var button_text = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText")
+@onready var button_image = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage")
+@onready var button_video = ai_interface.get_node("MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo")
+
+@onready var gi_container = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer")
+@onready var gi_headline = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer/MarginContainer/GeneratedInstructionHeadline")
+@onready var gi_image = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer/GeneratedInstructionImage")
+@onready var gi_button = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/ReadInstructionButton")
+
+var tasklist_with_prompts: Dictionary[String, String] = {}
+var instruction_images: Dictionary = {
+	"take a shower": {
+		"text": preload("res://Assets/UI/Icons/instructions_text.svg"),
+		"image": preload("res://Assets/UI/Icons/instructions_image.svg"),
+		"video": preload("res://Assets/UI/Icons/instructions_video.svg")
+	}
+}
+var current_task: int = 0
+
+func _ready() -> void:
+	AIManager.tasklist_with_prompts_requested.connect(_set_tasklist_with_prompts)
+	await AIManager.tasklist_with_prompts_requested									#NOTE neue func
+	_set_task_text(tasklist_with_prompts.values()[current_task])					#NOTE in neue func
+	button_q.pressed.connect(_button_q_pressed)
+	button_r.pressed.connect(_button_r_pressed)
+	button_text.pressed.connect(_button_text_pressed)
+	button_image.pressed.connect(_button_image_pressed)
+	button_video.pressed.connect(_button_video_pressed)
+	AIManager.show_generated_instruction_requested.connect(show_ai_interface)
+	#gi_button.pressed.connect(pass)
+
+func show_ai_interface(interface: String = "default"):
+	ai_interface.show()
+	match interface:
+		"default":
+			gi_container.hide()
+			si_container.show()
+		"generated":
+			si_container.hide()
+			gi_container.show()
+			_set_generated_instruction()
+
+func hide_ai_interface():
+	ai_interface.hide()
+
+func _button_q_pressed():
+	current_task -= 1
+	current_task = ((current_task % tasklist_with_prompts.size()) + tasklist_with_prompts.size()) % tasklist_with_prompts.size()
+	_set_task_text(tasklist_with_prompts.values()[current_task])
+
+func _button_r_pressed():
+	current_task +=1
+	current_task = current_task % tasklist_with_prompts.size()
+	_set_task_text(tasklist_with_prompts.values()[current_task])
+
+func _button_text_pressed():
+	AIManager.ai_instructions_requested.emit("text", tasklist_with_prompts.values()[current_task])
+	hide_ai_interface()
+	SceneManager.swap_scene_requested.emit("Serverroom")
+
+func _button_image_pressed():
+	AIManager.ai_instructions_requested.emit("image", tasklist_with_prompts.values()[current_task])
+	hide_ai_interface()
+	SceneManager.swap_scene_requested.emit("Serverroom")
+
+func _button_video_pressed():
+	AIManager.ai_instructions_requested.emit("video", tasklist_with_prompts.values()[current_task])
+	hide_ai_interface()
+	SceneManager.swap_scene_requested.emit("Serverroom")
+
+func _set_tasklist_with_prompts(dict: Dictionary[String, Array]):
+	var new_prompt_dict: Dictionary[String, String] = {}
+	for key in dict:
+		new_prompt_dict[key] = dict[key][1]
+	tasklist_with_prompts = new_prompt_dict
+
+func _set_task_text(task_text: String):
+	task_text_label.text = "How to " + task_text
+
+func _set_selection_instruction():
+	pass
+
+func _set_generated_instruction():
+	gi_headline.text = "Generated Instruction: " + AIManager.get_task()
+	for key in instruction_images:
+		print(AIManager.get_task())
+		if key == AIManager.get_task():
+			gi_image.texture = instruction_images[key][AIManager.get_format()]
+
+#func _on_gi_button_pressed():
+#	InteractionManager.enable_interactable_requested
