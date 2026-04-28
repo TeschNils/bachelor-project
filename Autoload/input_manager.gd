@@ -13,6 +13,10 @@ func _process(_delta: float) -> void:
 func _input(event):
 	if event.is_action_pressed("interact"):
 		InteractionManager.interact()
+	elif event.is_action_pressed("add"):
+		InteractionManager.add_module()
+	elif event.is_action_pressed("remove"):
+		InteractionManager.remove_module()
 
 func _direction_to_iso(direction: Vector2):
 	var iso_direction = Vector2(direction.x - direction.y, (direction.x + direction.y) * 0.5).normalized()
