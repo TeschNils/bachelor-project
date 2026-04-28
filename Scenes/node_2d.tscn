@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://k685q7jvjlp7"]
+
+[ext_resource type="Script" uid="uid://cb7s2m736q8fc" path="res://Controller/AIInterfaceController/ai_interface_controller.gd" id="1_hh5uf"]
+[ext_resource type="PackedScene" uid="uid://mjj46im1gm43" path="res://UI/ai_interface.tscn" id="2_6whob"]
+[ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="3_hh5uf"]
+
+[node name="Node2D" type="Node2D" unique_id=135811692]
+
+[node name="AIInterfaceController" type="Node" parent="." unique_id=1855144829 node_paths=PackedStringArray("ai_interface")]
+script = ExtResource("1_hh5uf")
+ai_interface = NodePath("../AIInterface")
+metadata/_custom_type_script = "uid://cb7s2m736q8fc"
+
+[node name="AIInterface" parent="." unique_id=1652991902 instance=ExtResource("2_6whob")]
+
+[node name="TasklistController" type="Node" parent="." unique_id=205304755]
+script = ExtResource("3_hh5uf")
+metadata/_custom_type_script = "uid://dyq8ca0u641e8"
