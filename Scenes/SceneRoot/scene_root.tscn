@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dvblhpp5smtq0"]
+
+[ext_resource type="Script" uid="uid://cnwhv75ow1tji" path="res://Scenes/SceneRoot/scene_root.gd" id="1_4ttrt"]
+[ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/HUDController/hud_controller.gd" id="2_62jr8"]
+[ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="3_oj8qc"]
+
+[node name="SceneRoot" type="Node2D" unique_id=838344243]
+script = ExtResource("1_4ttrt")
+
+[node name="HUDController" type="Node" parent="." unique_id=1100010531 node_paths=PackedStringArray("current_game_hud")]
+script = ExtResource("2_62jr8")
+current_game_hud = NodePath("../GameHUD")
+metadata/_custom_type_script = "uid://m8n5modanmjq"
+
+[node name="GameHUD" parent="." unique_id=1306443805 instance=ExtResource("3_oj8qc")]
+
+[node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]
