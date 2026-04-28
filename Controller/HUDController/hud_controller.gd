@@ -8,8 +8,10 @@ class_name HUDController extends Node
 @onready var energy_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox")
 @onready var water_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer/WaterMarginContainer/WaterLabel")
 @onready var water_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox")
-@onready var interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer/InteractionLabel")
-@onready var interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer")
+@onready var main_interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main/InteractionMarginContainer/InteractionLabel")
+@onready var main_interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main")
+@onready var second_interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second/InteractionMarginContainer/InteractionLabel")
+@onready var second_interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second")
 @onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 
@@ -40,7 +42,7 @@ func _ready():
 	InteractionManager.hide_tasklist_requested.connect(_hide_tasklist)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
-	_hide_interaction_container()
+	_hide_interaction_container("all")
 	energy_hbox.hide()
 	water_hbox.hide()
 
@@ -143,15 +145,31 @@ func _tween_animation(old_energy: int, new_energy: int, label):
 		0.25
 	)
 
-func _update_interaction_text(interaction_text: String):
-	_set_text(interaction_label, interaction_text)
+func _update_interaction_text(interaction_text: String, node: String):
+	match node:
+		"main":
+			_set_text(main_interaction_label, interaction_text)
+		"second":
+			_set_text(second_interaction_label, interaction_text)
 
-func _show_interaction_container(interaction_text: String):
-	_update_interaction_text(interaction_text)
-	interaction_container.show()
+func _show_interaction_container(interaction_text: String, node: String):
+	match node:
+		"main":
+			_update_interaction_text(interaction_text, node)
+			main_interaction_container.show()
+		"second":
+			_update_interaction_text(interaction_text, node)
+			second_interaction_container.show()
 
-func _hide_interaction_container():
-	interaction_container.hide()
+func _hide_interaction_container(node: String):
+	match node:
+		"main":
+			main_interaction_container.hide()
+		"second":
+			second_interaction_container.hide()
+		"all":
+			main_interaction_container.hide()
+			second_interaction_container.hide()
 
 func _show_tasklist():
 	tasklist.show()

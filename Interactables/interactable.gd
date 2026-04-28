@@ -62,9 +62,9 @@ func _on_body_entered(body: Node2D) -> void:
 		if is_interactable:
 			
 			if hud_interaction_text.strip_edges().is_empty():
-				InteractionManager.show_interaction_container_requested.emit("[F] Interact")
+				InteractionManager.show_interaction_container_requested.emit("[F] Interact", "main")
 			else:
-				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text)
+				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text, "main")
 		if show_popup:
 			popup_controller.show_popup()
 	
@@ -73,4 +73,4 @@ func _on_body_exited(body: Node2D) -> void:
 		InteractionManager.unregister(self)
 	if show_popup:
 		popup_controller.hide_popup()
-	InteractionManager.hide_interaction_container_requested.emit()
+	InteractionManager.hide_interaction_container_requested.emit("all")

@@ -16,8 +16,8 @@ signal player_start_interaction_requested(interactable: Interactable)
 signal player_end_interaction_requested
 #HUD
 signal update_operational_costs_requested(energy: int, water: int)
-signal show_interaction_container_requested(text: String)
-signal hide_interaction_container_requested
+signal show_interaction_container_requested(text: String, node: String)
+signal hide_interaction_container_requested(node: String)
 signal show_tasklist_requested
 signal hide_tasklist_requested
 #PopUp
@@ -48,4 +48,13 @@ func interact():
 				self.player_interaction_started.emit(interactable)
 			elif not interactable.is_interactable:
 				return
-		
+
+func add_module():
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			self.add_module_requested.emit(interactable)
+
+func remove_module():
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			self.remove_module_requested.emit(interactable)
