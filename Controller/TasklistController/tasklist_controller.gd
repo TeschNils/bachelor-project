@@ -1,21 +1,20 @@
-extends PanelContainer
+class_name TasklistController extends Node
 
 @onready var task_item = preload("res://UI/task_item.tscn")
 @onready var checkbox_checked = preload("res://Assets/UI/Icons/checkbox_checked.svg")
-@onready var task_list = %TaskList
+@export var task_list: PanelContainer
 
 func _ready() -> void:
 	InteractionManager.instantiate_task_requested.connect(_instantiate_task)
 	InteractionManager.cross_out_task_requested.connect(_cross_out_task)
 	InteractionManager.remove_task_requested.connect(_remove_task)
+	AIManager.tasklist_with_prompts_requested.emit(task_dict)
 
-var task_dict: Dictionary[String, String] = {
-	"Shower": "Take a shower",
-	"Dresser": "Get dressed",
-	"Dishwasher": "Turn on the dishwasher",
-	"Kettle": "Boil some water",
-	"Phone": "Charge your phone",
-	"AI": "Chat with an AI"
+var task_dict: Dictionary[String, Array] = {
+	"Shower": ["Take a shower", "take a shower"],
+	"Dresser": ["Get dressed", "get dressed properly"],
+	"Dishwasher": ["Turn on the dishwasher", "turn on the dishwasher"],
+	"Kettle": ["Boil some water", "boil some water"]
 }
 
 func _instantiate_task(key: String, index: int = -1):

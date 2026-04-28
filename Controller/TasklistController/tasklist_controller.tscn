@@ -1,46 +1,6 @@
 [gd_scene format=3 uid="uid://c6hsn4jllbuk0"]
 
 [ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="1_mkr0o"]
-[ext_resource type="Theme" uid="uid://dtg4bd162h2nt" path="res://Themes/Rubik Regular/h4_rubik_regular.theme" id="2_4o741"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76cmx"]
-bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-
-[node name="TasklistController" type="PanelContainer" unique_id=87047113]
-custom_minimum_size = Vector2(200, 0)
-offset_right = 200.0
-offset_bottom = 50.0
-size_flags_vertical = 0
+[node name="TasklistController" type="Node" unique_id=1664205520]
 script = ExtResource("1_mkr0o")
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2060092239]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1651053302]
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=780198644]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_76cmx")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=517532095]
-layout_mode = 2
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1386942062]
-layout_mode = 2
-theme = ExtResource("2_4o741")
-text = "Tasks To Complete"
-fit_content = true
-
-[node name="TaskList" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=218478386]
-unique_name_in_owner = true
-layout_mode = 2
