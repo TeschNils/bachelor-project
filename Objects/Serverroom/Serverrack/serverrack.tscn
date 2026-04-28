@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dw5os3ddco8x8"]
+
+[ext_resource type="Script" uid="uid://dv23t7w5vud18" path="res://Objects/Serverroom/Serverrack/serverrack.gd" id="1_nv4k3"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_e7c15"]
+[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="3_e7c15"]
+[ext_resource type="PackedScene" uid="uid://dn8gyri4sjvep" path="res://Interactables/Server/interactable_server.tscn" id="3_nv4k3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpnc5"]
+atlas = ExtResource("3_e7c15")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbn5h"]
+atlas = ExtResource("3_e7c15")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6il3h"]
+atlas = ExtResource("3_e7c15")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tae5b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpnc5")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbn5h")
+}],
+"loop": true,
+"name": &"filled",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6il3h")
+}],
+"loop": true,
+"name": &"full",
+"speed": 5.0
+}]
+
+[node name="Serverrack" type="Node2D" unique_id=1146216488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_nv4k3")
+interactable = NodePath("InteractableServer")
+
+[node name="AnimationController" type="Node" parent="." unique_id=913339653 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_e7c15")
+sprite = NodePath("../AnimatedSprite2D")
+animation_on_ready = "empty"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=394638303]
+sprite_frames = SubResource("SpriteFrames_tae5b")
+animation = &"empty"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=49093151]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2079360089]
+polygon = PackedVector2Array(-8, 8, 8, 8, 8, -7, -8, -7)
+
+[node name="InteractableServer" parent="." unique_id=633583721 node_paths=PackedStringArray("animation_controller") instance=ExtResource("3_nv4k3")]
+server_type = "text"
+max_modules = 2
+animation_controller = NodePath("../AnimationController")
