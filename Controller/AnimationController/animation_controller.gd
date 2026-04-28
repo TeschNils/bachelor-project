@@ -1,13 +1,17 @@
 class_name AnimationController extends Node
 
 @export var sprite: AnimatedSprite2D
+@export_enum("start", "empty") var animation_on_ready: String
 
 var start_animation: StringName = &"start"
 var end_animation: StringName = &"end"
 
 func _ready() -> void:
-	sprite.animation = start_animation
+	sprite.animation = StringName(animation_on_ready)					#NOTE
 	sprite.frame = 0
+
+func play(animation_name: String):
+	sprite.play(StringName(animation_name))
 
 func play_start():
 	sprite.play(start_animation)
