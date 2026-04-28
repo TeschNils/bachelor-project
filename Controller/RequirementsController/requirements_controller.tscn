@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dycncqx6s2e76"]
+
+[ext_resource type="Script" uid="uid://ysq0b44kie7y" path="res://Controller/RequirementsController/requirements_controller.gd" id="1_a046p"]
+
+[node name="RequirementsController" type="Node" unique_id=90310305]
+script = ExtResource("1_a046p")
