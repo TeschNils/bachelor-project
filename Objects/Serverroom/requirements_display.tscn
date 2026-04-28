@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://m832hh7vmc3p"]
+
+[ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="2_0ib7k"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_bnxgj"]
+[ext_resource type="Theme" uid="uid://b2lvbrs88oos3" path="res://Themes/Mono/h4_rubik_mono.theme" id="5_0ib7k"]
+
+[node name="RequirementsDisplay" type="Node2D" unique_id=1392212936]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=790515769]
+offset_right = 130.0
+offset_bottom = 207.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="ColorRect" parent="VBoxContainer" unique_id=1668447937]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TextureRect" unique_id=554410418]
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 135.0
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TextureRect/VBoxContainer" unique_id=201719095]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/TextureRect/VBoxContainer/MarginContainer" unique_id=1699910958]
+layout_mode = 2
+theme = ExtResource("2_0ib7k")
+theme_override_colors/default_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
+text = "Requested"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/TextureRect/VBoxContainer" unique_id=74407473]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="InstructionImage" type="TextureRect" parent="VBoxContainer/TextureRect/VBoxContainer/MarginContainer2" unique_id=1361832676]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_bnxgj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="ColorRect" parent="VBoxContainer" unique_id=767250131]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TextureRect2" unique_id=82286217]
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 64.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TextureRect2/MarginContainer" unique_id=572454408]
+layout_mode = 2
+theme_override_constants/separation = -16
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TextureRect2/MarginContainer/HBoxContainer" unique_id=923807966]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ModulNumber" type="RichTextLabel" parent="VBoxContainer/TextureRect2/MarginContainer/HBoxContainer/MarginContainer" unique_id=1779336020]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("5_0ib7k")
+theme_override_colors/default_color = Color(0.140625, 0.140625, 0.140625, 1)
+text = "00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/TextureRect2/MarginContainer/HBoxContainer" unique_id=1112288078]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ModulImage" type="TextureRect" parent="VBoxContainer/TextureRect2/MarginContainer/HBoxContainer/MarginContainer3" unique_id=2074341130]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_bnxgj")
+expand_mode = 1
+stretch_mode = 5
