@@ -6,6 +6,10 @@ var current_interactable_list: Array[Interactable] = []
 signal player_interaction_started(target: Interactable)
 signal player_interaction_ended(target: Interactable)
 signal interaction_ended(object: String)
+signal enable_interactable_requested(target: String)
+#Server
+signal add_module_requested(target: Interactable)
+signal remove_module_requested(target: Interactable)
 #Player
 signal player_direction_changed(direction: Vector2)
 signal player_start_interaction_requested(interactable: Interactable)
