@@ -428,23 +428,25 @@ size_flags_vertical = 3
 theme_override_constants/margin_top = 80
 
 [node name="TasklistController" parent="MarginContainer/VBoxContainer/TaskListMarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
-layout_mode = 2
-size_flags_horizontal = 8
 
 [node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/margin_bottom = 96
 
-[node name="InteractionPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=1404552271]
-unique_name_in_owner = true
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=293795373]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="Main" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=1404552271]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
 
-[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer" unique_id=1020138457]
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main" unique_id=1020138457]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -454,8 +456,33 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer" unique_id=1608778465]
-unique_name_in_owner = true
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main/InteractionMarginContainer" unique_id=1608778465]
+layout_mode = 2
+theme = ExtResource("2_5bqoq")
+text = "Press [F] To Interact"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Second" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=815731855]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
+
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second" unique_id=1807718574]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second/InteractionMarginContainer" unique_id=432985544]
 layout_mode = 2
 theme = ExtResource("2_5bqoq")
 text = "Press [F] To Interact"
