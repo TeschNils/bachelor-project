@@ -35,7 +35,7 @@ func _ready() -> void:
 	button_image.pressed.connect(_button_image_pressed)
 	button_video.pressed.connect(_button_video_pressed)
 	AIManager.show_generated_instruction_requested.connect(show_ai_interface)
-	#gi_button.pressed.connect(pass)
+	gi_button.pressed.connect(_on_gi_button_pressed)
 
 func show_ai_interface(interface: String = "default"):
 	ai_interface.show()
@@ -62,17 +62,17 @@ func _button_r_pressed():
 	_set_task_text(tasklist_with_prompts.values()[current_task])
 
 func _button_text_pressed():
-	AIManager.ai_instructions_requested.emit("text", tasklist_with_prompts.values()[current_task])
+	AIManager.ai_instructions_requested.emit("text", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	hide_ai_interface()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
 func _button_image_pressed():
-	AIManager.ai_instructions_requested.emit("image", tasklist_with_prompts.values()[current_task])
+	AIManager.ai_instructions_requested.emit("image", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	hide_ai_interface()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
 func _button_video_pressed():
-	AIManager.ai_instructions_requested.emit("video", tasklist_with_prompts.values()[current_task])
+	AIManager.ai_instructions_requested.emit("video", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	hide_ai_interface()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
@@ -89,11 +89,11 @@ func _set_selection_instruction():
 	pass
 
 func _set_generated_instruction():
-	gi_headline.text = "Generated Instruction: " + AIManager.get_task()
+	gi_headline.text = "Generated Instruction: How To " + AIManager.get_task_value()
 	for key in instruction_images:
-		print(AIManager.get_task())
-		if key == AIManager.get_task():
+		if key == AIManager.get_task_value():
 			gi_image.texture = instruction_images[key][AIManager.get_format()]
 
-#func _on_gi_button_pressed():
-#	InteractionManager.enable_interactable_requested
+func _on_gi_button_pressed():
+	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
+	ai_interface.hide()

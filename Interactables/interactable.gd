@@ -7,6 +7,9 @@ class_name Interactable extends Area2D
 @export var collision_controller: CollisionController
 
 @export_group("Object")
+@export var object_name: String
+@export var object_description: String
+@export var is_interactable: bool = false
 @export var is_oneshot_interaction: bool
 @export var show_popup: bool = false
 @export var crossout_task: bool = false
@@ -17,17 +20,16 @@ class_name Interactable extends Area2D
 @export var hide_player: bool = false
 
 @export_group("PopUp")
-@export var object_name: String
-@export var object_description: String
 @export_range(0, 1000, 1, "or_greater") var object_energy: int = 0
 @export_range(0, 1000, 1, "or_greater") var object_water: int = 0
 @export var text_to_start_interaction: String
 @export var text_to_end_interaction: String
 
-var is_interactable: bool = true
+
 var is_busy: bool = false
 
 func _ready() -> void:
+	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
 	if popup_controller != null:
 		InteractionManager.popup_text_requested.connect(_set_popup_labels)
 
@@ -46,6 +48,10 @@ func end_visual_interaction():
 	if crossout_task:
 		InteractionManager.cross_out_task_requested.emit(object_name)
 	InteractionManager.interaction_ended.emit(object_name)
+
+func _on_enable_interaction_requested(interactable: String):
+	if object_name == interactable:
+		is_interactable = true
 
 func _disable_interaction_check():
 	if is_oneshot_interaction:

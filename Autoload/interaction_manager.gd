@@ -52,9 +52,11 @@ func interact():
 func add_module():
 	if not current_interactable_list.is_empty():
 		for interactable in current_interactable_list:
-			self.add_module_requested.emit(interactable)
+			if interactable is InteractableServer:
+				self.add_module_requested.emit(interactable)
 
 func remove_module():
 	if not current_interactable_list.is_empty():
 		for interactable in current_interactable_list:
-			self.remove_module_requested.emit(interactable)
+			if interactable is InteractableServer:
+				self.remove_module_requested.emit(interactable)

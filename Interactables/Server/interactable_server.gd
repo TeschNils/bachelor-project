@@ -13,6 +13,7 @@ func add_module():
 		print(AIManager.current_held_module)								#NOTE
 		_update_sprite()
 		_update_hud_container()
+		AIManager.enable_buzzer_requested.emit()
 	else:
 		print("kein Modul in der Hand")
 
@@ -25,6 +26,7 @@ func remove_module():
 		print(AIManager.current_held_module)								#NOTE
 		_update_sprite()
 		_update_hud_container()
+		AIManager.enable_buzzer_requested.emit()
 	elif current_modules > 0 and not AIManager.current_held_module.is_empty():
 		print("Hand voll")
 	else:
