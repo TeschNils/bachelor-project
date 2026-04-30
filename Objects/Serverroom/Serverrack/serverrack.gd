@@ -12,10 +12,10 @@ func add_module():
 func remove_module():
 	interactable.remove_module()
 
-func _on_add_module_requested(target: InteractableServer):
+func _on_add_module_requested(target: Interactable):
 	if target == interactable:
 		add_module()
 
-func _on_remove_module_requested(target: InteractableServer):
+func _on_remove_module_requested(target: Interactable):
 	if target == interactable:
 		remove_module()

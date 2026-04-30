@@ -8,6 +8,6 @@ func _ready() -> void:
 func send_instruction():
 	interactable.send_instruction()
 
-func _on_interaction_started_requested(target: InteractableBuzzer):
+func _on_interaction_started_requested(target: Interactable):
 	if target == interactable:
 		send_instruction()
