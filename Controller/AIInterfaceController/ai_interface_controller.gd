@@ -36,6 +36,7 @@ func _ready() -> void:
 	button_video.pressed.connect(_button_video_pressed)
 	AIManager.show_generated_instruction_requested.connect(show_ai_interface)
 	gi_button.pressed.connect(_on_gi_button_pressed)
+	AIManager.remove_task_requested.connect(_on_remove_task_requested)
 
 func show_ai_interface(interface: String = "default"):
 	ai_interface.show()
@@ -98,4 +99,10 @@ func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
 	ai_interface.hide()
 	InteractionManager.show_game_hud_requested.emit()
-	
+	AIManager.remove_task_requested.emit(AIManager.get_task_key())
+
+func _on_remove_task_requested(task: String):
+	for key in tasklist_with_prompts.keys():
+		if key == task:
+			tasklist_with_prompts.erase(key)
+			print(tasklist_with_prompts)

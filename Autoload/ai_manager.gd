@@ -1,7 +1,7 @@
 extends Node
 
 var current_instruction: Dictionary = {
-	"task": "",
+	"task": {},
 	"format": "",
 	"modules": 0
 }
@@ -17,6 +17,7 @@ signal ai_instructions_requested(format: String, dict: Dictionary)
 signal update_module_count_requested(format: String, count: int)
 signal enable_buzzer_requested
 signal show_generated_instruction_requested(interface: String)
+signal remove_task_requested(key: String)
 
 func _ready() -> void:
 	if SceneManager.scene_root == null:
