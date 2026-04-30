@@ -24,16 +24,6 @@ func _ready() -> void:
 	self.ai_instructions_requested.connect(_on_ai_instructions_requested)
 	self.update_module_count_requested.connect(_update_module_count)
 	SceneManager.instantiate_scene_requested.emit("Node2D")					#NOTE
-	
-	await get_tree().create_timer(10).timeout
-	print("jetzt text in der hand")
-	current_held_module = "text"
-	await get_tree().create_timer(10).timeout
-	print("jetzt text in der hand")
-	current_held_module = "text"
-	await get_tree().create_timer(10).timeout
-	print("jetzt text in der hand")
-	current_held_module = "text"						#NOTE
 
 func get_task_key():
 	var sub_dict = current_instruction["task"]
@@ -60,6 +50,6 @@ func _on_ai_instructions_requested(format: String, dict: Dictionary):
 		"text":
 			current_instruction["modules"] = 2
 		"image":
-			current_instruction["modules"] = 2
+			current_instruction["modules"] = 4
 		"video":
-			current_instruction["modules"] = 2
+			current_instruction["modules"] = 4
