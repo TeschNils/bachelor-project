@@ -5,17 +5,34 @@
 [ext_resource type="Script" uid="uid://ysq0b44kie7y" path="res://Controller/RequirementsController/requirements_controller.gd" id="3_e27h6"]
 [ext_resource type="PackedScene" uid="uid://m832hh7vmc3p" path="res://Objects/Serverroom/requirements_display.tscn" id="4_objro"]
 [ext_resource type="PackedScene" uid="uid://jm8hwy7qrf0n" path="res://Objects/Serverroom/Buzzer/buzzer.tscn" id="5_objro"]
+[ext_resource type="PackedScene" uid="uid://dlmphaqqjjm6u" path="res://Objects/Serverroom/ServerSpawner/server_spawner.tscn" id="6_n5fob"]
 
 [node name="ServerRoom" type="Node2D" unique_id=151526122]
 
-[node name="Serverrack" parent="." unique_id=1146216488 instance=ExtResource("1_hacpk")]
+[node name="Serverrack Text" parent="." unique_id=1146216488 instance=ExtResource("1_hacpk")]
 position = Vector2(712, 373)
 scale = Vector2(9.24, 9.24)
 
+[node name="Serverrack Image" parent="." unique_id=1117065086 instance=ExtResource("1_hacpk")]
+position = Vector2(549, 373)
+scale = Vector2(9.24, 9.24)
+
+[node name="InteractableServer" parent="Serverrack Image" index="3" unique_id=633583721]
+server_type = "image"
+max_modules = 4
+
+[node name="Serverrack Video" parent="." unique_id=1764212673 instance=ExtResource("1_hacpk")]
+position = Vector2(383, 373)
+scale = Vector2(9.24, 9.24)
+
+[node name="InteractableServer" parent="Serverrack Video" index="3" unique_id=633583721]
+server_type = "video"
+max_modules = 4
+
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_8ea0a")]
-position = Vector2(748, 602)
+position = Vector2(913.00006, 561.00006)
 scale = Vector2(7.73, 7.73)
-speed = 80
+speed = 200
 
 [node name="RequirementsController" type="Node" parent="." unique_id=641434322 node_paths=PackedStringArray("requirements_display")]
 script = ExtResource("3_e27h6")
@@ -28,3 +45,34 @@ position = Vector2(805, 288)
 [node name="Buzzer" parent="." unique_id=568201777 instance=ExtResource("5_objro")]
 position = Vector2(1030.0001, 635)
 scale = Vector2(7.885, 7.885)
+
+[node name="ServerSpawner Text" parent="." unique_id=718568711 instance=ExtResource("6_n5fob")]
+position = Vector2(1243, 387)
+scale = Vector2(9.265, 9.265)
+
+[node name="InteractableServerSpawner" parent="ServerSpawner Text" index="2" unique_id=1147824503]
+server_type = "text"
+hud_interaction_text = "[F] Pick Up Text Module"
+
+[node name="ServerSpawner Image" parent="." unique_id=408443115 instance=ExtResource("6_n5fob")]
+position = Vector2(1474.0001, 389.00003)
+scale = Vector2(9.265, 9.265)
+
+[node name="InteractableServerSpawner" parent="ServerSpawner Image" index="2" unique_id=1147824503]
+server_type = "image"
+hud_interaction_text = "[F] Pick Up Image Module"
+
+[node name="ServerSpawner Video" parent="." unique_id=288023080 instance=ExtResource("6_n5fob")]
+position = Vector2(1706.0001, 387.00003)
+scale = Vector2(9.265, 9.265)
+
+[node name="InteractableServerSpawner" parent="ServerSpawner Video" index="2" unique_id=1147824503]
+server_type = "video"
+hud_interaction_text = "[F] Pick Up Video Module"
+
+[editable path="Serverrack Text"]
+[editable path="Serverrack Image"]
+[editable path="Serverrack Video"]
+[editable path="ServerSpawner Text"]
+[editable path="ServerSpawner Image"]
+[editable path="ServerSpawner Video"]
