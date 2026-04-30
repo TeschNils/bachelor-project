@@ -66,7 +66,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
 		if is_interactable:
-			
 			if hud_interaction_text.strip_edges().is_empty():
 				InteractionManager.show_interaction_container_requested.emit("[F] Interact", "main")
 			else:
@@ -79,4 +78,7 @@ func _on_body_exited(body: Node2D) -> void:
 		InteractionManager.unregister(self)
 	if show_popup:
 		popup_controller.hide_popup()
-	InteractionManager.hide_interaction_container_requested.emit("all")
+	if not InteractionManager.current_interactable_list.is_empty():
+		for interactable in InteractionManager.current_interactable_list:
+			if not interactable.is_interactable and interactable is not InteractableServer:
+				InteractionManager.hide_interaction_container_requested.emit("all")

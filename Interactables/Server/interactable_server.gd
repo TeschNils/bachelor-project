@@ -59,4 +59,9 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.unregister(self)
-		InteractionManager.hide_interaction_container_requested.emit("all")
+		if not InteractionManager.current_interactable_list.is_empty():
+			for interactable in InteractionManager.current_interactable_list:
+				if not interactable.is_interactable and interactable is not InteractableServer:
+					InteractionManager.hide_interaction_container_requested.emit("all")
+		else:
+			InteractionManager.hide_interaction_container_requested.emit("all")
