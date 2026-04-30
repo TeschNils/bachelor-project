@@ -37,6 +37,8 @@ func _ready() -> void:
 	AIManager.show_generated_instruction_requested.connect(show_ai_interface)
 	gi_button.pressed.connect(_on_gi_button_pressed)
 	AIManager.remove_task_requested.connect(_on_remove_task_requested)
+	InteractionManager.show_ai_interface_requested.connect(_on_show_ai_interface_requested)
+	InteractionManager.hide_ai_interface_requested.connect(_on_hide_ai_interface_requested)
 
 func show_ai_interface(interface: String = "default"):
 	ai_interface.show()
@@ -49,7 +51,10 @@ func show_ai_interface(interface: String = "default"):
 			gi_container.show()
 			_set_generated_instruction()
 
-func hide_ai_interface():
+func _on_show_ai_interface_requested():
+	ai_interface.show()
+
+func _on_hide_ai_interface_requested():
 	ai_interface.hide()
 
 func _button_q_pressed():
@@ -64,17 +69,17 @@ func _button_r_pressed():
 
 func _button_text_pressed():
 	AIManager.ai_instructions_requested.emit("text", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-	hide_ai_interface()
+	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
 func _button_image_pressed():
 	AIManager.ai_instructions_requested.emit("image", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-	hide_ai_interface()
+	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
 func _button_video_pressed():
 	AIManager.ai_instructions_requested.emit("video", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-	hide_ai_interface()
+	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
 
 func _set_tasklist_with_prompts(dict: Dictionary[String, Array]):
@@ -105,4 +110,3 @@ func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():
 		if key == task:
 			tasklist_with_prompts.erase(key)
-			print(tasklist_with_prompts)
