@@ -13,5 +13,5 @@ func _on_enable_buzzer_requested():
 
 func send_instruction():
 	SceneManager.swap_scene_requested.emit("Node2D")
+	InteractionManager.hide_game_hud_requested.emit()
 	AIManager.show_generated_instruction_requested.emit("generated")
-	#interactable der Anleitung wird freigeschaltet

@@ -40,6 +40,8 @@ func _ready():
 	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
 	InteractionManager.show_tasklist_requested.connect(_show_tasklist)
 	InteractionManager.hide_tasklist_requested.connect(_hide_tasklist)
+	InteractionManager.show_game_hud_requested.connect(_show_game_hud)
+	InteractionManager.hide_game_hud_requested.connect(_hide_game_hud)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
 	_hide_interaction_container("all")
@@ -151,6 +153,16 @@ func _update_interaction_text(interaction_text: String, node: String):
 			_set_text(main_interaction_label, interaction_text)
 		"second":
 			_set_text(second_interaction_label, interaction_text)
+
+func _show_game_hud():
+	current_game_hud.show()
+	current_game_hud.process_mode = Node.PROCESS_MODE_INHERIT
+	if InteractionManager.current_interactable_list.is_empty():
+		InteractionManager.hide_interaction_container_requested.emit("all")
+
+func _hide_game_hud():
+	current_game_hud.hide()
+	current_game_hud.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _show_interaction_container(interaction_text: String, node: String):
 	match node:

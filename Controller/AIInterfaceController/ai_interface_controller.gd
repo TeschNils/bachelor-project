@@ -97,3 +97,5 @@ func _set_generated_instruction():
 func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
 	ai_interface.hide()
+	InteractionManager.show_game_hud_requested.emit()
+	

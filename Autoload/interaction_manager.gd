@@ -20,6 +20,8 @@ signal show_interaction_container_requested(text: String, node: String)
 signal hide_interaction_container_requested(node: String)
 signal show_tasklist_requested
 signal hide_tasklist_requested
+signal show_game_hud_requested
+signal hide_game_hud_requested
 #PopUp
 signal popup_text_requested
 signal hide_popup_button_requested(target: PopupController)
