@@ -26,7 +26,7 @@ signal hide_game_hud_requested
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested
 #PopUp
-signal popup_text_requested
+signal popup_labels_sent(target: PopupController, object_name: String, object_description: String, object_energy: String, object_water: String, text_to_start_interaction: String)
 signal hide_popup_button_requested(target: PopupController)
 #Tasklist
 signal instantiate_task_requested(key: String, index: int)

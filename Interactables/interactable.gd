@@ -31,7 +31,8 @@ var is_busy: bool = false
 func _ready() -> void:
 	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
 	if popup_controller != null:
-		InteractionManager.popup_text_requested.connect(_set_popup_labels)
+		await popup_controller.ready
+		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
 
 func start_visual_interaction():
 	is_busy = true
@@ -58,9 +59,6 @@ func _disable_interaction_check():
 		is_interactable = false
 		InteractionManager.hide_interaction_container_requested.emit("all")
 		InteractionManager.hide_popup_button_requested.emit(popup_controller)
-
-func _set_popup_labels():
-	popup_controller.set_popup_labels(object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

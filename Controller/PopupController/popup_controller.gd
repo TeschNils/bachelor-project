@@ -10,15 +10,16 @@ class_name PopupController extends Node
 
 func _ready() -> void:
 	popup.hide()
-	InteractionManager.popup_text_requested.emit()
 	InteractionManager.hide_popup_button_requested.connect(_hide_button)
+	InteractionManager.popup_labels_sent.connect(_on_popup_labels_sent)
 
-func set_popup_labels(object: String, description: String, energy: String, water: String, button: String):
-	object_name.text = object
-	object_description.text = description
-	object_energy.text = energy
-	object_water.text = water
-	object_button.text = button
+func _on_popup_labels_sent(popup_controller: PopupController, object: String, description: String, energy: String, water: String, button: String):
+	if popup_controller == self:
+		object_name.text = object
+		object_description.text = description
+		object_energy.text = energy
+		object_water.text = water
+		object_button.text = button
 	
 func set_button_text(button_text: String):
 	object_button.text = button_text
