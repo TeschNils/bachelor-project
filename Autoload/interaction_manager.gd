@@ -33,6 +33,9 @@ signal instantiate_task_requested(key: String, index: int)
 signal cross_out_task_requested(key: String)
 signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)
+#Apartment
+signal disable_apartment_process_requested
+signal enabale_apartment_process_requested
 
 func register(interactable: Interactable):
 	current_interactable_list.append(interactable)

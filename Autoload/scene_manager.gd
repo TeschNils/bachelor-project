@@ -16,6 +16,8 @@ func _ready() -> void:
 	self.instantiate_scene_requested.connect(_instantiate_scene)
 	self.remove_scene_requested.connect(_remove_scene)
 	self.swap_scene_requested.connect(_swap_scene)
+	InteractionManager.disable_apartment_process_requested.connect(_on_disable_apartment_process_requested)
+	InteractionManager.enabale_apartment_process_requested.connect(_on_enabale_apartment_process_requested)
 
 func register_as_root(node: Node):
 	scene_root = node
@@ -40,3 +42,11 @@ func _swap_scene(to_scene: String):
 	elif to_scene == "Apartment":
 		apartment.show()
 		apartment.process_mode = Node.PROCESS_MODE_INHERIT
+
+func _on_disable_apartment_process_requested():
+	var apartment = scene_root.get_node("Apartment")
+	apartment.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _on_enabale_apartment_process_requested():
+	var apartment = scene_root.get_node("Apartment")
+	apartment.process_mode = Node.PROCESS_MODE_INHERIT
