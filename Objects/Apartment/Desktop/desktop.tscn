@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://behdakffwl2p6"]
+
+[ext_resource type="Script" uid="uid://dfamu34mqsbue" path="res://Objects/Apartment/Desktop/desktop.gd" id="1_0mkrr"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_8kbe4"]
+[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="3_13sin"]
+[ext_resource type="Script" uid="uid://dnekyood8q4gs" path="res://Interactables/Desktop/interactable_desktop.gd" id="4_845hu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k52rw"]
+atlas = ExtResource("3_13sin")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ipjd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k52rw")
+}],
+"loop": true,
+"name": &"start",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pv1g"]
+
+[node name="Desktop" type="Node2D" unique_id=394890852 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_0mkrr")
+interactable = NodePath("InteractableDesktop")
+
+[node name="AnimationController" type="Node" parent="." unique_id=651399156 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_8kbe4")
+sprite = NodePath("../AnimatedSprite2D")
+animation_on_ready = "start"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=797867467]
+sprite_frames = SubResource("SpriteFrames_4ipjd")
+animation = &"start"
+
+[node name="InteractableDesktop" type="Area2D" parent="." unique_id=1966831310 node_paths=PackedStringArray("animation_controller")]
+script = ExtResource("4_845hu")
+animation_controller = NodePath("../AnimationController")
+is_interactable = true
+hud_interaction_text = "[F] Chat With AI"
+metadata/_custom_type_script = "uid://dnekyood8q4gs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDesktop" unique_id=1024565754]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_2pv1g")
+
+[connection signal="body_entered" from="InteractableDesktop" to="InteractableDesktop" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDesktop" to="InteractableDesktop" method="_on_body_exited"]
