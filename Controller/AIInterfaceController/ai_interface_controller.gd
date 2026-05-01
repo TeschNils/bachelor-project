@@ -45,6 +45,7 @@ func _on_show_ai_interface_requested(interface: String = "default"):
 			gi_container.hide()
 			si_container.show()
 			_set_task_text(tasklist_with_prompts.values()[current_task])
+			InteractionManager.hide_game_hud_requested.emit()
 		"generated":
 			si_container.hide()
 			gi_container.show()
@@ -68,16 +69,19 @@ func _button_text_pressed():
 	AIManager.ai_instructions_requested.emit("text", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
+	InteractionManager.show_game_hud_requested.emit()
 
 func _button_image_pressed():
 	AIManager.ai_instructions_requested.emit("image", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
+	InteractionManager.show_game_hud_requested.emit()
 
 func _button_video_pressed():
 	AIManager.ai_instructions_requested.emit("video", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Serverroom")
+	InteractionManager.show_game_hud_requested.emit()
 
 func _set_tasklist_with_prompts(dict: Dictionary[String, Array]):
 	var new_prompt_dict: Dictionary[String, String] = {}

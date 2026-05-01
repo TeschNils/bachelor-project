@@ -161,6 +161,7 @@ func _show_game_hud():
 		InteractionManager.hide_interaction_container_requested.emit("all")
 
 func _hide_game_hud():
+	_hide_interaction_container("all")
 	current_game_hud.hide()
 	current_game_hud.process_mode = Node.PROCESS_MODE_DISABLED
 
