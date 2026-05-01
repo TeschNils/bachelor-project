@@ -26,32 +26,29 @@ var instruction_images: Dictionary = {
 var current_task: int = 0
 
 func _ready() -> void:
+	_on_hide_ai_interface_requested()
 	AIManager.tasklist_with_prompts_requested.connect(_set_tasklist_with_prompts)
-	await AIManager.tasklist_with_prompts_requested									#NOTE neue func
-	_set_task_text(tasklist_with_prompts.values()[current_task])					#NOTE in neue func
+	await AIManager.tasklist_with_prompts_requested
 	button_q.pressed.connect(_button_q_pressed)
 	button_r.pressed.connect(_button_r_pressed)
 	button_text.pressed.connect(_button_text_pressed)
 	button_image.pressed.connect(_button_image_pressed)
 	button_video.pressed.connect(_button_video_pressed)
-	AIManager.show_generated_instruction_requested.connect(show_ai_interface)
 	gi_button.pressed.connect(_on_gi_button_pressed)
 	AIManager.remove_task_requested.connect(_on_remove_task_requested)
 	InteractionManager.show_ai_interface_requested.connect(_on_show_ai_interface_requested)
 	InteractionManager.hide_ai_interface_requested.connect(_on_hide_ai_interface_requested)
 
-func show_ai_interface(interface: String = "default"):
-	ai_interface.show()
+func _on_show_ai_interface_requested(interface: String = "default"):
 	match interface:
 		"default":
 			gi_container.hide()
 			si_container.show()
+			_set_task_text(tasklist_with_prompts.values()[current_task])
 		"generated":
 			si_container.hide()
 			gi_container.show()
 			_set_generated_instruction()
-
-func _on_show_ai_interface_requested():
 	ai_interface.show()
 
 func _on_hide_ai_interface_requested():
@@ -102,7 +99,7 @@ func _set_generated_instruction():
 
 func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
-	ai_interface.hide()
+	_on_hide_ai_interface_requested()
 	InteractionManager.show_game_hud_requested.emit()
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
 

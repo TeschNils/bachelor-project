@@ -23,7 +23,7 @@ signal hide_tasklist_requested
 signal show_game_hud_requested
 signal hide_game_hud_requested
 #AIInterface
-signal show_ai_interface_requested
+signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested
 #PopUp
 signal popup_text_requested
