@@ -12,6 +12,6 @@ func _on_enable_buzzer_requested():
 			is_interactable = false
 
 func send_instruction():
-	SceneManager.swap_scene_requested.emit("Node2D")
+	SceneManager.swap_scene_requested.emit("Apartment")
 	InteractionManager.hide_game_hud_requested.emit()
 	InteractionManager.show_ai_interface_requested.emit("generated")

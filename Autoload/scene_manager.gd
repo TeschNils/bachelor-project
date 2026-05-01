@@ -1,10 +1,8 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
-	"Apartment": preload("res://Objects/Apartment/apartment.tscn"),
+	"Apartment": preload("res://Scenes/apartment.tscn"),
 	"Serverroom": preload("res://Scenes/server_room.tscn"),
-	"Node2D": preload("res://Scenes/node_2d.tscn"),
-	"Req": preload("res://Objects/Serverroom/requirements_display.tscn")
 }
 
 var scene_root: Node
@@ -31,14 +29,14 @@ func _remove_scene(requested_scene: String):
 	scene_root.get_node(requested_scene).queue_free()
 
 func _swap_scene(to_scene: String):
-	var apartment = scene_root.get_node("Node2D")
+	var apartment = scene_root.get_node("Apartment")
 	for child in scene_root.get_children():
-		if child.name != "Node2D":
+		if child.name != "Apartment":
 			child.queue_free()
-	if to_scene != "Node2D":
+	if to_scene != "Apartment":
 		_instantiate_scene(to_scene)
 		apartment.hide()
 		apartment.process_mode = Node.PROCESS_MODE_DISABLED
-	elif to_scene == "Node2D":
+	elif to_scene == "Apartment":
 		apartment.show()
 		apartment.process_mode = Node.PROCESS_MODE_INHERIT
