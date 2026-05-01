@@ -106,6 +106,7 @@ func _on_gi_button_pressed():
 	_on_hide_ai_interface_requested()
 	InteractionManager.show_game_hud_requested.emit()
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
+	AIManager.reset_current_server_modules.emit()
 
 func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():
