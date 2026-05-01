@@ -6,7 +6,7 @@ func start_visual_interaction():
 	
 func end_visual_interaction():
 	super()
-	if InteractionManager.current_interactable != null and show_popup:
+	if not InteractionManager.current_interactable_list.is_empty() and show_popup:
 		popup_controller.show_popup()
 
 func calculate_operational_costs():

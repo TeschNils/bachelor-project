@@ -56,7 +56,7 @@ func _on_enable_interaction_requested(interactable: String):
 func _disable_interaction_check():
 	if is_oneshot_interaction:
 		is_interactable = false
-		InteractionManager.hide_interaction_container_requested.emit()
+		InteractionManager.hide_interaction_container_requested.emit("all")
 		InteractionManager.hide_popup_button_requested.emit(popup_controller)
 
 func _set_popup_labels():
