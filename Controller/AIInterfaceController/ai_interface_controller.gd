@@ -17,7 +17,7 @@ class_name AIInterfaceController extends Node
 
 var tasklist_with_prompts: Dictionary[String, String] = {}
 var instruction_images: Dictionary = {
-	"take a shower": {
+	"Shower": {
 		"text": preload("res://Assets/UI/Icons/instructions_text.svg"),
 		"image": preload("res://Assets/UI/Icons/instructions_image.svg"),
 		"video": preload("res://Assets/UI/Icons/instructions_video.svg")
@@ -45,15 +45,18 @@ func _on_show_ai_interface_requested(interface: String = "default"):
 			gi_container.hide()
 			si_container.show()
 			_set_task_text(tasklist_with_prompts.values()[current_task])
-			InteractionManager.hide_game_hud_requested.emit()
 		"generated":
 			si_container.hide()
 			gi_container.show()
 			_set_generated_instruction()
+	InteractionManager.hide_game_hud_requested.emit()
+	InteractionManager.disable_apartment_process_requested.emit()
 	ai_interface.show()
 
 func _on_hide_ai_interface_requested():
 	ai_interface.hide()
+	if SceneManager.scene_root != null:
+		InteractionManager.enabale_apartment_process_requested.emit()
 
 func _button_q_pressed():
 	current_task -= 1
@@ -98,7 +101,7 @@ func _set_selection_instruction():
 func _set_generated_instruction():
 	gi_headline.text = "Generated Instruction: How To " + AIManager.get_task_value()
 	for key in instruction_images:
-		if key == AIManager.get_task_value():
+		if key == AIManager.get_task_key():
 			gi_image.texture = instruction_images[key][AIManager.get_format()]
 
 func _on_gi_button_pressed():
