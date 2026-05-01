@@ -1,0 +1,107 @@
+[gd_scene format=4 uid="uid://bu4cfavbru6jn"]
+
+[ext_resource type="PackedScene" uid="uid://brov38wuhncfy" path="res://Objects/Apartment/Doors/door_down_tshape.tscn" id="1_2b4d8"]
+[ext_resource type="PackedScene" uid="uid://umwfmd32f1dt" path="res://Objects/Apartment/Doors/door_horizontal.tscn" id="2_40o56"]
+[ext_resource type="PackedScene" uid="uid://daapp7okesxxw" path="res://Objects/Apartment/Doors/door_left_tshape.tscn" id="3_e11qy"]
+[ext_resource type="PackedScene" uid="uid://0opigpnyes58" path="res://Objects/Apartment/Doors/door_right_tshape.tscn" id="4_rf0f1"]
+[ext_resource type="PackedScene" uid="uid://8uwpwkccab3q" path="res://Objects/Apartment/Doors/door_up_wall.tscn" id="5_srdyx"]
+[ext_resource type="PackedScene" uid="uid://oramfdns2af4" path="res://Objects/Apartment/Doors/door_vertical.tscn" id="6_46re5"]
+[ext_resource type="PackedScene" uid="uid://swibv8kybtjr" path="res://Objects/Apartment/Walls/corner_left_down.tscn" id="7_5sy0k"]
+[ext_resource type="PackedScene" uid="uid://bw7526fr2xrss" path="res://Objects/Apartment/Walls/wall_window_left.tscn" id="8_itpau"]
+[ext_resource type="PackedScene" uid="uid://o6aisofkmo3f" path="res://Objects/Apartment/Walls/wall_window_left_flip.tscn" id="9_yh53c"]
+[ext_resource type="PackedScene" uid="uid://bs0gwrbpr1mi8" path="res://Objects/Apartment/Walls/wall_window_right.tscn" id="10_ky7x8"]
+[ext_resource type="PackedScene" uid="uid://51iulm5vkr8j" path="res://Objects/Apartment/Walls/wall_window_right_duplicate.tscn" id="11_ham1v"]
+[ext_resource type="PackedScene" uid="uid://c4exa8x7vk2yh" path="res://Objects/Apartment/Walls/window_down_wall.tscn" id="12_cy318"]
+[ext_resource type="PackedScene" uid="uid://cdc701pb4iif5" path="res://Objects/Apartment/Walls/window_down_wall_flip.tscn" id="13_wvkb7"]
+[ext_resource type="PackedScene" uid="uid://57yo1vp5jpba" path="res://Objects/Apartment/Walls/window_horizontal.tscn" id="14_vahnm"]
+[ext_resource type="PackedScene" uid="uid://hukk5n6c8bb8" path="res://Objects/Apartment/Walls/window_horizontal_flip.tscn" id="15_6i7ho"]
+[ext_resource type="PackedScene" uid="uid://b1egde686cuh3" path="res://Objects/Apartment/Walls/window_up_wall.tscn" id="16_x0jey"]
+[ext_resource type="PackedScene" uid="uid://muprww3resac" path="res://Objects/Apartment/Walls/window_up_wall_flip.tscn" id="17_hwuw7"]
+[ext_resource type="PackedScene" uid="uid://6ua5dbukdaw7" path="res://Objects/Apartment/Walls/corner_left_up.tscn" id="18_t5y07"]
+[ext_resource type="PackedScene" uid="uid://ca6dsrsscio1j" path="res://Objects/Apartment/Walls/window_vertical.tscn" id="19_x88al"]
+[ext_resource type="PackedScene" uid="uid://cosmugoafsxpg" path="res://Objects/Apartment/Walls/window_vertical_flip.tscn" id="20_l6v6f"]
+[ext_resource type="PackedScene" uid="uid://ck1w5tgi0d3p5" path="res://Objects/Apartment/Walls/corner_right_down.tscn" id="21_7k6la"]
+[ext_resource type="PackedScene" uid="uid://d2l2a4pfkfg5c" path="res://Objects/Apartment/Walls/corner_right_up.tscn" id="22_orvbn"]
+[ext_resource type="PackedScene" uid="uid://3weaf2o54o6d" path="res://Objects/Apartment/Walls/t_shape_left.tscn" id="23_pk63p"]
+[ext_resource type="PackedScene" uid="uid://bhhur3vmsuh1" path="res://Objects/Apartment/Walls/t_shape_right.tscn" id="24_scchh"]
+[ext_resource type="PackedScene" uid="uid://dali5mk71eob" path="res://Objects/Apartment/Walls/t_shape_up.tscn" id="25_hv5pm"]
+[ext_resource type="PackedScene" uid="uid://dly7ohjtqmdg2" path="res://Objects/Apartment/Walls/wall_horizontal.tscn" id="26_nv7ts"]
+[ext_resource type="PackedScene" uid="uid://p3r3np1641k1" path="res://Objects/Apartment/Walls/wall_vertical.tscn" id="27_jy2ah"]
+[ext_resource type="PackedScene" uid="uid://behdakffwl2p6" path="res://Objects/Apartment/Desktop/desktop.tscn" id="28_xw4mh"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="29_ja1j0"]
+[ext_resource type="PackedScene" uid="uid://ccbw3ywk5y1x" path="res://Objects/Blueprint Objects/Object Animation/object_animation.tscn" id="30_40o56"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_sp7ix"]
+resource_name = "Doors"
+scenes/1/scene = ExtResource("1_2b4d8")
+scenes/2/scene = ExtResource("2_40o56")
+scenes/3/scene = ExtResource("3_e11qy")
+scenes/4/scene = ExtResource("4_rf0f1")
+scenes/5/scene = ExtResource("5_srdyx")
+scenes/6/scene = ExtResource("6_46re5")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_njmui"]
+resource_name = "Walls"
+scenes/1/scene = ExtResource("7_5sy0k")
+scenes/2/scene = ExtResource("18_t5y07")
+scenes/3/scene = ExtResource("21_7k6la")
+scenes/4/scene = ExtResource("22_orvbn")
+scenes/5/scene = ExtResource("23_pk63p")
+scenes/6/scene = ExtResource("24_scchh")
+scenes/7/scene = ExtResource("25_hv5pm")
+scenes/8/scene = ExtResource("26_nv7ts")
+scenes/9/scene = ExtResource("27_jy2ah")
+scenes/10/scene = ExtResource("8_itpau")
+scenes/11/scene = ExtResource("9_yh53c")
+scenes/12/scene = ExtResource("10_ky7x8")
+scenes/13/scene = ExtResource("11_ham1v")
+scenes/14/scene = ExtResource("12_cy318")
+scenes/15/scene = ExtResource("13_wvkb7")
+scenes/16/scene = ExtResource("14_vahnm")
+scenes/17/scene = ExtResource("15_6i7ho")
+scenes/18/scene = ExtResource("16_x0jey")
+scenes/19/scene = ExtResource("17_hwuw7")
+scenes/20/scene = ExtResource("19_x88al")
+scenes/21/scene = ExtResource("20_l6v6f")
+
+[sub_resource type="TileSet" id="TileSet_pty31"]
+tile_size = Vector2i(128, 91)
+sources/0 = SubResource("TileSetScenesCollectionSource_sp7ix")
+sources/1 = SubResource("TileSetScenesCollectionSource_njmui")
+
+[node name="Apartment" type="Node2D" unique_id=680913284]
+y_sort_enabled = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=306083647]
+visible = false
+y_sort_enabled = true
+position = Vector2(-391, -75)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAwD/////AAAAAAAABAAAAAAAAAAAAAAABgAAAAEAAQAAAAAACQAAAAIAAQAAAAAABgABAAIAAQAAAAAACAACAAIAAQAAAAAACAADAAIAAQAAAAAABQADAAMAAQAAAAAAFAADAAQAAQAAAAAAAgADAAEAAQAAAAAAEgADAAAAAQAAAAAADgADAP//AQAAAAAAAQACAP//AQAAAAAACgABAP//AQAAAAAADAD+////AQAAAAAACAD9////AQAAAAAACAD8////AQAAAAAAAwD8/wAAAQAAAAAAFQD8/wEAAQAAAAAABwD7/wEAAQAAAAAAAwD7/wIAAQAAAAAAFQD7/wMAAQAAAAAADwD7/wQAAQAAAAAAEwD7/wUAAQAAAAAACQD7/wYAAQAAAAAABAD8/wYAAQAAAAAAEQD9/wYAAQAAAAAAEQD+/wYAAQAAAAAAAgD+/wUAAQAAAAAAAwD//wUAAQAAAAAABwD//wAAAQAAAAAACQD//wEAAQAAAAAABQD//wMAAQAAAAAACQD//wIAAAAAAAAABgD//wQAAQAAAAAACQAAAAQAAQAAAAAABgAAAAMAAAAAAAAABgACAAQAAQAAAAAACAABAAQAAQAAAAAACAAAAAUAAQAAAAAAAgD9/wEAAAAAAAAAAgD+/wEAAQAAAAAACAA=")
+tile_set = SubResource("TileSet_pty31")
+
+[node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("28_xw4mh")]
+position = Vector2(215.00003, 215.00003)
+scale = Vector2(7.75, 7.75)
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("29_ja1j0")]
+position = Vector2(373, 310)
+scale = Vector2(7.535, 7.535)
+speed = 200
+
+[node name="Object Animation" parent="." unique_id=976500219 instance=ExtResource("30_40o56")]
+position = Vector2(791, 292.00003)
+scale = Vector2(7.51, 7.51)
+
+[node name="InteractableAnimation" parent="Object Animation" index="1" unique_id=2063768346]
+object_name = "Shower"
+object_description = "TestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTest"
+is_oneshot_interaction = true
+show_popup = true
+hud_interaction_text = "[F] Take A Shower"
+object_energy = 100
+object_water = 200
+
+[node name="AnimationController" parent="Object Animation" index="2" unique_id=1856126183]
+animation_on_ready = "start"
+
+[editable path="Object Animation"]
