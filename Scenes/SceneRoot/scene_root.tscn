@@ -3,15 +3,29 @@
 [ext_resource type="Script" uid="uid://cnwhv75ow1tji" path="res://Scenes/SceneRoot/scene_root.gd" id="1_4ttrt"]
 [ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/HUDController/hud_controller.gd" id="2_62jr8"]
 [ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="3_oj8qc"]
+[ext_resource type="Script" uid="uid://cb7s2m736q8fc" path="res://Controller/AIInterfaceController/ai_interface_controller.gd" id="4_c67md"]
+[ext_resource type="PackedScene" uid="uid://mjj46im1gm43" path="res://UI/ai_interface.tscn" id="5_qwpja"]
+[ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="6_qwpja"]
 
 [node name="SceneRoot" type="Node2D" unique_id=838344243]
 script = ExtResource("1_4ttrt")
 
 [node name="HUDController" type="Node" parent="." unique_id=1100010531 node_paths=PackedStringArray("current_game_hud")]
 script = ExtResource("2_62jr8")
-current_game_hud = NodePath("../GameHUD")
+current_game_hud = NodePath("GameHUD")
 metadata/_custom_type_script = "uid://m8n5modanmjq"
 
-[node name="GameHUD" parent="." unique_id=1306443805 instance=ExtResource("3_oj8qc")]
+[node name="GameHUD" parent="HUDController" unique_id=1306443805 instance=ExtResource("3_oj8qc")]
+
+[node name="AIInterfaceController" type="Node" parent="." unique_id=676025583 node_paths=PackedStringArray("ai_interface")]
+script = ExtResource("4_c67md")
+ai_interface = NodePath("AIInterface")
+metadata/_custom_type_script = "uid://cb7s2m736q8fc"
+
+[node name="AIInterface" parent="AIInterfaceController" unique_id=1652991902 instance=ExtResource("5_qwpja")]
+
+[node name="TasklistController" type="Node" parent="." unique_id=1891902060]
+script = ExtResource("6_qwpja")
+metadata/_custom_type_script = "uid://dyq8ca0u641e8"
 
 [node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]
