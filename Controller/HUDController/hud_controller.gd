@@ -15,7 +15,7 @@ class_name HUDController extends Node
 @onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 
-@onready var tasklist = current_game_hud.get_node("MarginContainer/VBoxContainer/TaskListMarginContainer/TasklistController")
+@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
 
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
 @onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
@@ -38,12 +38,11 @@ func _ready():
 	InteractionManager.update_operational_costs_requested.connect(_calculate_operational_costs)
 	InteractionManager.show_interaction_container_requested.connect(_show_interaction_container)
 	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
-	InteractionManager.show_tasklist_requested.connect(_show_tasklist)
-	InteractionManager.hide_tasklist_requested.connect(_hide_tasklist)
 	InteractionManager.show_game_hud_requested.connect(_show_game_hud)
 	InteractionManager.hide_game_hud_requested.connect(_hide_game_hud)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
+	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
 	_hide_interaction_container("all")
 	energy_hbox.hide()
 	water_hbox.hide()
@@ -184,12 +183,6 @@ func _hide_interaction_container(node: String):
 			main_interaction_container.hide()
 			second_interaction_container.hide()
 
-func _show_tasklist():
-	tasklist.show()
-
-func _hide_tasklist():
-	tasklist.hide()
-
 func _convert_wh_to_kwh(wh: int):
 	@warning_ignore("integer_division")
 	return wh / 1000
@@ -221,6 +214,9 @@ func _cycle_energy_button():
 func _cycle_water_button():
 	current_water_button_index = (current_water_button_index + 1) % 4
 	_update_water()
+
+func _on_tasklist_button_pressed():
+	InteractionManager.show_tasklist_interface_requested.emit()
 
 func _on_timer_timeout() -> void:
 	_start_clock()

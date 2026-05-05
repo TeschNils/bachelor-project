@@ -5,7 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
 [ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_qbrru"]
 [ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
-[ext_resource type="PackedScene" uid="uid://c6hsn4jllbuk0" path="res://Controller/TasklistController/tasklist_controller.tscn" id="6_4tpbx"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
+device = -1
+keycode = 4194306
+
+[sub_resource type="Shortcut" id="Shortcut_4tpbx"]
+events = [SubResource("InputEventKey_qbrru")]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbrru"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
@@ -43,6 +49,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_constants/separation = 16
 
 [node name="GlobalConsumptionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1908876633]
 layout_mode = 2
@@ -306,6 +313,16 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_4tpbx")
+texture_normal = ExtResource("3_5bqoq")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1608119913]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(101, 34)
@@ -426,8 +443,6 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_top = 80
-
-[node name="TasklistController" parent="MarginContainer/VBoxContainer/TaskListMarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
 
 [node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
