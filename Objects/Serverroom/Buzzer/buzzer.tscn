@@ -44,6 +44,7 @@ shape = SubResource("CircleShape2D_abt8m")
 
 [node name="InteractableBuzzer" parent="." unique_id=2096119478 node_paths=PackedStringArray("animation_controller") instance=ExtResource("2_u82ty")]
 animation_controller = NodePath("../AnimationController")
+hud_interaction_text = "[F] Send Instruction"
 
 [connection signal="body_entered" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_exited"]
