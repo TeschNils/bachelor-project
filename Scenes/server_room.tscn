@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dt7uc3p6oagat"]
 
 [ext_resource type="PackedScene" uid="uid://dw5os3ddco8x8" path="res://Objects/Serverroom/Serverrack/serverrack.tscn" id="1_hacpk"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="1_objro"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="2_8ea0a"]
 [ext_resource type="Script" uid="uid://ysq0b44kie7y" path="res://Controller/RequirementsController/requirements_controller.gd" id="3_e27h6"]
 [ext_resource type="PackedScene" uid="uid://m832hh7vmc3p" path="res://Objects/Serverroom/requirements_display.tscn" id="4_objro"]
@@ -29,10 +30,15 @@ scale = Vector2(9.24, 9.24)
 server_type = "video"
 max_modules = 4
 
+[node name="PlayerController" type="Node" parent="." unique_id=541952477 node_paths=PackedStringArray("player")]
+script = ExtResource("1_objro")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
+
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_8ea0a")]
 position = Vector2(913.00006, 561.00006)
 scale = Vector2(7.73, 7.73)
-speed = 200
+speed = 300
 
 [node name="RequirementsController" type="Node" parent="." unique_id=641434322 node_paths=PackedStringArray("requirements_display")]
 script = ExtResource("3_e27h6")

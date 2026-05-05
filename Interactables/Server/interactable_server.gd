@@ -10,6 +10,7 @@ func add_module():
 		print("current_modules: " + str(current_modules))					#NOTE
 		AIManager.update_module_count_requested.emit(server_type, 1)
 		AIManager.current_held_module = ""
+		InteractionManager.module_placed.emit()
 		print(AIManager.current_held_module)								#NOTE
 		_update_sprite()
 		_update_hud_container()
@@ -23,6 +24,7 @@ func remove_module():
 		print("current_modules: " + str(current_modules))					#NOTE
 		AIManager.update_module_count_requested.emit(server_type, -1)
 		AIManager.current_held_module = server_type
+		InteractionManager.module_picked.emit(AIManager.current_held_module)
 		print(AIManager.current_held_module)								#NOTE
 		_update_sprite()
 		_update_hud_container()
