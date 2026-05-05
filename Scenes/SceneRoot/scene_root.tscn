@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="3_oj8qc"]
 [ext_resource type="Script" uid="uid://cb7s2m736q8fc" path="res://Controller/AIInterfaceController/ai_interface_controller.gd" id="4_c67md"]
 [ext_resource type="PackedScene" uid="uid://mjj46im1gm43" path="res://UI/ai_interface.tscn" id="5_qwpja"]
-[ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="6_qwpja"]
+[ext_resource type="Script" uid="uid://b6sarcpx8nyae" path="res://Controller/TaskListInterfaceController/tasklist_interface_controller.gd" id="6_boddp"]
+[ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
 
 [node name="SceneRoot" type="Node2D" unique_id=838344243]
 script = ExtResource("1_4ttrt")
@@ -24,8 +25,11 @@ metadata/_custom_type_script = "uid://cb7s2m736q8fc"
 
 [node name="AIInterface" parent="AIInterfaceController" unique_id=1652991902 instance=ExtResource("5_qwpja")]
 
-[node name="TasklistController" type="Node" parent="." unique_id=1891902060]
-script = ExtResource("6_qwpja")
-metadata/_custom_type_script = "uid://dyq8ca0u641e8"
+[node name="TaskListInterfaceController" type="Node" parent="." unique_id=1753289362 node_paths=PackedStringArray("tasklist_interface")]
+script = ExtResource("6_boddp")
+tasklist_interface = NodePath("TaskListInterface")
+metadata/_custom_type_script = "uid://b6sarcpx8nyae"
+
+[node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
 
 [node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]

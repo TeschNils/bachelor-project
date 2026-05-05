@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cwms4uo6rr7p8"]
+
+[ext_resource type="PackedScene" uid="uid://c4byxxfqpa2ov" path="res://UI/tasklist.tscn" id="1_1nafw"]
+[ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="1_aurow"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_aurow"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_aurow"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="InputEventKey" id="InputEventKey_127qo"]
+device = -1
+keycode = 4194306
+
+[sub_resource type="Shortcut" id="Shortcut_127qo"]
+events = [SubResource("InputEventKey_aurow"), SubResource("InputEventKey_127qo")]
+
+[node name="TaskListInterface" type="CanvasLayer" unique_id=1029462060]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2132920469]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 476
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=684550343]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AspectRatioContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer" unique_id=521210357]
+custom_minimum_size = Vector2(981, 981)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=489209543]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tasklist" parent="MarginContainer/VBoxContainer/AspectRatioContainer/TextureRect" unique_id=87047113 instance=ExtResource("1_1nafw")]
+layout_mode = 0
+
+[node name="TasklistController" type="Node" parent="MarginContainer/VBoxContainer/AspectRatioContainer/TextureRect" unique_id=1119960812 node_paths=PackedStringArray("task_list")]
+script = ExtResource("1_aurow")
+task_list = NodePath("../Tasklist")
+metadata/_custom_type_script = "uid://dyq8ca0u641e8"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=506918691]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 2
+
+[node name="Button" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=945589569]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+shortcut = SubResource("Shortcut_127qo")
+texture_normal = ExtResource("2_aurow")
+ignore_texture_size = true
+stretch_mode = 4
