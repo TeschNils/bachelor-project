@@ -11,13 +11,13 @@ keycode = 81
 [sub_resource type="Shortcut" id="Shortcut_w3qii"]
 events = [SubResource("InputEventKey_irja6")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_rw1yp"]
+[sub_resource type="InputEventKey" id="InputEventKey_w3qii"]
 device = -1
-keycode = 82
-unicode = 114
+keycode = 69
+unicode = 101
 
 [sub_resource type="Shortcut" id="Shortcut_30p0r"]
-events = [SubResource("InputEventKey_rw1yp")]
+events = [SubResource("InputEventKey_w3qii")]
 
 [node name="AIInterface" type="CanvasLayer" unique_id=1652991902]
 
@@ -294,4 +294,4 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 theme = ExtResource("3_rw1yp")
-text = "Read Instruction"
+text = "Done"
