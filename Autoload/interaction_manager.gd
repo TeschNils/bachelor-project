@@ -18,8 +18,8 @@ signal player_end_interaction_requested
 signal update_operational_costs_requested(energy: int, water: int)
 signal show_interaction_container_requested(text: String, node: String)
 signal hide_interaction_container_requested(node: String)
-signal show_tasklist_requested
-signal hide_tasklist_requested
+signal show_tasklist_interface_requested
+signal hide_tasklist_interface_requested
 signal show_game_hud_requested
 signal hide_game_hud_requested
 #AIInterface
