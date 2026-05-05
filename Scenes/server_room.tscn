@@ -14,6 +14,21 @@
 position = Vector2(712, 373)
 scale = Vector2(9.24, 9.24)
 
+[node name="InteractableServer" parent="Serverrack Text" index="3" unique_id=633583721]
+object_name = null
+object_description = null
+is_oneshot_interaction = null
+show_popup = null
+show_speech_bubble = null
+crossout_task = null
+hud_interaction_text = null
+freeze_player = null
+hide_player = null
+object_energy = null
+object_water = null
+text_to_start_interaction = null
+text_to_end_interaction = null
+
 [node name="Serverrack Image" parent="." unique_id=1117065086 instance=ExtResource("1_hacpk")]
 position = Vector2(549, 373)
 scale = Vector2(9.24, 9.24)
@@ -21,6 +36,19 @@ scale = Vector2(9.24, 9.24)
 [node name="InteractableServer" parent="Serverrack Image" index="3" unique_id=633583721]
 server_type = "image"
 max_modules = 4
+object_name = null
+object_description = null
+is_oneshot_interaction = null
+show_popup = null
+show_speech_bubble = null
+crossout_task = null
+hud_interaction_text = null
+freeze_player = null
+hide_player = null
+object_energy = null
+object_water = null
+text_to_start_interaction = null
+text_to_end_interaction = null
 
 [node name="Serverrack Video" parent="." unique_id=1764212673 instance=ExtResource("1_hacpk")]
 position = Vector2(383, 373)
@@ -29,6 +57,19 @@ scale = Vector2(9.24, 9.24)
 [node name="InteractableServer" parent="Serverrack Video" index="3" unique_id=633583721]
 server_type = "video"
 max_modules = 4
+object_name = null
+object_description = null
+is_oneshot_interaction = null
+show_popup = null
+show_speech_bubble = null
+crossout_task = null
+hud_interaction_text = null
+freeze_player = null
+hide_player = null
+object_energy = null
+object_water = null
+text_to_start_interaction = null
+text_to_end_interaction = null
 
 [node name="PlayerController" type="Node" parent="." unique_id=541952477 node_paths=PackedStringArray("player")]
 script = ExtResource("1_objro")

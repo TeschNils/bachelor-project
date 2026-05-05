@@ -30,6 +30,8 @@ signal hide_ai_interface_requested
 #PopUp
 signal popup_labels_sent(target: PopupController, object_name: String, object_description: String, object_energy: String, object_water: String, text_to_start_interaction: String)
 signal hide_popup_button_requested(target: PopupController)
+#SpeechBubble
+signal speech_bubble_name_sent(target: SpeechBubbleController, object_name: String)
 #Tasklist
 signal instantiate_task_requested(key: String, index: int)
 signal cross_out_task_requested(key: String)

@@ -3,6 +3,7 @@ class_name Interactable extends Area2D
 @export_group("Controller")
 @export var animation_controller: AnimationController
 @export var popup_controller: PopupController
+@export var speech_bubble_controller: SpeechBubbleController
 @export var operational_costs_controller: OperationalCostsController
 @export var collision_controller: CollisionController
 
@@ -12,6 +13,7 @@ class_name Interactable extends Area2D
 @export var is_interactable: bool = false
 @export var is_oneshot_interaction: bool
 @export var show_popup: bool = false
+@export var show_speech_bubble: bool = false
 @export var crossout_task: bool = false
 @export var hud_interaction_text: String
 
@@ -33,6 +35,9 @@ func _ready() -> void:
 	if popup_controller != null:
 		await popup_controller.ready
 		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
+	if speech_bubble_controller != null:
+		await speech_bubble_controller.ready
+		InteractionManager.speech_bubble_name_sent.emit(speech_bubble_controller, object_name)
 
 func start_visual_interaction():
 	is_busy = true
@@ -70,12 +75,16 @@ func _on_body_entered(body: Node2D) -> void:
 				InteractionManager.show_interaction_container_requested.emit(hud_interaction_text, "main")
 		if show_popup:
 			popup_controller.show_popup()
+		if show_speech_bubble:
+			speech_bubble_controller.show_speech_bubble()
 	
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.unregister(self)
 	if show_popup:
 		popup_controller.hide_popup()
+	if show_speech_bubble:
+		speech_bubble_controller.hide_speech_bubble()
 	if not InteractionManager.current_interactable_list.is_empty():
 		for interactable in InteractionManager.current_interactable_list:
 			if not interactable.is_interactable and interactable is not InteractableServer:

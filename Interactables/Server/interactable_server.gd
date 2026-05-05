@@ -56,11 +56,15 @@ func _update_hud_container():
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
+		if show_speech_bubble:
+			speech_bubble_controller.show_speech_bubble()
 		_update_hud_container()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.unregister(self)
+		if show_speech_bubble:
+			speech_bubble_controller.hide_speech_bubble()
 		if not InteractionManager.current_interactable_list.is_empty():
 			for interactable in InteractionManager.current_interactable_list:
 				if not interactable.is_interactable and interactable is not InteractableServer:
