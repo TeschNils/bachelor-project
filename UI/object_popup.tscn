@@ -17,19 +17,19 @@ default_font_size = 29
 
 [node name="PopUp" type="TextureRect" unique_id=1171018397]
 z_index = 1
-custom_minimum_size = Vector2(294, 266)
+custom_minimum_size = Vector2(294, 200)
 offset_right = 294.0
-offset_bottom = 254.0
+offset_bottom = 200.0
 size_flags_horizontal = 4
 size_flags_vertical = 0
 texture = ExtResource("1_pshdr")
 expand_mode = 1
 
 [node name="ContentMargin" type="MarginContainer" parent="." unique_id=1626988666]
-custom_minimum_size = Vector2(294, 258)
+custom_minimum_size = Vector2(294, 200)
 layout_mode = 0
 offset_right = 294.0
-offset_bottom = 258.0
+offset_bottom = 200.0
 size_flags_vertical = 0
 theme = SubResource("Theme_bu38d")
 theme_override_constants/margin_left = 24
@@ -70,6 +70,7 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="AICosts" type="VBoxContainer" parent="ContentMargin/Content/VBoxContainer" unique_id=28357759]
+visible = false
 custom_minimum_size = Vector2(246, 62)
 layout_mode = 2
 size_flags_vertical = 0
