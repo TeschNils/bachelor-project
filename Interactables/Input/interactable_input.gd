@@ -7,15 +7,9 @@ var calculation_session_id: int = 0
 var current_energy: int = 0
 var current_water: int = 0
 
-func start_visual_interaction():
-	super()
-	popup_controller.set_button_text(text_to_end_interaction)
-	#hier muss evtl noch popup.hide()
-	
 func end_visual_interaction():
-	popup_controller.set_button_text(text_to_start_interaction)
 	super()
-	InteractionManager.update_operational_costs_requested.emit(current_energy, current_water)
+	InteractionManager.update_operational_costs_requested.emit(current_energy + ai_energy, current_water + ai_water)
 	_reset_calculated_costs()
 	#hier muss evtl noch popup.show()
 
@@ -35,8 +29,8 @@ func calculate_operational_costs():
 
 		var old_energy = current_energy
 		var old_water = current_water
-		current_energy += object_energy
-		current_water += object_water
+		current_energy += object_energy + ai_energy
+		current_water += object_water + ai_water
 		
 		var tween = create_tween()
 		tween.tween_method(

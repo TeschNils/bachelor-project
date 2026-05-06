@@ -24,9 +24,8 @@ class_name Interactable extends Area2D
 @export_group("PopUp")
 @export_range(0, 1000, 1, "or_greater") var object_energy: int = 0
 @export_range(0, 1000, 1, "or_greater") var object_water: int = 0
-@export var text_to_start_interaction: String
-@export var text_to_end_interaction: String
-
+var ai_energy: int = 0
+var ai_water: int = 0
 
 var is_busy: bool = false
 
@@ -34,7 +33,8 @@ func _ready() -> void:
 	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
 	if popup_controller != null:
 		await popup_controller.ready
-		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water), text_to_start_interaction)
+		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water))
+		InteractionManager.generated_instruction_costs_requested.connect(_on_generated_instruction_costs_requested)
 	if speech_bubble_controller != null:
 		await speech_bubble_controller.ready
 		InteractionManager.speech_bubble_name_sent.emit(speech_bubble_controller, object_name)
@@ -59,11 +59,24 @@ func _on_enable_interaction_requested(interactable: String):
 	if object_name == interactable:
 		is_interactable = true
 
+func _on_generated_instruction_costs_requested(interactable: String, format: String):
+	if object_name == interactable:
+		popup_controller.set_generated_instruction_costs(format)
+		match format:
+			"text":
+				ai_energy = 1
+				ai_water = 0
+			"image":
+				ai_energy = 60
+				ai_water = 0
+			"video":
+				ai_energy = 19400
+				ai_water = 0
+
 func _disable_interaction_check():
 	if is_oneshot_interaction:
 		is_interactable = false
 		InteractionManager.hide_interaction_container_requested.emit("all")
-		InteractionManager.hide_popup_button_requested.emit(popup_controller)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

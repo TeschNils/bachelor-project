@@ -108,6 +108,7 @@ func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
 	_on_hide_ai_interface_requested()
 	InteractionManager.show_game_hud_requested.emit()
+	InteractionManager.generated_instruction_costs_requested.emit(AIManager.get_task_key(), AIManager.get_format())
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
 	AIManager.reset_current_server_modules.emit()
 
