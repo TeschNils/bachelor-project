@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://c4byxxfqpa2ov" path="res://UI/tasklist.tscn" id="1_1nafw"]
 [ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="1_aurow"]
-[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_aurow"]
+[ext_resource type="Texture2D" uid="uid://cbml40mwh3pdj" path="res://Assets/UI/Keys/Close/Close_Icon.png" id="3_aurow"]
+[ext_resource type="Texture2D" uid="uid://dx6li0bfycls2" path="res://Assets/UI/Keys/Close/Close_Icon_Pressed.png" id="4_127qo"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_aurow"]
 device = -1
@@ -59,6 +60,8 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 shortcut = SubResource("Shortcut_127qo")
-texture_normal = ExtResource("2_aurow")
+texture_normal = ExtResource("3_aurow")
+texture_pressed = ExtResource("4_127qo")
+texture_hover = ExtResource("4_127qo")
 ignore_texture_size = true
 stretch_mode = 4

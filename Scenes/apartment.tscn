@@ -81,7 +81,6 @@ tile_set = SubResource("TileSet_pty31")
 
 [node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("28_xw4mh")]
 position = Vector2(215.00003, 215.00003)
-scale = Vector2(7.75, 7.75)
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("29_ja1j0")]
 position = Vector2(373, 310)
