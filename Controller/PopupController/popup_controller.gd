@@ -26,13 +26,13 @@ func set_generated_instruction_costs(format: String):
 	match format:
 		"text":
 			ai_energy.text = "1 wH"
-			ai_water.text = "text"
+			ai_water.text = "text ml"
 		"image":
 			ai_energy.text = "60 wH"
-			ai_water.text = "image"
+			ai_water.text = "image ml"
 		"video":
 			ai_energy.text = "19400 wH"
-			ai_water.text = "video"
+			ai_water.text = "video ml"
 	_show_ai_costs_container()
 	_calculate_popup_size()
 
@@ -40,8 +40,8 @@ func _on_popup_labels_sent(popup_controller: PopupController, object: String, de
 	if popup_controller == self:
 		object_name.text = object
 		object_description.text = description
-		object_energy.text = energy
-		object_water.text = water
+		object_energy.text = energy + " wH"
+		object_water.text = water + " ml"
 	_calculate_popup_size()
 
 func _calculate_popup_size():
