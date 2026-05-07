@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8bfhmkd7v0o0"
-path="res://.godot/imported/Desktop.png-c411dd05bf09cc98eb42974c396c5ed5.ctex"
+uid="uid://nb2wch0yi1o3"
+path="res://.godot/imported/Lamp.png-edefc96fda3d050858e44c63fd2da27c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Objects/Desktop.png"
-dest_files=["res://.godot/imported/Desktop.png-c411dd05bf09cc98eb42974c396c5ed5.ctex"]
+source_file="res://Assets/Objects/Childrens Room/Lamp.png"
+dest_files=["res://.godot/imported/Lamp.png-edefc96fda3d050858e44c63fd2da27c.ctex"]
 
 [params]
 
