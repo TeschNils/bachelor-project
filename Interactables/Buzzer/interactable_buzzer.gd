@@ -12,5 +12,5 @@ func _on_enable_buzzer_requested():
 			is_interactable = false
 
 func send_instruction():
-	SceneManager.swap_scene_requested.emit("Apartment")
+	SceneManager.swap_scene_requested.emit("Serverroom", "Office")
 	InteractionManager.show_ai_interface_requested.emit("generated")

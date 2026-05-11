@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://mjj46im1gm43" path="res://UI/ai_interface.tscn" id="5_qwpja"]
 [ext_resource type="Script" uid="uid://b6sarcpx8nyae" path="res://Controller/TaskListInterfaceController/tasklist_interface_controller.gd" id="6_boddp"]
 [ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
+[ext_resource type="PackedScene" uid="uid://b14ndcpt8vd0v" path="res://Scenes/kitchen.tscn" id="9_5keml"]
+[ext_resource type="PackedScene" uid="uid://bu4cfavbru6jn" path="res://Scenes/office.tscn" id="10_w7jjp"]
+
 
 [node name="SceneRoot" type="Node2D" unique_id=838344243]
 script = ExtResource("1_4ttrt")
@@ -33,3 +36,11 @@ metadata/_custom_type_script = "uid://b6sarcpx8nyae"
 [node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
 
 [node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]
+
+[node name="Apartment" type="Node2D" parent="CurrentScene" unique_id=1913185216]
+
+[node name="Kitchen" parent="CurrentScene/Apartment" unique_id=856899690 instance=ExtResource("9_5keml")]
+process_mode = 4
+visible = false
+
+[node name="Office" parent="CurrentScene/Apartment" unique_id=680913284 instance=ExtResource("10_w7jjp")]

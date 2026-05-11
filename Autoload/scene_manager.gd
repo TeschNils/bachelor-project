@@ -1,15 +1,19 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
-	"Apartment": preload("res://Scenes/apartment.tscn"),
+	"Office": preload("res://Scenes/office.tscn"),
 	"Serverroom": preload("res://Scenes/server_room.tscn"),
+	"Kitchen": preload("res://Scenes/kitchen.tscn"),
+	"Childsroom": preload("res://Scenes/childrens_room.tscn"),
+	"Livingroom": preload("res://Scenes/living_room.tscn"),
+	"Bathroom": preload("res://Scenes/bathroom.tscn")
 }
 
 var scene_root: Node
 
 signal instantiate_scene_requested(scene: String)
 signal remove_scene_requested(scene: String)
-signal swap_scene_requested(to_scene: String)
+signal swap_scene_requested(from_scene: String, to_scene: String)
 signal root_registered
 
 func _ready() -> void:
@@ -30,18 +34,23 @@ func _instantiate_scene(requested_scene: String):
 func _remove_scene(requested_scene: String):
 	scene_root.get_node(requested_scene).queue_free()
 
-func _swap_scene(to_scene: String):
+func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
-	for child in scene_root.get_children():
-		if child.name != "Apartment":
-			child.queue_free()
-	if to_scene != "Apartment":
+	if to_scene == "Serverroom":
 		_instantiate_scene(to_scene)
-		apartment.hide()
-		apartment.process_mode = Node.PROCESS_MODE_DISABLED
-	elif to_scene == "Apartment":
-		apartment.show()
-		apartment.process_mode = Node.PROCESS_MODE_INHERIT
+		apartment.get_node(from_scene).hide()
+		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
+	elif to_scene == "Office" and from_scene == "Serverroom":
+		for child in scene_root.get_children():
+			if not child.name == "Apartment":
+				child.queue_free()
+		apartment.get_node("Office").show()
+		apartment.get_node("Office").process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		apartment.get_node(from_scene).hide()
+		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
+		apartment.get_node(to_scene).show()
+		apartment.get_node(to_scene).process_mode = Node.PROCESS_MODE_INHERIT
 
 func _on_disable_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")

@@ -26,7 +26,6 @@ func _ready() -> void:
 	self.ai_instructions_requested.connect(_on_ai_instructions_requested)
 	self.update_module_count_requested.connect(_update_module_count)
 	self.reset_current_server_modules.connect(_on_reset_current_server_modules)
-	SceneManager.instantiate_scene_requested.emit("Apartment")					#NOTE
 
 func get_task_key():
 	var sub_dict = current_instruction["task"]
