@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dphlhlre1voxb"]
+
+[ext_resource type="Texture2D" uid="uid://byq28ggffn5o0" path="res://Assets/Objects/Living Room/Cactus.png" id="1_la32j"]
+[ext_resource type="Texture2D" uid="uid://bjsor53j3xgbt" path="res://Assets/Objects/Living Room/Elephant_Plant01.png" id="2_wf7x3"]
+[ext_resource type="Texture2D" uid="uid://beuhlg7pv2lnj" path="res://Assets/Objects/Living Room/Tv.png" id="3_dr6f2"]
+[ext_resource type="Texture2D" uid="uid://bdq7qxqlm8kh4" path="res://Assets/Objects/Living Room/Sofa.png" id="4_1n8lk"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="5_wfv14"]
+
+[node name="LivingRoom" type="Node2D" unique_id=1190733353]
+
+[node name="Cactus" type="Sprite2D" parent="." unique_id=685957720]
+position = Vector2(629, 374.00003)
+scale = Vector2(1.2890625, 1.2890625)
+texture = ExtResource("1_la32j")
+
+[node name="ElephantPlant01" type="Sprite2D" parent="." unique_id=496699206]
+position = Vector2(1902, 569)
+scale = Vector2(1.0996094, 1.0996094)
+texture = ExtResource("2_wf7x3")
+
+[node name="Tv" type="Sprite2D" parent="." unique_id=2024207853]
+position = Vector2(942, 500)
+scale = Vector2(1.9238281, 1.9238281)
+texture = ExtResource("3_dr6f2")
+
+[node name="Sofa" type="Sprite2D" parent="." unique_id=2139389501]
+position = Vector2(-60.000008, 451.00003)
+scale = Vector2(2.9599612, 2.9599612)
+texture = ExtResource("4_1n8lk")
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("5_wfv14")]
+position = Vector2(1083, 975)
