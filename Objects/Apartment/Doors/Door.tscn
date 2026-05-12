@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dbrut27ausvuk"]
 
 [ext_resource type="Script" uid="uid://bc0lpfcpmb73n" path="res://Objects/Apartment/Doors/door.gd" id="1_tk05h"]
-[ext_resource type="Texture2D" uid="uid://ch0tri8h7x1u6" path="res://Assets/Objects/Childrens Room/Door_Childrens_Room.png" id="2_sjmy8"]
+[ext_resource type="Texture2D" uid="uid://bgd1gu6dimvme" path="res://Assets/Objects/Door.png" id="2_sjmy8"]
 [ext_resource type="Script" uid="uid://b2batfk5gx5ix" path="res://Interactables/Door/interactable_door.gd" id="3_qa4b3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s3pau"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa4b3"]
 atlas = ExtResource("2_sjmy8")
 region = Rect2(0, 0, 512, 768)
 
@@ -12,7 +12,7 @@ region = Rect2(0, 0, 512, 768)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s3pau")
+"texture": SubResource("AtlasTexture_qa4b3")
 }],
 "loop": true,
 "name": &"default",
