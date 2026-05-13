@@ -1,6 +1,7 @@
 extends Node
 
 var current_interactable_list: Array[Interactable] = []
+var current_held_object: Node = null
 
 #Interactable
 signal player_interaction_started(target: Interactable)
@@ -40,6 +41,10 @@ signal remove_task_requested(key: String)
 #Apartment
 signal disable_apartment_process_requested
 signal enabale_apartment_process_requested
+#PickUp Object
+signal object_picked(object: Node)
+signal object_put_down(object: Node)
+signal update_hud
 
 func register(interactable: Interactable):
 	current_interactable_list.append(interactable)

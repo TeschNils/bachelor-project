@@ -15,6 +15,7 @@ signal instantiate_scene_requested(scene: String)
 signal remove_scene_requested(scene: String)
 signal swap_scene_requested(from_scene: String, to_scene: String)
 signal root_registered
+signal scene_switched
 
 func _ready() -> void:
 	self.instantiate_scene_requested.connect(_instantiate_scene)
@@ -51,6 +52,7 @@ func _swap_scene(from_scene: String, to_scene: String):
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 		apartment.get_node(to_scene).show()
 		apartment.get_node(to_scene).process_mode = Node.PROCESS_MODE_INHERIT
+	self.scene_switched.emit()
 
 func _on_disable_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")
