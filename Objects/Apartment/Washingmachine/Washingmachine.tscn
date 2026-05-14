@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://dydqdbf1iw8eq"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Washingmachine/washingmachine.gd" id="1_7b22f"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="1_e50m3"]
+[ext_resource type="Texture2D" uid="uid://ctc5gvyunvh7a" path="res://Assets/Objects/Bathroom/Washingmachine00.png" id="2_7yw6a"]
+[ext_resource type="Script" uid="uid://bvojrbo0jyuxv" path="res://Interactables/Washingmachine/interactable_washingmachine.gd" id="2_d12lw"]
+[ext_resource type="Texture2D" uid="uid://bx2vx1vn3le6v" path="res://Assets/Objects/Bathroom/Washingmachine03.png" id="3_tppt1"]
+[ext_resource type="Texture2D" uid="uid://c2qstc6dqv221" path="res://Assets/Objects/Bathroom/Washingmachine04.png" id="4_ekxm0"]
+[ext_resource type="Texture2D" uid="uid://3v32aogwp2n3" path="res://Assets/Objects/Bathroom/Washingmachine01.png" id="5_d8mve"]
+[ext_resource type="Texture2D" uid="uid://cohkisaf5dsv8" path="res://Assets/Objects/Bathroom/Washingmachine02.png" id="6_vf1m2"]
+[ext_resource type="Texture2D" uid="uid://c8vstag0gsnhr" path="res://Assets/Objects/Bathroom/Washingmachine05.png" id="7_7b22f"]
+[ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="9_vf1m2"]
+[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operational_costs_controller.gd" id="10_7b22f"]
+[ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="11_1nktn"]
+[ext_resource type="PackedScene" uid="uid://b2gxdsw8yr1r7" path="res://UI/object_popup.tscn" id="12_6rkdf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nktn"]
+atlas = ExtResource("2_7yw6a")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rkdf"]
+atlas = ExtResource("3_tppt1")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_parxu"]
+atlas = ExtResource("4_ekxm0")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jw4k"]
+atlas = ExtResource("2_7yw6a")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw7mw"]
+atlas = ExtResource("5_d8mve")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8kvc"]
+atlas = ExtResource("6_vf1m2")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkxyc"]
+atlas = ExtResource("7_7b22f")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q7bt"]
+atlas = ExtResource("3_tppt1")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nktn")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rkdf")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_parxu")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jw4k")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw7mw")
+}],
+"loop": true,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8kvc")
+}],
+"loop": true,
+"name": &"4.1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkxyc")
+}],
+"loop": true,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q7bt")
+}],
+"loop": true,
+"name": &"6",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(446, 412)
+
+[node name="Washingmachine" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_7b22f")
+interactable = NodePath("InteractableWashingmachine")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_e50m3")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"6"
+
+[node name="InteractableWashingmachine" type="Area2D" parent="." unique_id=1596075427 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+script = ExtResource("2_d12lw")
+required_pickup = "Laundry"
+remove_pickup_on_interaction = true
+timer = 1.0
+animation_controller = NodePath("../AnimationController")
+popup_controller = NodePath("../PopupController")
+operational_costs_controller = NodePath("../OperationalCostsController")
+object_name = "Washingmachine"
+object_description = "Eine sehr sparsame Waschmaschine, die immer im Eco Modus läuft :))))"
+is_interactable = true
+show_popup = true
+object_energy = 10
+object_water = 20
+metadata/_custom_type_script = "uid://bvojrbo0jyuxv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableWashingmachine" unique_id=1605010346]
+position = Vector2(1, 411)
+shape = SubResource("RectangleShape2D_parxu")
+
+[node name="PopupController" type="Node" parent="." unique_id=1858110360 node_paths=PackedStringArray("popup")]
+script = ExtResource("9_vf1m2")
+popup = NodePath("../PopUp")
+metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
+
+[node name="OperationalCostsController" type="Node" parent="." unique_id=377152739 node_paths=PackedStringArray("oc_label")]
+script = ExtResource("10_7b22f")
+oc_label = NodePath("../OperationalCostsLabel")
+metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
+
+[node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("11_1nktn")]
+offset_left = -48.0
+offset_top = -329.0
+offset_right = 48.0
+offset_bottom = -269.0
+scale = Vector2(1.645, 1.645)
+
+[node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("12_6rkdf")]
+offset_left = 226.0
+offset_top = -205.0
+offset_right = 525.0
+offset_bottom = 137.0
+scale = Vector2(1.645, 1.645)
+
+[connection signal="body_entered" from="InteractableWashingmachine" to="InteractableWashingmachine" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableWashingmachine" to="InteractableWashingmachine" method="_on_body_exited"]
