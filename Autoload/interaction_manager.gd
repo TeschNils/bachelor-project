@@ -45,6 +45,8 @@ signal enabale_apartment_process_requested
 signal object_picked(object: Node)
 signal object_put_down(object: Node)
 signal update_hud
+signal remove_pickup_requested
+signal give_player_pickup_requested(pickup: String)
 
 func register(interactable: Interactable):
 	current_interactable_list.append(interactable)

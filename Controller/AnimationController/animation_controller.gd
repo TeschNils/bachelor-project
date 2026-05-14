@@ -1,7 +1,7 @@
 class_name AnimationController extends Node
 
 @export var sprite: AnimatedSprite2D
-@export_enum("start", "empty") var animation_on_ready: String
+@export_enum("start", "empty", "0") var animation_on_ready: String
 
 var start_animation: StringName = &"start"
 var end_animation: StringName = &"end"

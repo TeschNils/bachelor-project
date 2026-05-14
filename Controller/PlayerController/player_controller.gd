@@ -12,6 +12,8 @@ func _ready() -> void:
 	InteractionManager.object_picked.connect(_on_object_picked)
 	InteractionManager.object_put_down.connect(_on_object_put_down)
 	SceneManager.scene_switched.connect(_on_scene_switched)
+	InteractionManager.remove_pickup_requested.connect(_on_remove_pickup_requested)
+	InteractionManager.give_player_pickup_requested.connect(_on_give_player_pickup_requested)
 
 func freeze():
 	player.set_physics_process(false)
@@ -69,6 +71,20 @@ func _on_scene_switched():
 		for child in marker.get_children():
 			child.queue_free()
 
+func _on_give_player_pickup_requested(pickup: String):
+	if InteractionManager.current_held_object == null and get_parent().process_mode != PROCESS_MODE_DISABLED:
+		var format_path = "res://Objects/Apartment/PickUps/%s.tscn"
+		var actual_path = format_path %pickup
+		var blueprint_object = load(actual_path)
+		marker.add_child(blueprint_object.instantiate())
+		var instantiated_object = null
+		for child in marker.get_children():
+			if child.name == pickup:
+				instantiated_object = child
+		if instantiated_object:
+			instantiated_object.global_position = marker.global_position
+			InteractionManager.current_held_object = instantiated_object
+
 func _on_object_picked(object: Node):
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
 		InteractionManager.current_held_object = object
@@ -79,3 +95,7 @@ func _on_object_put_down(object: Node):
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
 		InteractionManager.current_held_object = null
 		object.reparent(self.get_parent())
+
+func _on_remove_pickup_requested():
+	for child in marker.get_children():
+		child.queue_free()
