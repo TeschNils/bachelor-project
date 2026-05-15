@@ -20,7 +20,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o2u41"]
-size = Vector2(534, 291)
+size = Vector2(534, 520.5)
 
 [node name="Door" type="Node2D" unique_id=562266125]
 script = ExtResource("1_x6ylx")
@@ -35,7 +35,7 @@ script = ExtResource("3_xbkb7")
 metadata/_custom_type_script = "uid://b2batfk5gx5ix"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDoor" unique_id=91678137]
-position = Vector2(3, 145)
+position = Vector2(3, 30.25)
 shape = SubResource("RectangleShape2D_o2u41")
 
 [connection signal="body_entered" from="InteractableDoor" to="InteractableDoor" method="_on_body_entered"]
