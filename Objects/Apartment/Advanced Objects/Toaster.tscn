@@ -90,7 +90,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
 sprite_frames = SubResource("SpriteFrames_sjncj")
-animation = &"3"
+animation = &"2.1"
 
 [node name="InteractableToaster" type="Area2D" parent="." unique_id=704569391 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
 script = ExtResource("7_gxp0k")
@@ -122,17 +122,17 @@ oc_label = NodePath("../OperationalCostsLabel")
 metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
 
 [node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("12_8o4hh")]
-offset_left = -80.0
-offset_top = -266.0
-offset_right = 16.0
-offset_bottom = -206.0
+offset_left = -85.0
+offset_top = -237.00002
+offset_right = 11.0
+offset_bottom = -177.00002
 scale = Vector2(1.645, 1.645)
 
 [node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("13_362c5")]
-offset_left = 147.00002
-offset_top = -249.0
-offset_right = 446.0
-offset_bottom = 93.0
+offset_left = 132.00002
+offset_top = -184.0
+offset_right = 431.0
+offset_bottom = 158.0
 scale = Vector2(1.645, 1.645)
 
 [connection signal="body_entered" from="InteractableToaster" to="InteractableToaster" method="_on_body_entered"]

@@ -32,7 +32,7 @@ offset = Vector2(0, -105.865)
 
 [node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
 script = ExtResource("3_3c3sp")
-object_name = "ToastToasted"
+object_name = "Toasted Toast"
 is_interactable = true
 is_oneshot_interaction = null
 show_popup = null
