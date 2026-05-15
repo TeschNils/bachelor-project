@@ -1,6 +1,6 @@
 extends Node
 
-@export var interactable: InteractableWashingmachine
+@export var interactable: Interactable
 
 func _ready() -> void:
 	InteractionManager.player_interaction_started.connect(_on_interaction_started_requested)
