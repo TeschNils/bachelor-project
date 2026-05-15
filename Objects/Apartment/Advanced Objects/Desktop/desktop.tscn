@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://behdakffwl2p6"]
 
-[ext_resource type="Script" uid="uid://dfamu34mqsbue" path="res://Objects/Apartment/Desktop/desktop.gd" id="1_0mkrr"]
+[ext_resource type="Script" uid="uid://dfamu34mqsbue" path="res://Objects/Apartment/Advanced Objects/Desktop/desktop.gd" id="1_0mkrr"]
 [ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_8kbe4"]
 [ext_resource type="Texture2D" uid="uid://8bfhmkd7v0o0" path="res://Assets/Objects/Office/Desktop.png" id="3_0mkrr"]
 [ext_resource type="Script" uid="uid://dnekyood8q4gs" path="res://Interactables/Desktop/interactable_desktop.gd" id="4_845hu"]
