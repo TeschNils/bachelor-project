@@ -8,68 +8,31 @@
 [ext_resource type="PackedScene" uid="uid://jm8hwy7qrf0n" path="res://Objects/Serverroom/Buzzer/buzzer.tscn" id="5_objro"]
 [ext_resource type="PackedScene" uid="uid://dlmphaqqjjm6u" path="res://Objects/Serverroom/ServerSpawner/server_spawner.tscn" id="6_n5fob"]
 
-[node name="ServerRoom" type="Node2D" unique_id=151526122]
+[node name="Serverroom" type="Node2D" unique_id=151526122]
 
 [node name="Serverrack Text" parent="." unique_id=1146216488 instance=ExtResource("1_hacpk")]
 position = Vector2(712, 373)
 scale = Vector2(9.24, 9.24)
 
-[node name="InteractableServer" parent="Serverrack Text" index="3" unique_id=633583721]
-object_name = null
-object_description = null
-is_oneshot_interaction = null
-show_popup = null
-show_speech_bubble = null
-crossout_task = null
-hud_interaction_text = null
-freeze_player = null
-hide_player = null
-object_energy = null
-object_water = null
-text_to_start_interaction = null
-text_to_end_interaction = null
+[node name="InteractableServer" parent="Serverrack Text" index="3" unique_id=1975753083]
+server_type = "text"
+max_modules = 2
 
 [node name="Serverrack Image" parent="." unique_id=1117065086 instance=ExtResource("1_hacpk")]
 position = Vector2(549, 373)
 scale = Vector2(9.24, 9.24)
 
-[node name="InteractableServer" parent="Serverrack Image" index="3" unique_id=633583721]
+[node name="InteractableServer" parent="Serverrack Image" index="3" unique_id=1975753083]
 server_type = "image"
 max_modules = 4
-object_name = null
-object_description = null
-is_oneshot_interaction = null
-show_popup = null
-show_speech_bubble = null
-crossout_task = null
-hud_interaction_text = null
-freeze_player = null
-hide_player = null
-object_energy = null
-object_water = null
-text_to_start_interaction = null
-text_to_end_interaction = null
 
 [node name="Serverrack Video" parent="." unique_id=1764212673 instance=ExtResource("1_hacpk")]
 position = Vector2(383, 373)
 scale = Vector2(9.24, 9.24)
 
-[node name="InteractableServer" parent="Serverrack Video" index="3" unique_id=633583721]
+[node name="InteractableServer" parent="Serverrack Video" index="3" unique_id=1975753083]
 server_type = "video"
 max_modules = 4
-object_name = null
-object_description = null
-is_oneshot_interaction = null
-show_popup = null
-show_speech_bubble = null
-crossout_task = null
-hud_interaction_text = null
-freeze_player = null
-hide_player = null
-object_energy = null
-object_water = null
-text_to_start_interaction = null
-text_to_end_interaction = null
 
 [node name="PlayerController" type="Node" parent="." unique_id=541952477 node_paths=PackedStringArray("player")]
 script = ExtResource("1_objro")
@@ -78,7 +41,6 @@ metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_8ea0a")]
 position = Vector2(913.00006, 561.00006)
-scale = Vector2(7.73, 7.73)
 speed = 300
 
 [node name="RequirementsController" type="Node" parent="." unique_id=641434322 node_paths=PackedStringArray("requirements_display")]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dv23t7w5vud18" path="res://Objects/Serverroom/Serverrack/serverrack.gd" id="1_nv4k3"]
 [ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_e7c15"]
 [ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="3_e7c15"]
-[ext_resource type="PackedScene" uid="uid://dn8gyri4sjvep" path="res://Interactables/Server/interactable_server.tscn" id="3_nv4k3"]
+[ext_resource type="Script" uid="uid://8fxpnpl884ln" path="res://Interactables/Server/interactable_server.gd" id="4_e7c15"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jpnc5"]
 atlas = ExtResource("3_e7c15")
@@ -44,6 +44,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpnc5"]
+size = Vector2(16, 66)
+
 [node name="Serverrack" type="Node2D" unique_id=1146216488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_nv4k3")
 interactable = NodePath("InteractableServer")
@@ -63,8 +66,15 @@ animation = &"empty"
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2079360089]
 polygon = PackedVector2Array(-8, 8, 8, 8, 8, -7, -8, -7)
 
-[node name="InteractableServer" parent="." unique_id=633583721 node_paths=PackedStringArray("animation_controller") instance=ExtResource("3_nv4k3")]
-server_type = "text"
-max_modules = 2
+[node name="InteractableServer" type="Area2D" parent="." unique_id=1975753083 node_paths=PackedStringArray("animation_controller")]
+script = ExtResource("4_e7c15")
 animation_controller = NodePath("../AnimationController")
 is_interactable = true
+metadata/_custom_type_script = "uid://8fxpnpl884ln"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServer" unique_id=2029295570]
+position = Vector2(0, 33)
+shape = SubResource("RectangleShape2D_jpnc5")
+
+[connection signal="body_entered" from="InteractableServer" to="InteractableServer" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableServer" to="InteractableServer" method="_on_body_exited"]
