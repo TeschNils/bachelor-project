@@ -14,7 +14,7 @@ func _update_hud_container(_argument = null):
 	if InteractionManager.current_held_object == null:
 		InteractionManager.show_interaction_container_requested.emit("[F] Pick Up " + object_name, "main")
 		InteractionManager.hide_interaction_container_requested.emit("second")
-	elif InteractionManager.current_held_object != null:
+	elif InteractionManager.current_held_object != null and InteractionManager.current_held_object.name == self.get_parent().name:
 		InteractionManager.show_interaction_container_requested.emit("[F] Put Down " + object_name, "main")
 		InteractionManager.hide_interaction_container_requested.emit("second")
 
