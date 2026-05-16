@@ -55,9 +55,9 @@ func _on_module_placed():
 	player.speed = 300
 
 func _on_scene_switched():
-	if InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED:
+	if InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED and get_parent().name != "Serverroom":
 		var object_to_be_spawned = InteractionManager.current_held_object.name
-		var format_path = "res://Objects/Blueprint Objects/Pick Up/%s.tscn"
+		var format_path = "res://Objects/Apartment/PickUps/%s.tscn"
 		var actual_path = format_path %object_to_be_spawned
 		var blueprint_object = load(actual_path)
 		marker.add_child(blueprint_object.instantiate())
