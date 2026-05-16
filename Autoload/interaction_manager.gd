@@ -44,6 +44,7 @@ signal enabale_apartment_process_requested
 #PickUp Object
 signal object_picked(object: Node)
 signal object_put_down(object: Node)
+signal instantiate_interactable_requested(current_object: Node, to_instantiate: String)
 signal update_hud
 signal remove_pickup_requested
 signal give_player_pickup_requested(pickup: String)

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b3vhuycoxskfh"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_jm3tg"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_epmxr"]
+[ext_resource type="Texture2D" uid="uid://btcq4i3bdp4bk" path="res://Assets/Objects/Bathroom/Drying_Rack01.png" id="3_ia16a"]
+[ext_resource type="Texture2D" uid="uid://p7w207n7ncg2" path="res://Assets/Objects/Bathroom/Drying_Rack02.png" id="4_caek0"]
+[ext_resource type="Script" uid="uid://oduev385e4ia" path="res://Interactables/DryingRack/interactable_drying_rack.gd" id="7_jm3tg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3xjg"]
+atlas = ExtResource("3_ia16a")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxkaa"]
+atlas = ExtResource("4_caek0")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3xjg")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxkaa")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(470, 989)
+
+[node name="DryingRack" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_jm3tg")
+interactable = NodePath("InteractableDryingRack")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_epmxr")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"0"
+offset = Vector2(0, -195.24)
+
+[node name="InteractableDryingRack" type="Area2D" parent="." unique_id=869684758 node_paths=PackedStringArray("animation_controller", "popup_controller")]
+script = ExtResource("7_jm3tg")
+required_pickup = "WetLaundry"
+remove_pickup_on_interaction = true
+animation_controller = NodePath("../AnimationController")
+popup_controller = NodePath("")
+object_name = "Drying Rack"
+is_interactable = true
+metadata/_custom_type_script = "uid://oduev385e4ia"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDryingRack" unique_id=1605010346]
+position = Vector2(0, 254)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableDryingRack" to="InteractableDryingRack" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDryingRack" to="InteractableDryingRack" method="_on_body_exited"]

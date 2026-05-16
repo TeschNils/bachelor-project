@@ -14,6 +14,7 @@ func _ready() -> void:
 	SceneManager.scene_switched.connect(_on_scene_switched)
 	InteractionManager.remove_pickup_requested.connect(_on_remove_pickup_requested)
 	InteractionManager.give_player_pickup_requested.connect(_on_give_player_pickup_requested)
+	InteractionManager.instantiate_interactable_requested.connect(_on_instantiate_interactable_requested)
 
 func freeze():
 	player.set_physics_process(false)
@@ -99,3 +100,19 @@ func _on_object_put_down(object: Node):
 func _on_remove_pickup_requested():
 	for child in marker.get_children():
 		child.queue_free()
+
+func _on_instantiate_interactable_requested(object: Node, to_instantiate: String):
+	if self.get_parent().process_mode != PROCESS_MODE_DISABLED:
+		InteractionManager.current_held_object = null
+		object.queue_free()
+		var format_path = "res://Objects/Apartment/Advanced Objects/%s.tscn"
+		var actual_path = format_path %to_instantiate
+		var blueprint_object = load(actual_path)
+		self.get_parent().add_child(blueprint_object.instantiate())
+		var instantiated_object = null
+		for child in self.get_parent().get_children():
+			if child.name == to_instantiate:
+				instantiated_object = child
+		if instantiated_object:
+			var player_position = player.global_position
+			instantiated_object.global_position = player_position + Vector2(0.0, -200.0)
