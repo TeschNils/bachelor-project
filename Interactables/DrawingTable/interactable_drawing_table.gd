@@ -14,6 +14,7 @@ func interact():
 			if crossout_task:
 				InteractionManager.cross_out_task_requested.emit(object_name)
 			is_interactable = false
+			_update_hud_container()
 
 func _end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
@@ -43,6 +44,8 @@ func _update_hud_container(_argument = null):
 		0:
 			InteractionManager.show_interaction_container_requested.emit("[F] Stand The Chair Up", "main")
 			InteractionManager.hide_interaction_container_requested.emit("second")
+		1:
+			InteractionManager.hide_interaction_container_requested.emit("all")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
