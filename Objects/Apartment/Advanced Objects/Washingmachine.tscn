@@ -139,11 +139,11 @@ animation_controller = NodePath("../AnimationController")
 popup_controller = NodePath("../PopupController")
 operational_costs_controller = NodePath("../OperationalCostsController")
 object_name = "Washingmachine"
-object_description = "Eine sehr sparsame Waschmaschine, die immer im Eco Modus läuft :))))"
+object_description = "Washes and spins your clothes clean with an average runtime of 90 minutes. It is a heavy resource consumer that demands large amounts of both water and electricity per cycle."
 is_interactable = true
 show_popup = true
-object_energy = 10
-object_water = 20
+object_energy = 850
+object_water = 50000
 metadata/_custom_type_script = "uid://bvojrbo0jyuxv"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableWashingmachine" unique_id=1605010346]
