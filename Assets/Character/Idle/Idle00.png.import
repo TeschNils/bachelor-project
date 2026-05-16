@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv2k66g2s7qyk"
-path="res://.godot/imported/walk_cycle_W.png-a179c3269f15166dc9601aa0f182fb4b.ctex"
+uid="uid://bwq7kmwfaxlj4"
+path="res://.godot/imported/Idle00.png-13a8fcf147cb0cbd20984825bdb4d2f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Character/Walk/walk_cycle_W.png"
-dest_files=["res://.godot/imported/walk_cycle_W.png-a179c3269f15166dc9601aa0f182fb4b.ctex"]
+source_file="res://Assets/Character/Idle/Idle00.png"
+dest_files=["res://.godot/imported/Idle00.png-13a8fcf147cb0cbd20984825bdb4d2f9.ctex"]
 
 [params]
 
