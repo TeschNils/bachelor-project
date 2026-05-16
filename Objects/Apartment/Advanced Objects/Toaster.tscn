@@ -104,7 +104,7 @@ object_name = "Toaster"
 object_description = "A kitchen essential that toasts bread fast with an average runtime of 3 minutes."
 is_interactable = true
 show_popup = true
-object_energy = 40
+object_energy = 50
 metadata/_custom_type_script = "uid://bi4x3ig1ofpon"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableToaster" unique_id=1605010346]
