@@ -43,7 +43,8 @@ func _swap_scene(from_scene: String, to_scene: String):
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 	elif to_scene == "Office" and from_scene == "Serverroom":
 		for child in scene_root.get_children():
-			if not child.name == "Apartment":
+			if child.name == "Serverroom":
+				child.process_mode = Node.PROCESS_MODE_DISABLED
 				child.queue_free()
 		apartment.get_node("Office").show()
 		apartment.get_node("Office").process_mode = Node.PROCESS_MODE_INHERIT
