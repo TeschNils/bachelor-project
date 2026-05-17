@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://sp1jk4ag3sfe"]
 
 [ext_resource type="Texture2D" uid="uid://ccjmcbbp5hnr" path="res://Assets/Character/Idle/Idle01.png" id="2_gpjlu"]
-[ext_resource type="Texture2D" uid="uid://5bad0432v2ji" path="res://Assets/Character/Idle/Idle_Cycle00.png" id="3_8mwp6"]
+[ext_resource type="Texture2D" uid="uid://bwq7kmwfaxlj4" path="res://Assets/Character/Idle/Idle00.png" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://cuntdvxwinrbs" path="res://Player/player.gd" id="8_h4iuc"]
 [ext_resource type="Script" uid="uid://c3dqqrsgu5ykq" path="res://Player/camera.gd" id="8_od3ui"]
 [ext_resource type="Texture2D" uid="uid://bcan3drblq63k" path="res://Assets/Character/Walk/Walk_Cycle_Left00.png" id="13_qemgg"]
@@ -13,12 +13,12 @@
 radius = 3.296703
 height = 6.593406
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
-atlas = ExtResource("2_gpjlu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_00tjw"]
+atlas = ExtResource("2_od3ui")
 region = Rect2(0, 0, 512, 512)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_755ss"]
-atlas = ExtResource("3_8mwp6")
+[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
+atlas = ExtResource("2_gpjlu")
 region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbimk"]
@@ -41,10 +41,10 @@ region = Rect2(0, 0, 512, 512)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_efx54")
+"texture": SubResource("AtlasTexture_00tjw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_755ss")
+"texture": SubResource("AtlasTexture_efx54")
 }],
 "loop": true,
 "name": &"idle",
@@ -84,6 +84,7 @@ shape = SubResource("CapsuleShape2D_fd4e3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
 sprite_frames = SubResource("SpriteFrames_clpr6")
 animation = &"walk_right"
+frame_progress = 0.77142215
 offset = Vector2(0, -200)
 
 [node name="Marker" type="Marker2D" parent="." unique_id=1790640996]
