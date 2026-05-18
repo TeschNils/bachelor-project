@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bvwfo8uuoma7l"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_atbhh"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_1itkc"]
+[ext_resource type="Texture2D" uid="uid://c5yktd8i45csl" path="res://Assets/Objects/Childrens Room/Drawing_Table.png" id="3_jvpif"]
+[ext_resource type="Texture2D" uid="uid://c010ca03two6o" path="res://Assets/Objects/Childrens Room/Drawing_Table01.png" id="4_e23y2"]
+[ext_resource type="Script" uid="uid://dwo0ar8i4igiv" path="res://Interactables/DrawingTable/interactable_drawing_table.gd" id="7_atbhh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvuf8"]
+atlas = ExtResource("3_jvpif")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxi4i"]
+atlas = ExtResource("4_e23y2")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvuf8")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxi4i")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(395, 989)
+
+[node name="DrawingTable" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_atbhh")
+interactable = NodePath("InteractableDrawingTable")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_1itkc")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"1"
+
+[node name="InteractableDrawingTable" type="Area2D" parent="." unique_id=968439776 node_paths=PackedStringArray("animation_controller")]
+script = ExtResource("7_atbhh")
+remove_pickup_on_interaction = true
+timer = 1.0
+animation_controller = NodePath("../AnimationController")
+object_name = "Drawing Table"
+is_interactable = true
+metadata/_custom_type_script = "uid://dwo0ar8i4igiv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDrawingTable" unique_id=1605010346]
+position = Vector2(23.5, 579.5)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableDrawingTable" to="InteractableDrawingTable" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDrawingTable" to="InteractableDrawingTable" method="_on_body_exited"]

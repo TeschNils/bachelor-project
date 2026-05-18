@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bmx0nomxn831a"]
+
+[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_3m3ux"]
+[ext_resource type="Texture2D" uid="uid://bwhbco382skls" path="res://Assets/Objects/Bathroom/Drying_Rack00.png" id="2_3m3ux"]
+[ext_resource type="Script" uid="uid://ba8kqa2bpcasf" path="res://Interactables/PickUpObject/interactable_pickup_drying_rack.gd" id="3_7ryiy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_156cf"]
+atlas = ExtResource("2_3m3ux")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sildg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_156cf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
+size = Vector2(305, 1092)
+
+[node name="DryingRack" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_3m3ux")
+interactable = NodePath("PickUpObject")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+sprite_frames = SubResource("SpriteFrames_sildg")
+offset = Vector2(0, -105.865)
+
+[node name="PickUpObject" type="Area2D" parent="." unique_id=724093430]
+script = ExtResource("3_7ryiy")
+object_name = "Drying Rack"
+is_interactable = true
+metadata/_custom_type_script = "uid://ba8kqa2bpcasf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
+position = Vector2(-13.5, 536)
+shape = SubResource("RectangleShape2D_sildg")
+
+[connection signal="body_entered" from="PickUpObject" to="PickUpObject" method="_on_body_entered"]
+[connection signal="body_exited" from="PickUpObject" to="PickUpObject" method="_on_body_exited"]

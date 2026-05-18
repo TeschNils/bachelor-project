@@ -8,10 +8,14 @@ class_name HUDController extends Node
 @onready var energy_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox")
 @onready var water_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer/WaterMarginContainer/WaterLabel")
 @onready var water_hbox = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox")
-@onready var interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer/InteractionLabel")
-@onready var interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer")
+@onready var main_interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main/InteractionMarginContainer/InteractionLabel")
+@onready var main_interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main")
+@onready var second_interaction_label = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second/InteractionMarginContainer/InteractionLabel")
+@onready var second_interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second")
 @onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
+
+@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
 
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
 @onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
@@ -34,9 +38,12 @@ func _ready():
 	InteractionManager.update_operational_costs_requested.connect(_calculate_operational_costs)
 	InteractionManager.show_interaction_container_requested.connect(_show_interaction_container)
 	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
+	InteractionManager.show_game_hud_requested.connect(_show_game_hud)
+	InteractionManager.hide_game_hud_requested.connect(_hide_game_hud)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
-	_hide_interaction_container()
+	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
+	_hide_interaction_container("all")
 	energy_hbox.hide()
 	water_hbox.hide()
 
@@ -139,15 +146,42 @@ func _tween_animation(old_energy: int, new_energy: int, label):
 		0.25
 	)
 
-func _update_interaction_text(interaction_text: String):
-	_set_text(interaction_label, interaction_text)
+func _update_interaction_text(interaction_text: String, node: String):
+	match node:
+		"main":
+			_set_text(main_interaction_label, interaction_text)
+		"second":
+			_set_text(second_interaction_label, interaction_text)
 
-func _show_interaction_container(interaction_text: String):
-	_update_interaction_text(interaction_text)
-	interaction_container.show()
+func _show_game_hud():
+	current_game_hud.show()
+	current_game_hud.process_mode = Node.PROCESS_MODE_INHERIT
+	if InteractionManager.current_interactable_list.is_empty():
+		InteractionManager.hide_interaction_container_requested.emit("all")
 
-func _hide_interaction_container():
-	interaction_container.hide()
+func _hide_game_hud():
+	_hide_interaction_container("all")
+	current_game_hud.hide()
+	current_game_hud.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _show_interaction_container(interaction_text: String, node: String):
+	match node:
+		"main":
+			_update_interaction_text(interaction_text, node)
+			main_interaction_container.show()
+		"second":
+			_update_interaction_text(interaction_text, node)
+			second_interaction_container.show()
+
+func _hide_interaction_container(node: String):
+	match node:
+		"main":
+			main_interaction_container.hide()
+		"second":
+			second_interaction_container.hide()
+		"all":
+			main_interaction_container.hide()
+			second_interaction_container.hide()
 
 func _convert_wh_to_kwh(wh: int):
 	@warning_ignore("integer_division")
@@ -180,6 +214,9 @@ func _cycle_energy_button():
 func _cycle_water_button():
 	current_water_button_index = (current_water_button_index + 1) % 4
 	_update_water()
+
+func _on_tasklist_button_pressed():
+	InteractionManager.show_tasklist_interface_requested.emit()
 
 func _on_timer_timeout() -> void:
 	_start_clock()

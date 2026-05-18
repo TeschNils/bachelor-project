@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://dd8cvu5exi7w3"]
 
 [ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="1_s04bl"]
-[ext_resource type="Theme" path="res://Themes/Mono/h4_rubik_mono.theme" id="2_5bqoq"]
+[ext_resource type="Theme" uid="uid://b2lvbrs88oos3" path="res://Themes/Mono/h4_rubik_mono.theme" id="2_5bqoq"]
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
 [ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_qbrru"]
-[ext_resource type="Theme" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
-[ext_resource type="PackedScene" uid="uid://c6hsn4jllbuk0" path="res://Controller/TasklistController/tasklist_controller.tscn" id="6_4tpbx"]
+[ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
+[ext_resource type="Texture2D" uid="uid://cetq378rgxwbi" path="res://Assets/UI/Icons/Tasklist_Icon.png" id="6_4tpbx"]
+[ext_resource type="Texture2D" uid="uid://b23uwvjmhu8ku" path="res://Assets/UI/Icons/Tasklist_Icon_Pressed.png" id="7_1rc8h"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
+device = -1
+keycode = 4194306
+
+[sub_resource type="Shortcut" id="Shortcut_4tpbx"]
+events = [SubResource("InputEventKey_qbrru")]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbrru"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
@@ -43,6 +51,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_constants/separation = 16
 
 [node name="GlobalConsumptionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1908876633]
 layout_mode = 2
@@ -306,6 +315,18 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_4tpbx")
+texture_normal = ExtResource("6_4tpbx")
+texture_pressed = ExtResource("7_1rc8h")
+texture_hover = ExtResource("7_1rc8h")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1608119913]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(101, 34)
@@ -427,24 +448,24 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_top = 80
 
-[node name="TasklistController" parent="MarginContainer/VBoxContainer/TaskListMarginContainer" unique_id=87047113 instance=ExtResource("6_4tpbx")]
-layout_mode = 2
-size_flags_horizontal = 8
-
 [node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/margin_bottom = 96
 
-[node name="InteractionPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=1404552271]
-unique_name_in_owner = true
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=293795373]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="Main" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=1404552271]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
 
-[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer" unique_id=1020138457]
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main" unique_id=1020138457]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -454,8 +475,33 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/InteractionPanelContainer/InteractionMarginContainer" unique_id=1608778465]
-unique_name_in_owner = true
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main/InteractionMarginContainer" unique_id=1608778465]
+layout_mode = 2
+theme = ExtResource("2_5bqoq")
+text = "Press [F] To Interact"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Second" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=815731855]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
+
+[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second" unique_id=1807718574]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second/InteractionMarginContainer" unique_id=432985544]
 layout_mode = 2
 theme = ExtResource("2_5bqoq")
 text = "Press [F] To Interact"

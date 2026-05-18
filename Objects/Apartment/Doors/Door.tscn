@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dbrut27ausvuk"]
+
+[ext_resource type="Script" uid="uid://bc0lpfcpmb73n" path="res://Objects/Apartment/Doors/door.gd" id="1_tk05h"]
+[ext_resource type="Texture2D" uid="uid://bgd1gu6dimvme" path="res://Assets/Objects/Door.png" id="2_sjmy8"]
+[ext_resource type="Script" uid="uid://b2batfk5gx5ix" path="res://Interactables/Door/interactable_door.gd" id="3_qa4b3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa4b3"]
+atlas = ExtResource("2_sjmy8")
+region = Rect2(0, 0, 512, 768)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tin2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa4b3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2u41"]
+size = Vector2(534, 515.5)
+
+[node name="Door" type="Node2D" unique_id=562266125]
+script = ExtResource("1_tk05h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558181198]
+sprite_frames = SubResource("SpriteFrames_tin2x")
+offset = Vector2(0, -338.411)
+
+[node name="InteractableDoor" type="Area2D" parent="." unique_id=730381601]
+script = ExtResource("3_qa4b3")
+metadata/_custom_type_script = "uid://b2batfk5gx5ix"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDoor" unique_id=91678137]
+position = Vector2(3, 32.75)
+shape = SubResource("RectangleShape2D_o2u41")
+
+[connection signal="body_entered" from="InteractableDoor" to="InteractableDoor" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDoor" to="InteractableDoor" method="_on_body_exited"]

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://jm8hwy7qrf0n"]
+
+[ext_resource type="Script" uid="uid://shbwrwvuhccu" path="res://Objects/Serverroom/Buzzer/buzzer.gd" id="1_fc51o"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="1_u82ty"]
+[ext_resource type="PackedScene" uid="uid://jbmihumsi751" path="res://Interactables/Buzzer/interactable_buzzer.tscn" id="2_u82ty"]
+[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="3_mxgci"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wnrr"]
+atlas = ExtResource("3_mxgci")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x2lg2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wnrr")
+}],
+"loop": true,
+"name": &"start",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_abt8m"]
+radius = 6.0
+
+[node name="Buzzer" type="Node2D" unique_id=568201777 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_fc51o")
+interactable = NodePath("InteractableBuzzer")
+
+[node name="AnimationController" type="Node" parent="." unique_id=1268451542 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_u82ty")
+sprite = NodePath("../AnimatedSprite2D")
+animation_on_ready = "start"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119783915]
+sprite_frames = SubResource("SpriteFrames_x2lg2")
+animation = &"start"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1874727248]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1787457501]
+shape = SubResource("CircleShape2D_abt8m")
+
+[node name="InteractableBuzzer" parent="." unique_id=2096119478 node_paths=PackedStringArray("animation_controller") instance=ExtResource("2_u82ty")]
+animation_controller = NodePath("../AnimationController")
+hud_interaction_text = "[F] Send Instruction"
+
+[connection signal="body_entered" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_exited"]

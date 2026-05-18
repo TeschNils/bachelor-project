@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dvblhpp5smtq0"]
+
+[ext_resource type="Script" uid="uid://cnwhv75ow1tji" path="res://Scenes/SceneRoot/scene_root.gd" id="1_4ttrt"]
+[ext_resource type="Script" uid="uid://m8n5modanmjq" path="res://Controller/HUDController/hud_controller.gd" id="2_62jr8"]
+[ext_resource type="PackedScene" uid="uid://dd8cvu5exi7w3" path="res://UI/game_hud.tscn" id="3_oj8qc"]
+[ext_resource type="Script" uid="uid://cb7s2m736q8fc" path="res://Controller/AIInterfaceController/ai_interface_controller.gd" id="4_c67md"]
+[ext_resource type="PackedScene" uid="uid://mjj46im1gm43" path="res://UI/ai_interface.tscn" id="5_qwpja"]
+[ext_resource type="Script" uid="uid://b6sarcpx8nyae" path="res://Controller/TaskListInterfaceController/tasklist_interface_controller.gd" id="6_boddp"]
+[ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
+[ext_resource type="PackedScene" uid="uid://b14ndcpt8vd0v" path="res://Scenes/kitchen.tscn" id="9_5keml"]
+[ext_resource type="PackedScene" uid="uid://bu4cfavbru6jn" path="res://Scenes/office.tscn" id="10_w7jjp"]
+
+
+[node name="SceneRoot" type="Node2D" unique_id=838344243]
+script = ExtResource("1_4ttrt")
+
+[node name="HUDController" type="Node" parent="." unique_id=1100010531 node_paths=PackedStringArray("current_game_hud")]
+script = ExtResource("2_62jr8")
+current_game_hud = NodePath("GameHUD")
+metadata/_custom_type_script = "uid://m8n5modanmjq"
+
+[node name="GameHUD" parent="HUDController" unique_id=1306443805 instance=ExtResource("3_oj8qc")]
+
+[node name="AIInterfaceController" type="Node" parent="." unique_id=676025583 node_paths=PackedStringArray("ai_interface")]
+script = ExtResource("4_c67md")
+ai_interface = NodePath("AIInterface")
+metadata/_custom_type_script = "uid://cb7s2m736q8fc"
+
+[node name="AIInterface" parent="AIInterfaceController" unique_id=1652991902 instance=ExtResource("5_qwpja")]
+
+[node name="TaskListInterfaceController" type="Node" parent="." unique_id=1753289362 node_paths=PackedStringArray("tasklist_interface")]
+script = ExtResource("6_boddp")
+tasklist_interface = NodePath("TaskListInterface")
+metadata/_custom_type_script = "uid://b6sarcpx8nyae"
+
+[node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
+
+[node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]
+
+[node name="Apartment" type="Node2D" parent="CurrentScene" unique_id=1913185216]
+
+[node name="Kitchen" parent="CurrentScene/Apartment" unique_id=856899690 instance=ExtResource("9_5keml")]
+process_mode = 4
+visible = false
+
+[node name="Office" parent="CurrentScene/Apartment" unique_id=680913284 instance=ExtResource("10_w7jjp")]

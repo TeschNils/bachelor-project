@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://mjj46im1gm43"]
+
+[ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="1_irja6"]
+[ext_resource type="Texture2D" uid="uid://cmp4d8l1r4uha" path="res://Assets/UI/Keys/Q/Q_Key.png" id="2_creof"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_w3qii"]
+[ext_resource type="Texture2D" uid="uid://jy688ahhtglg" path="res://Assets/UI/Panels/AIInterface_Instruction_Text.png" id="3_7xgic"]
+[ext_resource type="Texture2D" uid="uid://jahefomtqv7s" path="res://Assets/UI/Keys/Q/Q_Key_Pressed.png" id="3_82v6x"]
+[ext_resource type="Theme" path="res://Themes/Mono/h1_rubik_mono.theme" id="3_rw1yp"]
+[ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="4_w3qii"]
+[ext_resource type="Texture2D" uid="uid://vyr8j2224kgy" path="res://Assets/UI/Keys/E/E_Key.png" id="5_psn42"]
+[ext_resource type="Texture2D" uid="uid://b05f4ql13jq7j" path="res://Assets/UI/Panels/AIInterface_Image_Background.png" id="6_7xgic"]
+[ext_resource type="Texture2D" uid="uid://6usy5dsk251v" path="res://Assets/UI/Panels/AIInterface_Image_Background_Pressed.png" id="7_o22v3"]
+[ext_resource type="Texture2D" uid="uid://vlk08gaaaer0" path="res://Assets/UI/Keys/E/E_Key_Pressed.png" id="7_o87h5"]
+[ext_resource type="Texture2D" uid="uid://b1yxaqx0k05gd" path="res://Assets/UI/Panels/AIInterface_Image_Background_Hover.png" id="8_pb3a8"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_irja6"]
+keycode = 81
+
+[sub_resource type="Shortcut" id="Shortcut_w3qii"]
+events = [SubResource("InputEventKey_irja6")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_w3qii"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_30p0r"]
+events = [SubResource("InputEventKey_w3qii")]
+
+[node name="AIInterface" type="CanvasLayer" unique_id=1652991902]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1157320408]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="SelectionInstructionContainer" type="VBoxContainer" parent="MarginContainer" unique_id=791127612]
+layout_mode = 2
+theme_override_constants/separation = 96
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer" unique_id=1243213883]
+layout_mode = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_right = 300
+
+[node name="TaskSelection" type="VBoxContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer" unique_id=2059009415]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TextMarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection" unique_id=1385343259]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/TextMarginContainer" unique_id=1422631044]
+layout_mode = 2
+theme = ExtResource("1_irja6")
+text = "Select A Task and choose the instruction format"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection" unique_id=838807647]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="QButton" type="AspectRatioContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer" unique_id=1455766802]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/QButton" unique_id=1322907488]
+layout_mode = 2
+shortcut = SubResource("Shortcut_w3qii")
+texture_normal = ExtResource("2_creof")
+texture_pressed = ExtResource("3_82v6x")
+texture_hover = ExtResource("3_82v6x")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PanelContainer" type="TextureRect" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer" unique_id=1591627880]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_7xgic")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/PanelContainer" unique_id=1653097154]
+layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 96.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="TaskRichText" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/PanelContainer/MarginContainer" unique_id=1559024683]
+layout_mode = 2
+theme = ExtResource("3_rw1yp")
+theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
+text = "How To Water The Plants"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RButton" type="AspectRatioContainer" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer" unique_id=439215642]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/RButton" unique_id=1351848]
+layout_mode = 2
+shortcut = SubResource("Shortcut_30p0r")
+texture_normal = ExtResource("5_psn42")
+texture_pressed = ExtResource("7_o87h5")
+texture_hover = ExtResource("7_o87h5")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SelectionInstructionContainer" unique_id=1351389917]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ButtonText" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer" unique_id=1543070013]
+custom_minimum_size = Vector2(0, 687)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture_normal = ExtResource("6_7xgic")
+texture_pressed = ExtResource("7_o22v3")
+texture_hover = ExtResource("8_pb3a8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText" unique_id=761380850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText/MarginContainer" unique_id=103428155]
+layout_mode = 2
+theme_override_constants/separation = -20
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText/MarginContainer/VBoxContainer" unique_id=141786291]
+custom_minimum_size = Vector2(0, 602)
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 56
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText/MarginContainer/VBoxContainer/MarginContainer" unique_id=347862910]
+layout_mode = 2
+texture = ExtResource("2_w3qii")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText/MarginContainer/VBoxContainer" unique_id=566703833]
+layout_mode = 2
+theme = ExtResource("3_rw1yp")
+theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
+text = "Generate Text"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonImage" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer" unique_id=478347287]
+custom_minimum_size = Vector2(0, 687)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture_normal = ExtResource("6_7xgic")
+texture_pressed = ExtResource("7_o22v3")
+texture_hover = ExtResource("8_pb3a8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage" unique_id=1881966531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage/MarginContainer" unique_id=848836098]
+layout_mode = 2
+theme_override_constants/separation = -20
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage/MarginContainer/VBoxContainer" unique_id=823518727]
+custom_minimum_size = Vector2(0, 602)
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 56
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage/MarginContainer/VBoxContainer/MarginContainer" unique_id=122651217]
+layout_mode = 2
+texture = ExtResource("2_w3qii")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage/MarginContainer/VBoxContainer" unique_id=1526722967]
+layout_mode = 2
+theme = ExtResource("3_rw1yp")
+theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
+text = "Generate Image"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonVideo" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer" unique_id=1713584262]
+custom_minimum_size = Vector2(0, 687)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture_normal = ExtResource("6_7xgic")
+texture_pressed = ExtResource("7_o22v3")
+texture_hover = ExtResource("8_pb3a8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo" unique_id=186950743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo/MarginContainer" unique_id=368349994]
+layout_mode = 2
+theme_override_constants/separation = -20
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo/MarginContainer/VBoxContainer" unique_id=1555737755]
+custom_minimum_size = Vector2(0, 602)
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 56
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo/MarginContainer/VBoxContainer/MarginContainer" unique_id=691022498]
+layout_mode = 2
+texture = ExtResource("2_w3qii")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo/MarginContainer/VBoxContainer" unique_id=1015448057]
+layout_mode = 2
+theme = ExtResource("3_rw1yp")
+theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
+text = "Generate Video"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GeneratedInstructionContainer" type="VBoxContainer" parent="MarginContainer" unique_id=273796601]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="GeneratedInstructionHeadlineContainer" type="PanelContainer" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1733925725]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer" unique_id=1246510581]
+layout_mode = 2
+
+[node name="GeneratedInstructionHeadline" type="RichTextLabel" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer/MarginContainer" unique_id=721619608]
+layout_mode = 2
+theme = ExtResource("4_w3qii")
+text = "Generated Instruction: How To Water The Plants"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GeneratedInstructionImageContainer" type="MarginContainer" parent="MarginContainer/GeneratedInstructionContainer" unique_id=367562640]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.5
+
+[node name="GeneratedInstructionImage" type="TextureRect" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer" unique_id=684458938]
+layout_mode = 2
+texture = ExtResource("2_w3qii")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReadInstructionButton" type="Button" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1014313800]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme = ExtResource("3_rw1yp")
+text = "Done"

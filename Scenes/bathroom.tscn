@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dkp62nl30xelo"]
+
+[ext_resource type="Texture2D" uid="uid://bwhbco382skls" path="res://Assets/Objects/Bathroom/Drying_Rack00.png" id="1_b357n"]
+[ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
+[ext_resource type="Texture2D" uid="uid://cnffupkkecf7c" path="res://Assets/Objects/Bathroom/Sink_Cabinet.png" id="3_we2ai"]
+[ext_resource type="Texture2D" uid="uid://drrt0foic4vsq" path="res://Assets/Objects/Bathroom/Sink.png" id="4_nr781"]
+[ext_resource type="Texture2D" uid="uid://decao72hnr680" path="res://Assets/Objects/Bathroom/Toilet.png" id="5_lgcu1"]
+[ext_resource type="Texture2D" uid="uid://dislpprfseb6o" path="res://Assets/Objects/Bathroom/Toilet_Brush.png" id="6_hk7t8"]
+[ext_resource type="Texture2D" uid="uid://cuhf82pwsfxq6" path="res://Assets/Objects/Bathroom/Towel_Rail.png" id="7_eihew"]
+[ext_resource type="Texture2D" uid="uid://ctc5gvyunvh7a" path="res://Assets/Objects/Bathroom/Washingmachine00.png" id="8_etkwd"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="9_0vil6"]
+
+[node name="Bathroom" type="Node2D" unique_id=642529462]
+
+[node name="DryingRack01" type="Sprite2D" parent="." unique_id=1790606321]
+position = Vector2(2484, 706)
+scale = Vector2(1.7578125, 1.7578125)
+texture = ExtResource("1_b357n")
+
+[node name="Shower" type="Sprite2D" parent="." unique_id=1623255592]
+position = Vector2(-819, 626.99994)
+scale = Vector2(1.8144531, 1.8144531)
+texture = ExtResource("2_21tks")
+
+[node name="SinkCabinet" type="Sprite2D" parent="." unique_id=1870076764]
+position = Vector2(902.375, 798.06256)
+scale = Vector2(1.2905272, 1.1994631)
+texture = ExtResource("3_we2ai")
+
+[node name="Sink" type="Sprite2D" parent="." unique_id=759214106]
+position = Vector2(903.375, 492)
+scale = Vector2(1.241211, 1.241211)
+texture = ExtResource("4_nr781")
+
+[node name="Toilet" type="Sprite2D" parent="." unique_id=2030305257]
+position = Vector2(313, 672)
+scale = Vector2(1.6572264, 1.6572264)
+texture = ExtResource("5_lgcu1")
+
+[node name="ToiletBrush" type="Sprite2D" parent="." unique_id=1507659428]
+position = Vector2(-17.000004, 916.00006)
+scale = Vector2(1.2617188, 1.2617188)
+texture = ExtResource("6_hk7t8")
+
+[node name="TowelRail" type="Sprite2D" parent="." unique_id=1029755225]
+position = Vector2(1348, 617)
+scale = Vector2(1.5175781, 1.5175781)
+texture = ExtResource("7_eihew")
+
+[node name="Washingmachine00" type="Sprite2D" parent="." unique_id=1722153540]
+position = Vector2(1862.0001, 741)
+scale = Vector2(1.2949219, 1.2949219)
+texture = ExtResource("8_etkwd")
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("9_0vil6")]
+position = Vector2(1434, 1037)

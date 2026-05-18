@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var speed: int = 40
 var input_axis: Vector2 = Vector2.ZERO
-var current_direction_name: String = "south_west"
+var current_direction_name: String = "south"
 
 func _ready() -> void:
 	InteractionManager.player_direction_changed.connect(_on_direction_changed)
@@ -24,13 +24,16 @@ func stop_movement():
 	velocity = Vector2.ZERO
 	_play_animation("idle")
 
-func _get_direction_name(v: Vector2) -> String:
-	if v.x > 0 and v.y < 0: return "north_east"
-	if v.x > 0 and v.y > 0: return "south_east"
-	if v.x < 0 and v.y > 0: return "south_west"
-	if v.x < 0 and v.y < 0: return "north_west"
+func _get_direction_name(vector: Vector2) -> String:
+	if vector.x > 0:
+		return "right"
+	if vector.x < 0:
+		return "left"
 	return current_direction_name
 
 func _play_animation(state: String) -> void:
+	if state == "idle":
+		$AnimatedSprite2D.play("idle")
+		return
 	var anim_name = state + "_" + current_direction_name
 	$AnimatedSprite2D.play(anim_name)

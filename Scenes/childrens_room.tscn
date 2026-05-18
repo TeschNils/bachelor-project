@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dh2ssl7wn4aor"]
+
+[ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
+[ext_resource type="Texture2D" uid="uid://bvfo7mqm4ktax" path="res://Assets/Objects/Childrens Room/Bookshelf.png" id="2_53udq"]
+[ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
+[ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
+[ext_resource type="Texture2D" uid="uid://c70syvgav0hsn" path="res://Assets/Objects/Childrens Room/Dresser.png" id="5_ls802"]
+[ext_resource type="Texture2D" uid="uid://nb2wch0yi1o3" path="res://Assets/Objects/Childrens Room/Lamp.png" id="6_1eq2b"]
+[ext_resource type="Texture2D" uid="uid://wk7baw4pnhus" path="res://Assets/Objects/Childrens Room/Mug.png" id="7_2nfpr"]
+[ext_resource type="Texture2D" uid="uid://c5yktd8i45csl" path="res://Assets/Objects/Childrens Room/Drawing_Table.png" id="8_yyhnt"]
+[ext_resource type="Texture2D" uid="uid://wm488uhgpvte" path="res://Assets/Objects/Childrens Room/Firefighter_Truck.png" id="9_yuctt"]
+[ext_resource type="Texture2D" uid="uid://dfqpr51e0vv4r" path="res://Assets/Objects/Childrens Room/Kroki.png" id="10_kqf33"]
+[ext_resource type="Texture2D" uid="uid://sbs0morch7dl" path="res://Assets/Objects/Childrens Room/Carpet.png" id="11_iaymn"]
+[ext_resource type="Texture2D" uid="uid://ch0tri8h7x1u6" path="res://Assets/Objects/Childrens Room/Door_Childrens_Room.png" id="12_1u0u1"]
+[ext_resource type="Texture2D" uid="uid://bvn2jy2wud40g" path="res://Assets/Objects/Childrens Room/Ceiling_Lamp.png" id="13_ukudm"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="14_53udq"]
+
+[node name="ChildrensRoom" type="Node2D" unique_id=1074080490 groups=["Apartment"]]
+
+[node name="Loftbed" type="Sprite2D" parent="." unique_id=1337048236]
+position = Vector2(818.00006, 630)
+scale = Vector2(1.2441406, 1.2441406)
+texture = ExtResource("1_sskj2")
+
+[node name="Bookshelf" type="Sprite2D" parent="." unique_id=1405630956]
+position = Vector2(-1620, 696)
+texture = ExtResource("2_53udq")
+
+[node name="Tent" type="Sprite2D" parent="." unique_id=133134803]
+position = Vector2(1703, 690)
+scale = Vector2(1.4335938, 1.4335938)
+texture = ExtResource("3_jph4i")
+
+[node name="Castle" type="Sprite2D" parent="." unique_id=352508152]
+position = Vector2(703, 836)
+scale = Vector2(1.21875, 1.21875)
+texture = ExtResource("4_hrqg4")
+
+[node name="Dresser" type="Sprite2D" parent="." unique_id=1157499796]
+position = Vector2(-248, 691)
+texture = ExtResource("5_ls802")
+
+[node name="Lamp" type="Sprite2D" parent="." unique_id=416851872]
+position = Vector2(-374, 439.00003)
+scale = Vector2(1.5, 1.4257814)
+texture = ExtResource("6_1eq2b")
+
+[node name="Mug" type="Sprite2D" parent="." unique_id=447356293]
+position = Vector2(-5, 561)
+scale = Vector2(0.5761719, 0.5761719)
+texture = ExtResource("7_2nfpr")
+
+[node name="DrawingTable" type="Sprite2D" parent="." unique_id=2104579485]
+position = Vector2(280, 682)
+scale = Vector2(1.09375, 1.09375)
+texture = ExtResource("8_yyhnt")
+
+[node name="FirefighterTruck" type="Sprite2D" parent="." unique_id=1963617651]
+position = Vector2(-6.9999695, 884.99994)
+scale = Vector2(0.892578, 0.892578)
+texture = ExtResource("9_yuctt")
+
+[node name="Kroki" type="Sprite2D" parent="." unique_id=1600144133]
+position = Vector2(-1319, 739)
+texture = ExtResource("10_kqf33")
+
+[node name="Carpet" type="Sprite2D" parent="." unique_id=110048983]
+position = Vector2(-257, 944)
+scale = Vector2(3.5703125, 1.5)
+texture = ExtResource("11_iaymn")
+
+[node name="DoorChildrensRoom" type="Sprite2D" parent="." unique_id=244964028]
+position = Vector2(-793, 596)
+texture = ExtResource("12_1u0u1")
+
+[node name="CeilingLamp" type="Sprite2D" parent="." unique_id=77629138]
+position = Vector2(203.00003, 128)
+scale = Vector2(1.7148438, 1.7148438)
+texture = ExtResource("13_ukudm")
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
+position = Vector2(1226, 964)

@@ -1,29 +1,53 @@
 extends Node
 
 var current_interactable_list: Array[Interactable] = []
+var current_held_object: Node = null
 
 #Interactable
 signal player_interaction_started(target: Interactable)
 signal player_interaction_ended(target: Interactable)
 signal interaction_ended(object: String)
+signal enable_interactable_requested(target: String)
+signal generated_instruction_costs_requested(target: String, type: String)
+#Server
+signal add_module_requested(target: Interactable)
+signal remove_module_requested(target: Interactable)
+signal module_picked(module: String)
+signal module_placed
 #Player
 signal player_direction_changed(direction: Vector2)
 signal player_start_interaction_requested(interactable: Interactable)
 signal player_end_interaction_requested
 #HUD
 signal update_operational_costs_requested(energy: int, water: int)
-signal show_interaction_container_requested(text: String)
-signal hide_interaction_container_requested
-signal show_tasklist_requested
-signal hide_tasklist_requested
+signal show_interaction_container_requested(text: String, node: String)
+signal hide_interaction_container_requested(node: String)
+signal show_tasklist_interface_requested
+signal hide_tasklist_interface_requested
+signal show_game_hud_requested
+signal hide_game_hud_requested
+#AIInterface
+signal show_ai_interface_requested(interface: String)
+signal hide_ai_interface_requested
 #PopUp
-signal popup_text_requested
-signal hide_popup_button_requested(target: PopupController)
+signal popup_labels_sent(target: PopupController, object_name: String, object_description: String, object_energy: String, object_water: String)
+#SpeechBubble
+signal speech_bubble_name_sent(target: SpeechBubbleController, object_name: String)
 #Tasklist
 signal instantiate_task_requested(key: String, index: int)
 signal cross_out_task_requested(key: String)
 signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)
+#Apartment
+signal disable_apartment_process_requested
+signal enabale_apartment_process_requested
+#PickUp Object
+signal object_picked(object: Node)
+signal object_put_down(object: Node)
+signal instantiate_interactable_requested(current_object: Node, to_instantiate: String)
+signal update_hud
+signal remove_pickup_requested
+signal give_player_pickup_requested(pickup: String)
 
 func register(interactable: Interactable):
 	current_interactable_list.append(interactable)
@@ -44,4 +68,15 @@ func interact():
 				self.player_interaction_started.emit(interactable)
 			elif not interactable.is_interactable:
 				return
-		
+
+func add_module():
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			if interactable is InteractableServer:
+				self.add_module_requested.emit(interactable)
+
+func remove_module():
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			if interactable is InteractableServer:
+				self.remove_module_requested.emit(interactable)

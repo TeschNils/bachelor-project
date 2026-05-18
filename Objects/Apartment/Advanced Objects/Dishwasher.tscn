@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://dlxxbsms7duxo"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_exyf4"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_20oc8"]
+[ext_resource type="Texture2D" uid="uid://wix3662p3dwh" path="res://Assets/Objects/Kitchen/Kitchen00.png" id="3_exyf4"]
+[ext_resource type="Texture2D" uid="uid://bpith611j0vkc" path="res://Assets/Objects/Kitchen/Kitchen01.png" id="4_20oc8"]
+[ext_resource type="Texture2D" uid="uid://ixuh3bhgh7vg" path="res://Assets/Objects/Kitchen/Kitchen04.png" id="5_20oc8"]
+[ext_resource type="Texture2D" uid="uid://ssdt7id8c20n" path="res://Assets/Objects/Kitchen/Kitchen02.png" id="5_qbtus"]
+[ext_resource type="Texture2D" uid="uid://dd3881y506crt" path="res://Assets/Objects/Kitchen/Kitchen03.png" id="6_feutb"]
+[ext_resource type="Script" uid="uid://dtr2cqlcivay4" path="res://Interactables/Dishwasher/interactable_dishwasher.gd" id="7_exyf4"]
+[ext_resource type="Script" uid="uid://cs1cwx0q8q24i" path="res://Controller/PopupController/popup_controller.gd" id="8_lmvq7"]
+[ext_resource type="Script" uid="uid://b0rk8e7l8g8eb" path="res://Controller/OperationalCostsController/operational_costs_controller.gd" id="9_wbbpt"]
+[ext_resource type="PackedScene" uid="uid://rmevtd51c6f4" path="res://UI/operational_costs_label.tscn" id="10_w40tc"]
+[ext_resource type="PackedScene" uid="uid://b2gxdsw8yr1r7" path="res://UI/object_popup.tscn" id="11_c2td0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3mco"]
+atlas = ExtResource("3_exyf4")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pikvt"]
+atlas = ExtResource("4_20oc8")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbtus"]
+atlas = ExtResource("5_20oc8")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmvq7"]
+atlas = ExtResource("3_exyf4")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbbpt"]
+atlas = ExtResource("6_feutb")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w40tc"]
+atlas = ExtResource("5_qbtus")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2td0"]
+atlas = ExtResource("4_20oc8")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3mco")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pikvt")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbtus")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmvq7")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbbpt")
+}],
+"loop": true,
+"name": &"3.1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w40tc")
+}],
+"loop": true,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2td0")
+}],
+"loop": true,
+"name": &"5",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(304.5, 989)
+
+[node name="Dishwasher" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_exyf4")
+interactable = NodePath("InteractableDishwasher")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_20oc8")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"5"
+
+[node name="InteractableDishwasher" type="Area2D" parent="." unique_id=157445824 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+script = ExtResource("7_exyf4")
+required_pickup = "DishesDirty"
+remove_pickup_on_interaction = true
+timer = 1.0
+animation_controller = NodePath("../AnimationController")
+popup_controller = NodePath("../PopupController")
+operational_costs_controller = NodePath("../OperationalCostsController")
+object_name = "Dishwasher"
+object_description = "Cleans a full load of dirty dishes automatically during its average runtime of 120 minutes. It uses significantly less water than washing by hand."
+is_interactable = true
+show_popup = true
+crossout_task = true
+object_energy = 1000
+object_water = 11400
+metadata/_custom_type_script = "uid://dtr2cqlcivay4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDishwasher" unique_id=1605010346]
+position = Vector2(-369.25, 422)
+shape = SubResource("RectangleShape2D_parxu")
+
+[node name="PopupController" type="Node" parent="." unique_id=1858110360 node_paths=PackedStringArray("popup")]
+script = ExtResource("8_lmvq7")
+popup = NodePath("../PopUp")
+metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
+
+[node name="OperationalCostsController" type="Node" parent="." unique_id=377152739 node_paths=PackedStringArray("oc_label")]
+script = ExtResource("9_wbbpt")
+oc_label = NodePath("../OperationalCostsLabel")
+metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
+
+[node name="OperationalCostsLabel" parent="." unique_id=2107821977 instance=ExtResource("10_w40tc")]
+offset_left = -447.0
+offset_top = -342.0
+offset_right = -351.0
+offset_bottom = -282.0
+scale = Vector2(1.645, 1.645)
+
+[node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("11_c2td0")]
+offset_left = -214.00002
+offset_top = -341.0
+offset_right = 84.999985
+offset_bottom = 1.0
+scale = Vector2(1.645, 1.645)
+
+[connection signal="body_entered" from="InteractableDishwasher" to="InteractableDishwasher" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDishwasher" to="InteractableDishwasher" method="_on_body_exited"]
