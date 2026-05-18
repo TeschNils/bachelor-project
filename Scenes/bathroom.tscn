@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkp62nl30xelo"]
 
-[ext_resource type="Texture2D" uid="uid://bwhbco382skls" path="res://Assets/Objects/Bathroom/Drying_Rack01.png" id="1_b357n"]
+[ext_resource type="Texture2D" uid="uid://bwhbco382skls" path="res://Assets/Objects/Bathroom/Drying_Rack00.png" id="1_b357n"]
 [ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
 [ext_resource type="Texture2D" uid="uid://cnffupkkecf7c" path="res://Assets/Objects/Bathroom/Sink_Cabinet.png" id="3_we2ai"]
 [ext_resource type="Texture2D" uid="uid://drrt0foic4vsq" path="res://Assets/Objects/Bathroom/Sink.png" id="4_nr781"]
