@@ -1,38 +1,27 @@
 [gd_scene format=3 uid="uid://bu4cfavbru6jn"]
 
-[ext_resource type="PackedScene" uid="uid://behdakffwl2p6" path="res://Objects/Apartment/Desktop/desktop.tscn" id="1_cumm5"]
+[ext_resource type="PackedScene" uid="uid://behdakffwl2p6" path="res://Objects/Apartment/Advanced Objects/Desktop/desktop.tscn" id="1_cumm5"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="2_2jlrf"]
-[ext_resource type="PackedScene" uid="uid://ccbw3ywk5y1x" path="res://Objects/Blueprint Objects/Object Animation/object_animation.tscn" id="3_7xo7e"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="2_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="4_eqlnk"]
 
 [node name="Apartment" type="Node2D" unique_id=680913284]
 y_sort_enabled = true
 
 [node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("1_cumm5")]
-position = Vector2(215.00003, 215.00003)
+position = Vector2(145, 639)
+
+[node name="PlayerController" type="Node" parent="." unique_id=152548821 node_paths=PackedStringArray("player")]
+script = ExtResource("2_7xo7e")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_2jlrf")]
-position = Vector2(613, 503)
+position = Vector2(529, 1047)
 speed = 200
 
-[node name="Object Animation" parent="." unique_id=976500219 instance=ExtResource("3_7xo7e")]
-position = Vector2(791, 292.00003)
-scale = Vector2(7.51, 7.51)
-
-[node name="InteractableAnimation" parent="Object Animation" index="1" unique_id=2063768346]
-object_name = "Shower"
-object_description = "TestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTestTest"
-is_oneshot_interaction = true
-show_popup = true
-hud_interaction_text = "[F] Take A Shower"
-object_energy = 100
-object_water = 200
-
-[node name="AnimationController" parent="Object Animation" index="2" unique_id=1856126183]
-animation_on_ready = "start"
-
 [node name="Door" parent="." unique_id=562266125 node_paths=PackedStringArray("interactable") instance=ExtResource("4_eqlnk")]
-position = Vector2(1608, 635)
+position = Vector2(1200, 869)
 interactable = NodePath("InteractableDoor")
 
 [node name="InteractableDoor" parent="Door" index="1" unique_id=730381601]
@@ -41,5 +30,4 @@ to_room = "Kitchen"
 is_interactable = true
 hud_interaction_text = "[F] Enter Kitchen"
 
-[editable path="Object Animation"]
 [editable path="Door"]
