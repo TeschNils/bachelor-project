@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://sbs0morch7dl" path="res://Assets/Objects/Childrens Room/Carpet.png" id="11_iaymn"]
 [ext_resource type="Texture2D" uid="uid://ch0tri8h7x1u6" path="res://Assets/Objects/Childrens Room/Door_Childrens_Room.png" id="12_1u0u1"]
 [ext_resource type="Texture2D" uid="uid://bvn2jy2wud40g" path="res://Assets/Objects/Childrens Room/Ceiling_Lamp.png" id="13_ukudm"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="14_53udq"]
 
 [node name="ChildrensRoom" type="Node2D" unique_id=1074080490 groups=["Apartment"]]
 
@@ -76,3 +77,6 @@ texture = ExtResource("12_1u0u1")
 position = Vector2(203.00003, 128)
 scale = Vector2(1.7148438, 1.7148438)
 texture = ExtResource("13_ukudm")
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
+position = Vector2(1226, 964)
