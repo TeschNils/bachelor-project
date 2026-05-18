@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvfo7mqm4ktax"
-path="res://.godot/imported/Bookshelf.png-37e1a976aa3890d13ff576f49e099633.ctex"
+uid="uid://c5tk5bk84cant"
+path="res://.godot/imported/Bookshelf03.png-2e9d0de88c336d36f4af9e45d71f08b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Objects/Childrens Room/Bookshelf.png"
-dest_files=["res://.godot/imported/Bookshelf.png-37e1a976aa3890d13ff576f49e099633.ctex"]
+source_file="res://Assets/Objects/Childrens Room/Bookshelf03.png"
+dest_files=["res://.godot/imported/Bookshelf03.png-2e9d0de88c336d36f4af9e45d71f08b6.ctex"]
 
 [params]
 
