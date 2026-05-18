@@ -1,18 +1,18 @@
-[gd_scene format=3 uid="uid://ds1deqsh4w4nb"]
+[gd_scene format=3 uid="uid://dh5sbgt4uvqjj"]
 
-[ext_resource type="Texture2D" uid="uid://wk7baw4pnhus" path="res://Assets/Objects/Childrens Room/Mug.png" id="1_yi6mv"]
-[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="2_pql7i"]
-[ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_sildg"]
+[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_1h5gl"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_6dorr"]
+[ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_epint"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pql7i"]
-atlas = ExtResource("1_yi6mv")
-region = Rect2(0, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_dys12"]
+atlas = ExtResource("2_6dorr")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sildg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pql7i")
+"texture": SubResource("AtlasTexture_dys12")
 }],
 "loop": true,
 "name": &"default",
@@ -22,8 +22,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
 size = Vector2(216, 1092)
 
-[node name="PickUpObject" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
-script = ExtResource("2_pql7i")
+[node name="WetLaundry" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_1h5gl")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
@@ -31,19 +31,13 @@ sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
 [node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
-script = ExtResource("3_sildg")
-object_name = null
-object_description = null
+script = ExtResource("3_epint")
+object_name = "Wet Laundry"
 is_interactable = true
 is_oneshot_interaction = null
 show_popup = null
 show_speech_bubble = null
 crossout_task = null
-hud_interaction_text = "[F] Pick Up Mug"
-freeze_player = null
-hide_player = null
-object_energy = null
-object_water = null
 metadata/_custom_type_script = "uid://cm1aiuedneely"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
