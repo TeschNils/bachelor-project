@@ -83,7 +83,7 @@ func _update_hud_container(_argument = null):
 				InteractionManager.show_interaction_container_requested.emit("[F] Insert Laundry", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Laundry Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Laundry Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 		2:
 			InteractionManager.show_interaction_container_requested.emit("[F] Close Door", "main")

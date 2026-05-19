@@ -68,7 +68,7 @@ func _update_hud_container(_argument = null):
 				InteractionManager.show_interaction_container_requested.emit("[F] Put Toast In", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Toast Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Toast Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 		1:
 			InteractionManager.show_interaction_container_requested.emit("[F] Toast", "main")

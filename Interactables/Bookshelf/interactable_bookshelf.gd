@@ -49,28 +49,28 @@ func _update_hud_container(_argument = null):
 				InteractionManager.show_interaction_container_requested.emit("[F] Store Books", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Books Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Books Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 		1:
 			if InteractionManager.current_held_object != null and InteractionManager.current_held_object.name.contains(required_pickup):
 				InteractionManager.show_interaction_container_requested.emit("[F] Store Books", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Books Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Books Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 		2:
 			if InteractionManager.current_held_object != null and InteractionManager.current_held_object.name.contains(required_pickup):
 				InteractionManager.show_interaction_container_requested.emit("[F] Store Books", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Books Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Books Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 		3:
 			if InteractionManager.current_held_object != null and InteractionManager.current_held_object.name.contains(required_pickup):
 				InteractionManager.show_interaction_container_requested.emit("[F] Store Books", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Books Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Books Required", "main", true)
 				InteractionManager.hide_interaction_container_requested.emit("second")
 
 func _on_body_entered(body: Node2D) -> void:

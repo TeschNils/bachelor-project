@@ -20,7 +20,7 @@ signal player_start_interaction_requested(interactable: Interactable)
 signal player_end_interaction_requested
 #HUD
 signal update_operational_costs_requested(energy: int, water: int)
-signal show_interaction_container_requested(text: String, node: String)
+signal show_interaction_container_requested(text: String, node: String, is_error: bool)
 signal hide_interaction_container_requested(node: String)
 signal show_tasklist_interface_requested
 signal hide_tasklist_interface_requested
