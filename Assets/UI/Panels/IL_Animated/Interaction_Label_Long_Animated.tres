@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://bedupw2jfewma"]
+
+[ext_resource type="Texture2D" uid="uid://b8nqi0fwoh2br" path="res://Assets/UI/Panels/Interaction_Label_Long.png" id="1_337sk"]
+[ext_resource type="Texture2D" uid="uid://dgov2b1l1u4yh" path="res://Assets/UI/Panels/Interaction_Label_Long_Flipped.png" id="2_rnvr2"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_337sk")
+frame_0/duration = 0.35
+frame_1/texture = ExtResource("2_rnvr2")
+frame_1/duration = 0.35

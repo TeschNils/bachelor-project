@@ -22,10 +22,10 @@ class_name HUDController extends Node
 @onready var clock_suffix_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/TimeSuffixPanelContainer2/TimeSuffixMarginContainer/TimeSuffixLabel")
 @onready var clock_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer")
 
-@onready var texture_interaction_label_short: CompressedTexture2D = preload("res://Assets/UI/Panels/Interaction_Label_Short.png")
-@onready var texture_error_interaction_label_short: CompressedTexture2D = preload("res://Assets/UI/Panels/Error_Interaction_Label_Short.png")
-@onready var texture_interaction_label_long: CompressedTexture2D = preload("res://Assets/UI/Panels/Interaction_Label_Long.png")
-@onready var texture_error_interaction_label_long: CompressedTexture2D = preload("res://Assets/UI/Panels/Error_Interaction_Label_Long.png")
+@onready var texture_interaction_label_short: AnimatedTexture = preload("res://Assets/UI/Panels/IL_Animated/Interaction_Label_Short_Animated.tres")
+@onready var texture_error_interaction_label_short: AnimatedTexture = preload("res://Assets/UI/Panels/IL_Animated/Error_Interaction_Label_Short_Animated.tres")
+@onready var texture_interaction_label_long: AnimatedTexture = preload("res://Assets/UI/Panels/IL_Animated/Interaction_Label_Long_Animated.tres")
+@onready var texture_error_interaction_label_long: AnimatedTexture = preload("res://Assets/UI/Panels/IL_Animated/Error_Interaction_Label_Long_Animated.tres")
 
 var current_energy: int = 0
 var current_water: int = 0
