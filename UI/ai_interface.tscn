@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_w3qii"]
 [ext_resource type="Texture2D" uid="uid://jy688ahhtglg" path="res://Assets/UI/Panels/AIInterface_Instruction_Text.png" id="3_7xgic"]
 [ext_resource type="Texture2D" uid="uid://jahefomtqv7s" path="res://Assets/UI/Keys/Q/Q_Key_Pressed.png" id="3_82v6x"]
-[ext_resource type="Theme" path="res://Themes/Mono/h1_rubik_mono.theme" id="3_rw1yp"]
+[ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="3_rw1yp"]
 [ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="4_w3qii"]
 [ext_resource type="Texture2D" uid="uid://vyr8j2224kgy" path="res://Assets/UI/Keys/E/E_Key.png" id="5_psn42"]
 [ext_resource type="Texture2D" uid="uid://b05f4ql13jq7j" path="res://Assets/UI/Panels/AIInterface_Image_Background.png" id="6_7xgic"]
