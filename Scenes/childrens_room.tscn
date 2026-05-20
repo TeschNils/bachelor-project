@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dh2ssl7wn4aor"]
 
 [ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
-[ext_resource type="Texture2D" uid="uid://bvfo7mqm4ktax" path="res://Assets/Objects/Childrens Room/Bookshelf.png" id="2_53udq"]
+[ext_resource type="Texture2D" uid="uid://cfsgfin2432v8" path="res://Assets/Objects/Childrens Room/Bookshelf04.png" id="2_53udq"]
 [ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
 [ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
 [ext_resource type="Texture2D" uid="uid://c70syvgav0hsn" path="res://Assets/Objects/Childrens Room/Dresser.png" id="5_ls802"]
@@ -14,8 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://ch0tri8h7x1u6" path="res://Assets/Objects/Childrens Room/Door_Childrens_Room.png" id="12_1u0u1"]
 [ext_resource type="Texture2D" uid="uid://bvn2jy2wud40g" path="res://Assets/Objects/Childrens Room/Ceiling_Lamp.png" id="13_ukudm"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="14_53udq"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="14_jph4i"]
 
-[node name="ChildrensRoom" type="Node2D" unique_id=1074080490 groups=["Apartment"]]
+[node name="ChildrensRoom" type="Node2D" unique_id=1074080490]
 
 [node name="Loftbed" type="Sprite2D" parent="." unique_id=1337048236]
 position = Vector2(818.00006, 630)
@@ -77,6 +78,11 @@ texture = ExtResource("12_1u0u1")
 position = Vector2(203.00003, 128)
 scale = Vector2(1.7148438, 1.7148438)
 texture = ExtResource("13_ukudm")
+
+[node name="PlayerController" type="Node" parent="." unique_id=798132211 node_paths=PackedStringArray("player")]
+script = ExtResource("14_jph4i")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
 position = Vector2(1226, 964)

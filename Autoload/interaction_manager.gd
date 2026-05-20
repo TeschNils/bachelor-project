@@ -18,14 +18,20 @@ signal module_placed
 signal player_direction_changed(direction: Vector2)
 signal player_start_interaction_requested(interactable: Interactable)
 signal player_end_interaction_requested
+signal freeze_player_requested
+signal unfreeze_player_requested
 #HUD
 signal update_operational_costs_requested(energy: int, water: int)
 signal show_interaction_container_requested(text: String, node: String, is_error: bool)
 signal hide_interaction_container_requested(node: String)
 signal show_tasklist_interface_requested
 signal hide_tasklist_interface_requested
+signal show_tasklist_button_requested
+signal hide_tasklist_button_requested
 signal show_game_hud_requested
 signal hide_game_hud_requested
+signal show_global_consumption_container_requested
+signal hide_global_consumption_container_requested
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested
@@ -34,10 +40,11 @@ signal popup_labels_sent(target: PopupController, object_name: String, object_de
 #SpeechBubble
 signal speech_bubble_name_sent(target: SpeechBubbleController, object_name: String)
 #Tasklist
-signal instantiate_task_requested(key: String, index: int)
+signal instantiate_task_requested(key: String, list: String, index: int)
 signal cross_out_task_requested(key: String)
 signal task_crossed_out(key: String)
 signal remove_task_requested(key: String)
+signal fill_tasklist_requested(list: String)
 #Apartment
 signal disable_apartment_process_requested
 signal enabale_apartment_process_requested

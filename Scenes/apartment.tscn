@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://btdm1knx7h2vm"]
+
+[ext_resource type="PackedScene" uid="uid://dkp62nl30xelo" path="res://Scenes/bathroom.tscn" id="1_3c4kh"]
+[ext_resource type="PackedScene" uid="uid://b14ndcpt8vd0v" path="res://Scenes/kitchen.tscn" id="1_b2snn"]
+[ext_resource type="PackedScene" uid="uid://bu4cfavbru6jn" path="res://Scenes/office.tscn" id="2_5t8db"]
+[ext_resource type="PackedScene" uid="uid://dh2ssl7wn4aor" path="res://Scenes/childrens_room.tscn" id="2_tjxvj"]
+[ext_resource type="PackedScene" uid="uid://dphlhlre1voxb" path="res://Scenes/living_room.tscn" id="3_3l5v7"]
+
+[node name="Apartment" type="Node2D" unique_id=1347597544]
+
+[node name="Bathroom" parent="." unique_id=642529462 instance=ExtResource("1_3c4kh")]
+process_mode = 4
+visible = false
+
+[node name="ChildrensRoom" parent="." unique_id=1074080490 instance=ExtResource("2_tjxvj")]
+
+[node name="LivingRoom" parent="." unique_id=1190733353 instance=ExtResource("3_3l5v7")]
+process_mode = 4
+visible = false
+
+[node name="Kitchen" parent="." unique_id=856899690 instance=ExtResource("1_b2snn")]
+process_mode = 4
+visible = false
+
+[node name="Office" parent="." unique_id=680913284 instance=ExtResource("2_5t8db")]
+process_mode = 4
+visible = false

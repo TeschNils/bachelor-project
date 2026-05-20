@@ -7,6 +7,8 @@ class_name PlayerController extends Node
 func _ready() -> void:
 	InteractionManager.player_start_interaction_requested.connect(_on_start_interaction_requested)
 	InteractionManager.player_end_interaction_requested.connect(_on_end_interaction_requested)
+	InteractionManager.freeze_player_requested.connect(freeze)
+	InteractionManager.unfreeze_player_requested.connect(unfreeze)
 	InteractionManager.module_picked.connect(_on_module_picked)
 	InteractionManager.module_placed.connect(_on_module_placed)
 	InteractionManager.object_picked.connect(_on_object_picked)
@@ -99,6 +101,7 @@ func _on_object_put_down(object: Node):
 
 func _on_remove_pickup_requested():
 	for child in marker.get_children():
+		InteractionManager.current_held_object = null
 		child.queue_free()
 
 func _on_instantiate_interactable_requested(object: Node, to_instantiate: String):

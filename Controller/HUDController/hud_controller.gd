@@ -14,6 +14,7 @@ class_name HUDController extends Node
 @onready var second_interaction_container = current_game_hud.get_node("MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second")
 @onready var energy_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control/EnergyButton")
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
+@onready var global_consumption_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer")
 
 @onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
 
@@ -45,6 +46,10 @@ func _ready():
 	InteractionManager.hide_interaction_container_requested.connect(_hide_interaction_container)
 	InteractionManager.show_game_hud_requested.connect(_show_game_hud)
 	InteractionManager.hide_game_hud_requested.connect(_hide_game_hud)
+	InteractionManager.show_global_consumption_container_requested.connect(_on_show_global_consumption_container_requested)
+	InteractionManager.hide_global_consumption_container_requested.connect(_on_hide_global_consumption_container_requsted)
+	InteractionManager.show_tasklist_button_requested.connect(_on_show_tasklist_button_requested)
+	InteractionManager.hide_tasklist_button_requested.connect(_on_hide_tasklist_button_requested)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
 	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
@@ -216,6 +221,18 @@ func _hide_interaction_container(node: String):
 		"all":
 			main_interaction_container.hide()
 			second_interaction_container.hide()
+
+func _on_show_global_consumption_container_requested():
+	global_consumption_container.show()
+
+func _on_hide_global_consumption_container_requsted():
+	global_consumption_container.hide()
+
+func _on_show_tasklist_button_requested():
+	tasklist_button.show()
+
+func _on_hide_tasklist_button_requested():
+	tasklist_button.hide()
 
 func _convert_wh_to_kwh(wh: int):
 	@warning_ignore("integer_division")

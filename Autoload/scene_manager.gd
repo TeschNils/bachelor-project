@@ -1,6 +1,8 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
+	"AlarmClock": preload("res://Scenes/alarm_clock.tscn"),
+	"Apartment": preload("res://Scenes/apartment.tscn"),
 	"Office": preload("res://Scenes/office.tscn"),
 	"Serverroom": preload("res://Scenes/server_room.tscn"),
 	"Kitchen": preload("res://Scenes/kitchen.tscn"),

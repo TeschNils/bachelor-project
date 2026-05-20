@@ -21,6 +21,7 @@ InteractionManager="*uid://sdbtj3gwon68"
 InputManager="*uid://bs6jmjcbjucnc"
 SceneManager="*uid://da8wxj58rld22"
 AIManager="*uid://cnbepb6chkn7a"
+GameState="*uid://cuhqpaa0d6o0j"
 
 [debug]
 
