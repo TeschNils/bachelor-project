@@ -50,6 +50,7 @@ func _ready():
 	InteractionManager.hide_global_consumption_container_requested.connect(_on_hide_global_consumption_container_requsted)
 	InteractionManager.show_tasklist_button_requested.connect(_on_show_tasklist_button_requested)
 	InteractionManager.hide_tasklist_button_requested.connect(_on_hide_tasklist_button_requested)
+	InteractionManager.hide_tasklist_interface_requested.connect(_reset_tasklist_button_texture_normal)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
 	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
@@ -267,7 +268,11 @@ func _cycle_water_button():
 	_update_water()
 
 func _on_tasklist_button_pressed():
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Pressed.png")
 	InteractionManager.show_tasklist_interface_requested.emit()
+
+func _reset_tasklist_button_texture_normal():
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon.png")
 
 func _on_timer_timeout() -> void:
 	_start_clock()
