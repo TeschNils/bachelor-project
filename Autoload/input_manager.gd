@@ -14,7 +14,7 @@ func _input(event):
 			InteractionManager.remove_module()
 	elif GameState.is_player_talking:
 		if event.is_action_pressed("interact"):
-			GameState.talking_ended.emit()
+			GameState.next_line_requested.emit()
 
 func disable_all_processing():
 	self.set_process(false)

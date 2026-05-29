@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpu3ko5cqyycb"]
+
+[ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="1_purmi"]
+[ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_purmi"]
+[ext_resource type="Script" uid="uid://d1oacde7vqtaj" path="res://rich_text_bounce.gd" id="3_seqe6"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_seqe6"]
+script = ExtResource("3_seqe6")
+metadata/_custom_type_script = "uid://d1oacde7vqtaj"
+
+[node name="TextureMarginContainer" type="MarginContainer" unique_id=1079809056]
+offset_right = 208.0
+offset_bottom = 84.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_purmi")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
+
+[node name="TextLabel" type="RichTextLabel" parent="." unique_id=1782678619]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme = ExtResource("2_purmi")
+theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
+bbcode_enabled = true
+text = "TestTestTestTestTestTestTestTestTestTest"
+fit_content = true
+scroll_active = false
+custom_effects = [SubResource("RichTextEffect_seqe6")]
