@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wfb7fcja1rxm"
-path="res://.godot/imported/Serverrack_Text.png-f947fd3aea89f945e7d4f0cdc067ea58.ctex"
+uid="uid://ey0rejkl4oeq"
+path="res://.godot/imported/Text_Module.png-68bc3e026be26b0913e4582bfbb63701.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Objects/Serverroom/Serverrack_Text.png"
-dest_files=["res://.godot/imported/Serverrack_Text.png-f947fd3aea89f945e7d4f0cdc067ea58.ctex"]
+source_file="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Module.png"
+dest_files=["res://.godot/imported/Text_Module.png-68bc3e026be26b0913e4582bfbb63701.ctex"]
 
 [params]
 
