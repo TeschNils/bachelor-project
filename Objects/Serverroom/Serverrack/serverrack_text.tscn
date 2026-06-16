@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bni7vpoi7lj1d"]
+
+[ext_resource type="Script" uid="uid://dv23t7w5vud18" path="res://Objects/Serverroom/Serverrack/serverrack.gd" id="1_ohnmd"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_1p5kg"]
+[ext_resource type="Texture2D" uid="uid://c7j1mk62xc61f" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Serverrack_Empty02.png" id="3_0xeqn"]
+[ext_resource type="Texture2D" uid="uid://pjchyrfr86lf" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Serverrack_Empty01.png" id="4_36cad"]
+[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="4_skvjh"]
+[ext_resource type="Script" uid="uid://8fxpnpl884ln" path="res://Interactables/Server/interactable_server.gd" id="5_36cad"]
+[ext_resource type="Texture2D" uid="uid://dg0navv5kjr4y" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Serverrack_Empty00.png" id="5_nq26u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n23lf"]
+atlas = ExtResource("3_0xeqn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02c53"]
+atlas = ExtResource("4_36cad")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6m5g"]
+atlas = ExtResource("5_nq26u")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntqq3"]
+atlas = ExtResource("5_nq26u")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmqdk"]
+atlas = ExtResource("4_36cad")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgetw"]
+atlas = ExtResource("3_0xeqn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbn5h"]
+atlas = ExtResource("4_skvjh")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6il3h"]
+atlas = ExtResource("4_skvjh")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tae5b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n23lf")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_02c53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6m5g")
+}],
+"loop": false,
+"name": &"empty",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntqq3")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_vmqdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgetw")
+}],
+"loop": false,
+"name": &"empty_player_near",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbn5h")
+}],
+"loop": true,
+"name": &"filled",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6il3h")
+}],
+"loop": true,
+"name": &"full",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpnc5"]
+size = Vector2(256, 558)
+
+[node name="TextServerrack" type="Node2D" unique_id=1146216488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_ohnmd")
+interactable = NodePath("InteractableServer")
+
+[node name="AnimationController" type="Node" parent="." unique_id=913339653 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_1p5kg")
+sprite = NodePath("../AnimatedSprite2D")
+animation_on_ready = "empty"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=394638303]
+position = Vector2(2, -226)
+sprite_frames = SubResource("SpriteFrames_tae5b")
+animation = &"empty_player_near"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=49093151]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2079360089]
+polygon = PackedVector2Array(-8, 8, 8, 8, 8, -7, -8, -7)
+
+[node name="InteractableServer" type="Area2D" parent="." unique_id=1975753083 node_paths=PackedStringArray("animation_controller")]
+script = ExtResource("5_36cad")
+server_type = "text"
+max_modules = 2
+animation_controller = NodePath("../AnimationController")
+is_interactable = true
+metadata/_custom_type_script = "uid://8fxpnpl884ln"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServer" unique_id=2029295570]
+position = Vector2(0, 212)
+shape = SubResource("RectangleShape2D_jpnc5")
+
+[connection signal="body_entered" from="InteractableServer" to="InteractableServer" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableServer" to="InteractableServer" method="_on_body_exited"]
