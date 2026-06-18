@@ -20,37 +20,37 @@ position = Vector2(111.01477, -102)
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule3" type="Sprite2D" parent="." unique_id=1615363226]
-position = Vector2(12.014755, -220.99998)
+position = Vector2(12.014755, -189.99998)
 rotation = 0.8078799
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule4" type="Sprite2D" parent="." unique_id=2019781373]
-position = Vector2(-170.98524, -333)
+position = Vector2(-156, -294)
 rotation = -0.40403783
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule6" type="Sprite2D" parent="." unique_id=2103164719]
-position = Vector2(6.014759, -429.99997)
+position = Vector2(8.0000105, -362)
 rotation = 0.34374577
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule7" type="Sprite2D" parent="." unique_id=207645545]
-position = Vector2(-126.98523, -491)
+position = Vector2(-114.000015, -426)
 rotation = -2.7512574
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule8" type="Sprite2D" parent="." unique_id=2051626538]
-position = Vector2(135.99997, -561)
+position = Vector2(133.99998, -471)
 rotation = 0.7857068
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule9" type="Sprite2D" parent="." unique_id=1504175752]
-position = Vector2(-41, -712.00006)
+position = Vector2(-10, -611.00006)
 rotation = 0.03983736
 texture = ExtResource("2_led5u")
 
 [node name="VideoModule5" type="Sprite2D" parent="." unique_id=2123538294]
-position = Vector2(138.01476, -289.99997)
+position = Vector2(130.99998, -272)
 rotation = -2.451263
 texture = ExtResource("2_led5u")
 
