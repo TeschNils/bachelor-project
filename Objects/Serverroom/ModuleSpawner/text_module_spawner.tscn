@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cobut1x81slc6"]
+
+[ext_resource type="Script" uid="uid://b702i8vefree" path="res://Objects/Serverroom/ModuleSpawner/module_spawner.gd" id="1_ou4lm"]
+[ext_resource type="Texture2D" uid="uid://ey0rejkl4oeq" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Module.png" id="2_g7t78"]
+[ext_resource type="Script" uid="uid://bs23tao6nw2pk" path="res://Interactables/ModuleSpawner/interactable_module_spawner.gd" id="4_obijk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qemvb"]
+size = Vector2(342, 298)
+
+[node name="TextModuleSpawner" type="Node2D" unique_id=718568711 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_ou4lm")
+interactable = NodePath("InteractableServerSpawner")
+
+[node name="TextModule" type="Sprite2D" parent="." unique_id=37711571]
+position = Vector2(0, -36)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule2" type="Sprite2D" parent="." unique_id=1434759197]
+position = Vector2(13, -101)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule3" type="Sprite2D" parent="." unique_id=1273181587]
+position = Vector2(-33, -166)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule4" type="Sprite2D" parent="." unique_id=774068763]
+position = Vector2(4, -234)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule5" type="Sprite2D" parent="." unique_id=1455597043]
+position = Vector2(29, -300)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule6" type="Sprite2D" parent="." unique_id=1250289694]
+position = Vector2(-21, -368)
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule7" type="Sprite2D" parent="." unique_id=209733021]
+position = Vector2(-155, -92.00001)
+rotation = 1.6105458
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule8" type="Sprite2D" parent="." unique_id=1066777514]
+position = Vector2(117, -100)
+rotation = 1.1238031
+texture = ExtResource("2_g7t78")
+
+[node name="TextModule9" type="Sprite2D" parent="." unique_id=1373115464]
+position = Vector2(-143, -243)
+rotation = -0.47997355
+texture = ExtResource("2_g7t78")
+
+[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503]
+script = ExtResource("4_obijk")
+server_type = "text"
+object_name = "Text Module Spawner"
+is_interactable = true
+metadata/_custom_type_script = "uid://bs23tao6nw2pk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServerSpawner" unique_id=1961462126]
+position = Vector2(0, 54)
+shape = SubResource("RectangleShape2D_qemvb")
+
+[connection signal="body_entered" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_exited"]
