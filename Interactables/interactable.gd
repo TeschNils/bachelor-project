@@ -103,7 +103,7 @@ func _on_body_exited(body: Node2D) -> void:
 		for interactable in InteractionManager.current_interactable_list:
 			if not interactable.is_interactable and interactable is not InteractableServer:
 				InteractionManager.hide_interaction_container_requested.emit("all")
-			elif interactable is InteractablePickUpObject:
+			elif interactable is InteractablePickUpObject and InteractionManager.current_interactable_list.size() == 1:
 				InteractionManager.update_hud.emit()
 	else:
 		InteractionManager.hide_interaction_container_requested.emit("all")

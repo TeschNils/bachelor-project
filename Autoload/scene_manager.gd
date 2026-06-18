@@ -40,6 +40,7 @@ func _remove_scene(requested_scene: String):
 func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
 	if to_scene == "Serverroom":
+		AIManager.current_held_module = ""
 		_instantiate_scene(to_scene)
 		apartment.get_node(from_scene).hide()
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
