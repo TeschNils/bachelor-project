@@ -106,12 +106,14 @@ func _on_body_exited(body: Node2D) -> void:
 		player_near = false
 		if show_speech_bubble:
 			speech_bubble_controller.hide_speech_bubble()
-		#if not InteractionManager.current_interactable_list.is_empty():
-			#for interactable in InteractionManager.current_interactable_list:
-				#if not interactable.is_interactable and interactable is not InteractableServer:
-					#InteractionManager.hide_interaction_container_requested.emit("all")
-		#else:
-			#InteractionManager.hide_interaction_container_requested.emit("all")
-		InteractionManager.hide_interaction_container_requested.emit("all")
-		InteractionManager.update_hud.emit()
+		if not InteractionManager.current_interactable_list.is_empty():
+			for interactable in InteractionManager.current_interactable_list:
+				if not interactable.is_interactable and interactable is not InteractableServer:
+					InteractionManager.hide_interaction_container_requested.emit("all")
+				elif interactable is InteractablePickUpModule and not AIManager.current_held_module.is_empty():
+					InteractionManager.update_hud.emit()
+				elif interactable is InteractablePickUpModule and AIManager.current_held_module.is_empty():
+					InteractionManager.update_hud.emit()
+		else:
+			InteractionManager.hide_interaction_container_requested.emit("all")
 		_update_sprite()
