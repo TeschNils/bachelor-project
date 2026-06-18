@@ -322,11 +322,6 @@ position = Vector2(2, -226)
 sprite_frames = SubResource("SpriteFrames_tae5b")
 animation = &"full_leave"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=49093151]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2079360089]
-polygon = PackedVector2Array(-8, 8, 8, 8, 8, -7, -8, -7)
-
 [node name="InteractableServer" type="Area2D" parent="." unique_id=1975753083 node_paths=PackedStringArray("animation_controller")]
 script = ExtResource("5_36cad")
 server_type = "text"
