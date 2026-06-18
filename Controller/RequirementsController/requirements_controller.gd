@@ -2,12 +2,12 @@ class_name RequirementsController extends Node
 
 @export var requirements_display: Node2D
 
-@onready var pl_instruction_image_text = preload("res://Assets/UI/Icons/display_instruction_text.png")
-@onready var pl_instruction_image_image = preload("res://Assets/UI/Icons/display_instruction_image.png")
-@onready var pl_instruction_image_video = preload("res://Assets/UI/Icons/display_instruction_video.png")
-@onready var pl_module_small_image = preload("res://Assets/UI/Icons/module_small_icon.png")
-@onready var pl_module_middle_image = preload("res://Assets/UI/Icons/module_middle_icon.png")
-@onready var pl_module_big_image = preload("res://Assets/UI/Icons/module_big_icon.png")
+@onready var pl_instruction_image_text = preload("res://Assets/UI/Icons/Preview_Text.png")
+@onready var pl_instruction_image_image = preload("res://Assets/UI/Icons/Preview_Image.png")
+@onready var pl_instruction_image_video = preload("res://Assets/UI/Icons/Preview_Video.png")
+@onready var pl_text_module = preload("res://Assets/Objects/Serverroom/Text_Serverrack/Text_Module.png")
+@onready var pl_image_module = preload("res://Assets/Objects/Serverroom/Image_Serverrack/Image_Module.png")
+@onready var pl_video_module = preload("res://Assets/Objects/Serverroom/Video_Serverrack/Video_Module.png")
 
 @onready var instruction_image: TextureRect = requirements_display.get_node("VBoxContainer/TextureRect/VBoxContainer/MarginContainer2/InstructionImage")
 @onready var module_image: TextureRect = requirements_display.get_node("VBoxContainer/TextureRect2/MarginContainer/HBoxContainer/MarginContainer3/ModulImage")
@@ -35,11 +35,11 @@ func _set_module_image():
 	var format = AIManager.get_format()
 	match format:
 		"text":
-			module_image.texture = pl_module_small_image
+			module_image.texture = pl_text_module
 		"image":
-			module_image.texture = pl_module_middle_image
+			module_image.texture = pl_image_module
 		"video":
-			module_image.texture = pl_module_big_image
+			module_image.texture = pl_video_module
 
 func _set_module_count():
 	module_count.text = str(AIManager.get_modules()) + "x"
