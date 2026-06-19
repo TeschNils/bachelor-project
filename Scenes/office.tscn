@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c7wl0ms5injs" path="res://Objects/Apartment/Advanced Objects/Bookshelf.tscn" id="5_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://comlpiibpxlk" path="res://Objects/Apartment/PickUps/Books.tscn" id="6_eqlnk"]
 
-[node name="Apartment" type="Node2D" unique_id=680913284]
+[node name="Office" type="Node2D" unique_id=680913284]
 y_sort_enabled = true
 
 [node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("1_cumm5")]
