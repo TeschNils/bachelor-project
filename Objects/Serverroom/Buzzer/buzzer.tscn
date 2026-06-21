@@ -96,11 +96,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqpyp"]
 size = Vector2(160, 191)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4b6s"]
+size = Vector2(122.5, 191)
+
 [node name="Buzzer" type="Node2D" unique_id=568201777]
 
 [node name="CollisionController" type="Node" parent="." unique_id=515229592 node_paths=PackedStringArray("collision_shape")]
 script = ExtResource("2_f4b6s")
 collision_shape = NodePath("../InteractableBuzzer/CollisionShape2D")
+metadata/_custom_type_script = "uid://bemu4n2ya1502"
+
+[node name="StaticBodyCollisionController" type="Node" parent="." unique_id=1885181697 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("2_f4b6s")
+collision_shape = NodePath("../StaticBody2D/CollisionShape2D")
 metadata/_custom_type_script = "uid://bemu4n2ya1502"
 
 [node name="AnimationController" type="Node" parent="." unique_id=1268451542 node_paths=PackedStringArray("sprite")]
@@ -113,8 +121,9 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 sprite_frames = SubResource("SpriteFrames_x2lg2")
 animation = &"push"
 
-[node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("text_label", "animation_controller", "collision_controller")]
+[node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("static_body_collision_controller", "text_label", "animation_controller", "collision_controller")]
 script = ExtResource("9_jscf2")
+static_body_collision_controller = NodePath("../StaticBodyCollisionController")
 text_label = NodePath("../RichTextLabel")
 animation_controller = NodePath("../AnimationController")
 collision_controller = NodePath("../CollisionController")
@@ -135,5 +144,12 @@ text = "Send Instruction"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1245740623]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1114790509]
+position = Vector2(-386.25, 404)
+shape = SubResource("RectangleShape2D_f4b6s")
+debug_color = Color(0.4036273, 0, 0.70196074, 0.41960785)
 
 [connection signal="body_entered" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_entered"]

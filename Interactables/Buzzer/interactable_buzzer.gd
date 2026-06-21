@@ -1,10 +1,12 @@
 class_name InteractableBuzzer extends Interactable
 
+@export var static_body_collision_controller: CollisionController
 @export var text_label: RichTextLabel
 
 func _ready() -> void:
 	AIManager.enable_buzzer_requested.connect(_on_enable_buzzer_requested)
 	text_label.hide()
+	static_body_collision_controller.disable_collision()
 
 func _on_enable_buzzer_requested():
 	for key in AIManager.current_server_modules:
@@ -13,6 +15,7 @@ func _on_enable_buzzer_requested():
 			await animation_controller.play("start")
 			text_label.show()
 			collision_controller.enable_collision()
+			static_body_collision_controller.enable_collision()
 
 func send_instruction():
 	SceneManager.swap_scene_requested.emit("Serverroom", "Office")
