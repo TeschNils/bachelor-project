@@ -191,6 +191,7 @@ script = ExtResource("1_gjcqk")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
 sprite_frames = SubResource("SpriteFrames_clpr6")
 animation = &"walk_right"
+frame = 2
 offset = Vector2(0, -170)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
@@ -205,6 +206,12 @@ shape = SubResource("RectangleShape2D_kc3gv")
 
 [node name="Marker" type="Marker2D" parent="." unique_id=1790640996]
 position = Vector2(0, -302)
+
+[node name="MarkerPutDownRight" type="Marker2D" parent="." unique_id=1148118839]
+position = Vector2(160, -80)
+
+[node name="MarkerPutDownLeft" type="Marker2D" parent="." unique_id=2105891553]
+position = Vector2(-160, -80)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161398844]
 position = Vector2(0, -497)

@@ -53,7 +53,13 @@ func _on_object_picked(object: Node):
 
 func _on_object_put_down(object: Node):
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
+		var current_walking_direction = player.get_current_direction()
 		object.reparent(self.get_parent())
+		match current_walking_direction:
+			"right":
+				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+			"left":
+				object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
 		AIManager.current_held_module = ""
 		_on_module_placed()
 

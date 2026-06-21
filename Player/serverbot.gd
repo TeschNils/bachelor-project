@@ -24,6 +24,9 @@ func _physics_process(_delta: float) -> void:
 		_play_animation("idle")
 	move_and_slide()
 
+func get_current_direction():
+	return current_direction_name
+
 func stop_movement():
 	input_axis = Vector2.ZERO
 	velocity = Vector2.ZERO
