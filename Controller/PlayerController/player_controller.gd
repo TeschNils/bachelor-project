@@ -7,8 +7,8 @@ class_name PlayerController extends Node
 func _ready() -> void:
 	InteractionManager.player_start_interaction_requested.connect(_on_start_interaction_requested)
 	InteractionManager.player_end_interaction_requested.connect(_on_end_interaction_requested)
-	InteractionManager.module_picked.connect(_on_module_picked)
-	InteractionManager.module_placed.connect(_on_module_placed)
+	InteractionManager.freeze_player_requested.connect(freeze)
+	InteractionManager.unfreeze_player_requested.connect(unfreeze)
 	InteractionManager.object_picked.connect(_on_object_picked)
 	InteractionManager.object_put_down.connect(_on_object_put_down)
 	SceneManager.scene_switched.connect(_on_scene_switched)
@@ -17,6 +17,7 @@ func _ready() -> void:
 	InteractionManager.instantiate_interactable_requested.connect(_on_instantiate_interactable_requested)
 
 func freeze():
+	player._play_animation("idle")
 	player.set_physics_process(false)
 
 func unfreeze():
@@ -41,18 +42,7 @@ func _on_end_interaction_requested():
 
 func _play_idle_animation():
 	var player_animation = player.get_node("AnimatedSprite2D")
-	player_animation.play("idle_" + player.current_direction)
-
-func _on_module_picked(module: String):
-	if module == "text":
-		player.speed = 280
-	elif module == "image":
-		player.speed = 200
-	elif module == "video":
-		player.speed = 50
-
-func _on_module_placed():
-	player.speed = 300
+	player_animation.play("idle")
 
 func _on_scene_switched():
 	if InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED and get_parent().name != "Serverroom":
@@ -99,6 +89,7 @@ func _on_object_put_down(object: Node):
 
 func _on_remove_pickup_requested():
 	for child in marker.get_children():
+		InteractionManager.current_held_object = null
 		child.queue_free()
 
 func _on_instantiate_interactable_requested(object: Node, to_instantiate: String):

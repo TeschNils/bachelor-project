@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="2_2jlrf"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="2_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="4_eqlnk"]
+[ext_resource type="PackedScene" uid="uid://c7wl0ms5injs" path="res://Objects/Apartment/Advanced Objects/Bookshelf.tscn" id="5_7xo7e"]
+[ext_resource type="PackedScene" uid="uid://comlpiibpxlk" path="res://Objects/Apartment/PickUps/Books.tscn" id="6_eqlnk"]
 
-[node name="Apartment" type="Node2D" unique_id=680913284]
+[node name="Office" type="Node2D" unique_id=680913284]
 y_sort_enabled = true
 
 [node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("1_cumm5")]
@@ -29,5 +31,20 @@ from_room = "Office"
 to_room = "Kitchen"
 is_interactable = true
 hud_interaction_text = "[F] Enter Kitchen"
+
+[node name="DrawingTable" parent="." unique_id=1275732488 instance=ExtResource("5_7xo7e")]
+position = Vector2(-349, 624)
+
+[node name="Books" parent="." unique_id=1911039205 instance=ExtResource("6_eqlnk")]
+position = Vector2(-689, 722)
+
+[node name="Books01" parent="." unique_id=161227111 instance=ExtResource("6_eqlnk")]
+position = Vector2(-943, 722)
+
+[node name="Books02" parent="." unique_id=1379003884 instance=ExtResource("6_eqlnk")]
+position = Vector2(-1206, 724)
+
+[node name="Books03" parent="." unique_id=1304879961 instance=ExtResource("6_eqlnk")]
+position = Vector2(-1452, 724)
 
 [editable path="Door"]

@@ -4,14 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bwq7kmwfaxlj4" path="res://Assets/Character/Idle/Idle00.png" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://cuntdvxwinrbs" path="res://Player/player.gd" id="8_h4iuc"]
 [ext_resource type="Script" uid="uid://c3dqqrsgu5ykq" path="res://Player/camera.gd" id="8_od3ui"]
+[ext_resource type="Script" uid="uid://dcircncqjb5rn" path="res://Controller/CharacterSpeechbubbleController/character_speechbubble_controller.gd" id="9_00tjw"]
+[ext_resource type="PackedScene" uid="uid://bpu3ko5cqyycb" path="res://Player/character_speechbubble.tscn" id="10_x3vf3"]
 [ext_resource type="Texture2D" uid="uid://bcan3drblq63k" path="res://Assets/Character/Walk/Walk_Cycle_Left00.png" id="13_qemgg"]
 [ext_resource type="Texture2D" uid="uid://dakf47xyevoss" path="res://Assets/Character/Walk/Walk_Cycle_Left01.png" id="14_8viyr"]
 [ext_resource type="Texture2D" uid="uid://ylpulaceoaci" path="res://Assets/Character/Walk/Walk_Cycle_Right00.png" id="18_sm0op"]
 [ext_resource type="Texture2D" uid="uid://d1qeiwyckaeyu" path="res://Assets/Character/Walk/Walk_Cycle_Right01.png" id="19_76lrf"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
-radius = 3.296703
-height = 6.593406
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_00tjw"]
 atlas = ExtResource("2_od3ui")
@@ -73,19 +71,22 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
+radius = 3.296703
+height = 6.593406
+
 [node name="Player" type="CharacterBody2D" unique_id=408542324]
 script = ExtResource("8_h4iuc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
+sprite_frames = SubResource("SpriteFrames_clpr6")
+animation = &"idle"
+offset = Vector2(0, -200)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
 position = Vector2(0, -5.9604645e-08)
 scale = Vector2(0.91, 0.91)
 shape = SubResource("CapsuleShape2D_fd4e3")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
-sprite_frames = SubResource("SpriteFrames_clpr6")
-animation = &"walk_right"
-frame_progress = 0.77142215
-offset = Vector2(0, -200)
 
 [node name="Marker" type="Marker2D" parent="." unique_id=1790640996]
 position = Vector2(0, -472)
@@ -93,3 +94,15 @@ position = Vector2(0, -472)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161398844]
 position = Vector2(0, -497)
 script = ExtResource("8_od3ui")
+
+[node name="CharacterSpeechbubbleController" type="Node" parent="." unique_id=580581297 node_paths=PackedStringArray("character_speechbubble")]
+script = ExtResource("9_00tjw")
+character_speechbubble = NodePath("../CharacterSpeechbubble")
+text_speed = 0.05
+metadata/_custom_type_script = "uid://dcircncqjb5rn"
+
+[node name="CharacterSpeechbubble" parent="." unique_id=1782678619 instance=ExtResource("10_x3vf3")]
+offset_left = 109.0
+offset_top = -496.0
+offset_right = 325.0
+offset_bottom = -372.0

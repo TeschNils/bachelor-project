@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://der4fsfasq0pl"]
+
+[ext_resource type="Script" uid="uid://b702i8vefree" path="res://Objects/Serverroom/ModuleSpawner/module_spawner.gd" id="1_tuc77"]
+[ext_resource type="Texture2D" uid="uid://cnaqnaiwxja7y" path="res://Assets/Objects/Serverroom/Image_Serverrack/Image_Module.png" id="2_tuc77"]
+[ext_resource type="Script" uid="uid://bs23tao6nw2pk" path="res://Interactables/ModuleSpawner/interactable_module_spawner.gd" id="3_jra42"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qemvb"]
+size = Vector2(342, 298)
+
+[node name="ImageModuleSpawner" type="Node2D" unique_id=718568711 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_tuc77")
+interactable = NodePath("InteractableServerSpawner")
+
+[node name="ImageModule" type="Sprite2D" parent="." unique_id=1637833007]
+position = Vector2(-102, -101)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule2" type="Sprite2D" parent="." unique_id=1327813659]
+position = Vector2(83, -103)
+rotation = 0.006539099
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule3" type="Sprite2D" parent="." unique_id=703697075]
+position = Vector2(14.999985, -301.00003)
+rotation = 0.006539099
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule6" type="Sprite2D" parent="." unique_id=1666736696]
+position = Vector2(-67.00001, -502.00003)
+rotation = 0.006539099
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule4" type="Sprite2D" parent="." unique_id=144874231]
+position = Vector2(-190.00002, -283)
+rotation = -0.15333167
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule5" type="Sprite2D" parent="." unique_id=2113322448]
+position = Vector2(143.00002, -477.00006)
+rotation = 0.2505034
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="ImageModule7" type="Sprite2D" parent="." unique_id=989396936]
+position = Vector2(47.000004, -681.99994)
+rotation = 0.08596235
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_tuc77")
+
+[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503]
+script = ExtResource("3_jra42")
+server_type = "image"
+object_name = "Image Module Spawner"
+is_interactable = true
+metadata/_custom_type_script = "uid://bs23tao6nw2pk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServerSpawner" unique_id=1961462126]
+position = Vector2(0, 54)
+shape = SubResource("RectangleShape2D_qemvb")
+
+[connection signal="body_entered" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_exited"]

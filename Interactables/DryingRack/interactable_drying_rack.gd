@@ -28,7 +28,7 @@ func _update_hud_container(_argument = null):
 				InteractionManager.show_interaction_container_requested.emit("[F] Hang Laundry", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			elif InteractionManager.current_held_object == null:
-				InteractionManager.show_interaction_container_requested.emit("Wet Laundry Required", "main")
+				InteractionManager.show_interaction_container_requested.emit("Wet Laundry Required", "main", true)
 				InteractionManager.show_interaction_container_requested.emit("[F] Pick Up " + object_name,"second")
 
 func _on_body_entered(body: Node2D) -> void:

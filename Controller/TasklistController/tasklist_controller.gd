@@ -9,25 +9,41 @@ func _ready() -> void:
 	InteractionManager.instantiate_task_requested.connect(_instantiate_task)
 	InteractionManager.cross_out_task_requested.connect(_cross_out_task)
 	InteractionManager.remove_task_requested.connect(_remove_task)
-	AIManager.tasklist_with_prompts_requested.emit(task_dict)
+	InteractionManager.fill_tasklist_requested.connect(_on_fill_tasklist_requested)
+	AIManager.tasklist_with_prompts_requested.emit(main_dict)
 	list_with_taskitems = task_list.get_node("MarginContainer/VBoxContainer/TaskListItems")
-	_fill_tasklist()
 
-var task_dict: Dictionary[String, Array] = {
+var main_dict: Dictionary[String, Array] = {
 	"Shower": ["Take a shower", "take a shower"],
-	"Dresser": ["Get dressed", "get dressed properly"],
 	"Dishwasher": ["Turn on the dishwasher", "turn on the dishwasher"],
 	"Kettle": ["Boil some water", "boil some water"]
 }
 
-func _fill_tasklist():
-	for key in task_dict:
-		_instantiate_task(key)
+var tutorial_dict: Dictionary[String, Array] = {
+	"Dresser": ["Get dressed"],
+	"Bookshelf": ["Put books back on the shelf"],
+	"Toybox": ["Put the toys in the toybox"],
+	"DrawingTable": ["Put the chair back up"]
+}
 
-func _instantiate_task(key: String, index: int = -1):
+func _on_fill_tasklist_requested(tasklist: String):
+	match tasklist:
+		"Tutorial":
+			for key in tutorial_dict:
+				_instantiate_task(key, tasklist)
+		"Main":
+			for key in main_dict:
+				_instantiate_task(key, tasklist)
+
+func _instantiate_task(key: String, list: String, index: int = -1):
 	var instance = task_item.instantiate()
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
-	var text = task_dict[key.replace(" ", "")]
+	var text
+	match list:
+		"Tutorial":
+			text = tutorial_dict[key.replace(" ", "")]
+		"Main":
+			text = main_dict[key.replace(" ", "")]
 	instance.name = key.replace(" ", "")
 	instance_label.text = text[0]
 	list_with_taskitems.add_child(instance)

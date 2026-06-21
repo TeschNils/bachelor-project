@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
-@export var speed: int = 40
+@export var speed: int = 300
 var input_axis: Vector2 = Vector2.ZERO
-var current_direction_name: String = "south"
+var current_direction_name: String = ""
 
 func _ready() -> void:
+	$AnimatedSprite2D.play("idle")
 	InteractionManager.player_direction_changed.connect(_on_direction_changed)
 
 func _on_direction_changed(direction: Vector2) -> void:

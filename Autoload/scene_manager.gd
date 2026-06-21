@@ -1,6 +1,8 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
+	"AlarmClock": preload("res://Scenes/alarm_clock.tscn"),
+	"Apartment": preload("res://Scenes/apartment.tscn"),
 	"Office": preload("res://Scenes/office.tscn"),
 	"Serverroom": preload("res://Scenes/server_room.tscn"),
 	"Kitchen": preload("res://Scenes/kitchen.tscn"),
@@ -38,6 +40,7 @@ func _remove_scene(requested_scene: String):
 func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
 	if to_scene == "Serverroom":
+		AIManager.current_held_module = ""
 		_instantiate_scene(to_scene)
 		apartment.get_node(from_scene).hide()
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
@@ -53,6 +56,7 @@ func _swap_scene(from_scene: String, to_scene: String):
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 		apartment.get_node(to_scene).show()
 		apartment.get_node(to_scene).process_mode = Node.PROCESS_MODE_INHERIT
+	await get_tree().process_frame
 	self.scene_switched.emit()
 
 func _on_disable_apartment_process_requested():

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://lt4xowvvfrmw"]
+
+[ext_resource type="Texture2D" uid="uid://dddfe830i64bi" path="res://Assets/Objects/Childrens Room/Alarm_Clock.png" id="1_cujpw"]
+[ext_resource type="Script" uid="uid://dm1clnx1ta76j" path="res://Scenes/AlarmClock/alarm_clock.gd" id="2_eivol"]
+[ext_resource type="Texture2D" uid="uid://cvbcatahdn3r0" path="res://Assets/Objects/Childrens Room/Alarm_Clock_Pressed.png" id="2_n1fcj"]
+[ext_resource type="Texture2D" uid="uid://bmkkmw8df6mhv" path="res://Assets/Objects/Childrens Room/Alarm_Clock_Hover.png" id="3_n1fcj"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_n1fcj"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="InputEventKey" id="InputEventKey_ujo1y"]
+device = -1
+keycode = 32
+unicode = 32
+
+[sub_resource type="InputEventKey" id="InputEventKey_13c17"]
+device = -1
+keycode = 70
+unicode = 102
+
+[sub_resource type="Shortcut" id="Shortcut_koims"]
+events = [SubResource("InputEventKey_n1fcj"), SubResource("InputEventKey_ujo1y"), SubResource("InputEventKey_13c17")]
+
+[node name="AlarmClock" type="CanvasLayer" unique_id=24101894]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=103205756]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13333334, 0.047058824, 0.047058824, 1)
+
+[node name="AlarmClockButton" type="TextureButton" parent="ColorRect" unique_id=1037009510]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.0
+offset_top = -562.0
+offset_right = 472.0
+offset_bottom = 382.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.10471976
+pivot_offset = Vector2(472, 472)
+toggle_mode = true
+shortcut = SubResource("Shortcut_koims")
+texture_normal = ExtResource("1_cujpw")
+texture_pressed = ExtResource("2_n1fcj")
+texture_hover = ExtResource("3_n1fcj")
+stretch_mode = 0
+script = ExtResource("2_eivol")
+max_rotation_degrees = 6.0
+speed = 80.0
+max_position_offset = 30.0
+offset_speed = 100.0
+play_rotation = true
+play_movement = true

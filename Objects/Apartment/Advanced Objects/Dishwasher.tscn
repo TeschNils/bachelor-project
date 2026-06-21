@@ -130,7 +130,6 @@ object_name = "Dishwasher"
 object_description = "Cleans a full load of dirty dishes automatically during its average runtime of 120 minutes. It uses significantly less water than washing by hand."
 is_interactable = true
 show_popup = true
-crossout_task = true
 object_energy = 1000
 object_water = 11400
 metadata/_custom_type_script = "uid://dtr2cqlcivay4"

@@ -1,31 +1,115 @@
 [gd_scene format=3 uid="uid://jm8hwy7qrf0n"]
 
-[ext_resource type="Script" uid="uid://shbwrwvuhccu" path="res://Objects/Serverroom/Buzzer/buzzer.gd" id="1_fc51o"]
 [ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="1_u82ty"]
-[ext_resource type="PackedScene" uid="uid://jbmihumsi751" path="res://Interactables/Buzzer/interactable_buzzer.tscn" id="2_u82ty"]
-[ext_resource type="Texture2D" uid="uid://dp2h2a8of746r" path="res://Assets/Test/animated_props.png" id="3_mxgci"]
+[ext_resource type="Script" uid="uid://bemu4n2ya1502" path="res://Controller/CollisionController/collision_controller.gd" id="2_f4b6s"]
+[ext_resource type="Texture2D" uid="uid://dno2k18lrrfgh" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer05.png" id="3_3xmxu"]
+[ext_resource type="Texture2D" uid="uid://bdpj4c2ur3ppe" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer01.png" id="4_l7wpq"]
+[ext_resource type="Texture2D" uid="uid://b8ck5bped41ld" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer02.png" id="5_f4b6s"]
+[ext_resource type="Texture2D" uid="uid://c3mmcmmehv6rd" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer03.png" id="6_jscf2"]
+[ext_resource type="Texture2D" uid="uid://bln8o4ge08614" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer04.png" id="7_hwkfu"]
+[ext_resource type="Texture2D" uid="uid://0crpo2kywlgd" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer06.png" id="9_f4b6s"]
+[ext_resource type="Script" uid="uid://b5mqxigr2qxhc" path="res://Interactables/Buzzer/interactable_buzzer.gd" id="9_jscf2"]
+[ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="10_f4b6s"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6wnrr"]
-atlas = ExtResource("3_mxgci")
-region = Rect2(144, 16, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscf2"]
+atlas = ExtResource("9_f4b6s")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4b6s"]
+atlas = ExtResource("3_3xmxu")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h4qt"]
+atlas = ExtResource("3_3xmxu")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rp8m5"]
+atlas = ExtResource("7_hwkfu")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qhx3"]
+atlas = ExtResource("6_jscf2")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_daxrp"]
+atlas = ExtResource("5_f4b6s")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptk0q"]
+atlas = ExtResource("4_l7wpq")
+region = Rect2(0, 0, 1080, 1080)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x2lg2"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6wnrr")
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_jscf2")
+}, {
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_f4b6s")
 }],
-"loop": true,
+"loop": false,
+"name": &"push",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5h4qt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rp8m5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qhx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_daxrp")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_ptk0q")
+}],
+"loop": false,
+"name": &"retract",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_ptk0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_daxrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qhx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rp8m5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5h4qt")
+}],
+"loop": false,
 "name": &"start",
-"speed": 5.0
+"speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_abt8m"]
-radius = 6.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqpyp"]
+size = Vector2(160, 191)
 
-[node name="Buzzer" type="Node2D" unique_id=568201777 node_paths=PackedStringArray("interactable")]
-script = ExtResource("1_fc51o")
-interactable = NodePath("InteractableBuzzer")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4b6s"]
+size = Vector2(122.5, 191)
+
+[node name="Buzzer" type="Node2D" unique_id=568201777]
+
+[node name="CollisionController" type="Node" parent="." unique_id=515229592 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("2_f4b6s")
+collision_shape = NodePath("../InteractableBuzzer/CollisionShape2D")
+metadata/_custom_type_script = "uid://bemu4n2ya1502"
+
+[node name="StaticBodyCollisionController" type="Node" parent="." unique_id=1885181697 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("2_f4b6s")
+collision_shape = NodePath("../StaticBody2D/CollisionShape2D")
+metadata/_custom_type_script = "uid://bemu4n2ya1502"
 
 [node name="AnimationController" type="Node" parent="." unique_id=1268451542 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_u82ty")
@@ -35,16 +119,37 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119783915]
 sprite_frames = SubResource("SpriteFrames_x2lg2")
-animation = &"start"
+animation = &"push"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1874727248]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1787457501]
-shape = SubResource("CircleShape2D_abt8m")
-
-[node name="InteractableBuzzer" parent="." unique_id=2096119478 node_paths=PackedStringArray("animation_controller") instance=ExtResource("2_u82ty")]
+[node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("static_body_collision_controller", "text_label", "animation_controller", "collision_controller")]
+script = ExtResource("9_jscf2")
+static_body_collision_controller = NodePath("../StaticBodyCollisionController")
+text_label = NodePath("../RichTextLabel")
 animation_controller = NodePath("../AnimationController")
-hud_interaction_text = "[F] Send Instruction"
+collision_controller = NodePath("../CollisionController")
+metadata/_custom_type_script = "uid://b5mqxigr2qxhc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableBuzzer" unique_id=446608021]
+position = Vector2(-406, 403.5)
+shape = SubResource("RectangleShape2D_xqpyp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2098881683]
+offset_left = -500.0
+offset_top = 62.0
+offset_right = -161.0
+offset_bottom = 150.0
+theme = ExtResource("10_f4b6s")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
+text = "Send Instruction"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1245740623]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1114790509]
+position = Vector2(-386.25, 404)
+shape = SubResource("RectangleShape2D_f4b6s")
+debug_color = Color(0.4036273, 0, 0.70196074, 0.41960785)
 
 [connection signal="body_entered" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_entered"]
-[connection signal="body_exited" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_exited"]

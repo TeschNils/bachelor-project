@@ -1,87 +1,79 @@
 [gd_scene format=3 uid="uid://dt7uc3p6oagat"]
 
-[ext_resource type="PackedScene" uid="uid://dw5os3ddco8x8" path="res://Objects/Serverroom/Serverrack/serverrack.tscn" id="1_hacpk"]
-[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="1_objro"]
-[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="2_8ea0a"]
+[ext_resource type="Script" uid="uid://imja80xm0ma0" path="res://Controller/ServerbotController/serverbot_controller.gd" id="1_v382c"]
 [ext_resource type="Script" uid="uid://ysq0b44kie7y" path="res://Controller/RequirementsController/requirements_controller.gd" id="3_e27h6"]
 [ext_resource type="PackedScene" uid="uid://m832hh7vmc3p" path="res://Objects/Serverroom/requirements_display.tscn" id="4_objro"]
 [ext_resource type="PackedScene" uid="uid://jm8hwy7qrf0n" path="res://Objects/Serverroom/Buzzer/buzzer.tscn" id="5_objro"]
-[ext_resource type="PackedScene" uid="uid://dlmphaqqjjm6u" path="res://Objects/Serverroom/ServerSpawner/server_spawner.tscn" id="6_n5fob"]
+[ext_resource type="PackedScene" uid="uid://bni7vpoi7lj1d" path="res://Objects/Serverroom/Serverrack/serverrack_text.tscn" id="6_v734w"]
+[ext_resource type="PackedScene" uid="uid://p783n7r7lijp" path="res://Objects/Serverroom/Serverrack/serverrack_image.tscn" id="8_v382c"]
+[ext_resource type="PackedScene" uid="uid://cobut1x81slc6" path="res://Objects/Serverroom/ModuleSpawner/text_module_spawner.tscn" id="9_48i50"]
+[ext_resource type="PackedScene" uid="uid://165w5vnqn2ij" path="res://Objects/Serverroom/Serverrack/serverrack_video.tscn" id="9_bmdog"]
+[ext_resource type="PackedScene" uid="uid://dhqvqcbjo0l6a" path="res://Player/serverbot.tscn" id="9_gxmnm"]
+[ext_resource type="PackedScene" uid="uid://der4fsfasq0pl" path="res://Objects/Serverroom/ModuleSpawner/image_module_spawner.tscn" id="10_gxmnm"]
+[ext_resource type="PackedScene" uid="uid://m85jff5o8gvh" path="res://Objects/Serverroom/ModuleSpawner/video_module_spawner.tscn" id="11_03yph"]
 
 [node name="Serverroom" type="Node2D" unique_id=151526122]
 
-[node name="Serverrack Text" parent="." unique_id=1146216488 instance=ExtResource("1_hacpk")]
-position = Vector2(712, 373)
-scale = Vector2(9.24, 9.24)
+[node name="Buzzer" parent="." unique_id=568201777 instance=ExtResource("5_objro")]
+position = Vector2(1800, 518)
+scale = Vector2(0.895, 0.895)
 
-[node name="InteractableServer" parent="Serverrack Text" index="3" unique_id=1975753083]
-server_type = "text"
-max_modules = 2
+[node name="Serverracks" type="Node2D" parent="." unique_id=591987295]
 
-[node name="Serverrack Image" parent="." unique_id=1117065086 instance=ExtResource("1_hacpk")]
-position = Vector2(549, 373)
-scale = Vector2(9.24, 9.24)
+[node name="TextServerrack" parent="Serverracks" unique_id=1146216488 instance=ExtResource("6_v734w")]
+position = Vector2(509, 970)
 
-[node name="InteractableServer" parent="Serverrack Image" index="3" unique_id=1975753083]
-server_type = "image"
-max_modules = 4
+[node name="ImageServerrack" parent="Serverracks" unique_id=1638036821 instance=ExtResource("8_v382c")]
+position = Vector2(118.999985, 970)
+scale = Vector2(1.405, 1.405)
 
-[node name="Serverrack Video" parent="." unique_id=1764212673 instance=ExtResource("1_hacpk")]
-position = Vector2(383, 373)
-scale = Vector2(9.24, 9.24)
+[node name="ImageServerrack2" parent="Serverracks" unique_id=497448336 instance=ExtResource("8_v382c")]
+position = Vector2(-351, 968)
+scale = Vector2(1.405, 1.405)
 
-[node name="InteractableServer" parent="Serverrack Video" index="3" unique_id=1975753083]
-server_type = "video"
-max_modules = 4
+[node name="VideoServerrack" parent="Serverracks" unique_id=1542399156 instance=ExtResource("9_bmdog")]
+position = Vector2(-1040.0001, 962)
+scale = Vector2(1.932, 1.932)
 
-[node name="PlayerController" type="Node" parent="." unique_id=541952477 node_paths=PackedStringArray("player")]
-script = ExtResource("1_objro")
-player = NodePath("../Player")
-metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
+[node name="VideoServerrack2" parent="Serverracks" unique_id=198547441 instance=ExtResource("9_bmdog")]
+position = Vector2(-1890, 958)
+scale = Vector2(1.932, 1.932)
 
-[node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_8ea0a")]
-position = Vector2(913.00006, 561.00006)
-speed = 300
+[node name="VideoServerrack3" parent="Serverracks" unique_id=773381148 instance=ExtResource("9_bmdog")]
+position = Vector2(-2749, 948)
+scale = Vector2(1.932, 1.932)
+
+[node name="VideoServerrack4" parent="Serverracks" unique_id=1088066305 instance=ExtResource("9_bmdog")]
+position = Vector2(-3604, 948)
+scale = Vector2(1.932, 1.932)
+
+[node name="Modulespawner" type="Node2D" parent="." unique_id=2143518459]
+position = Vector2(380, 0)
+
+[node name="TextModuleSpawner" parent="Modulespawner" unique_id=718568711 instance=ExtResource("9_48i50")]
+position = Vector2(1784, 998)
+
+[node name="ImageModuleSpawner" parent="Modulespawner" unique_id=686759958 instance=ExtResource("10_gxmnm")]
+position = Vector2(2266, 998)
+scale = Vector2(1.405, 1.405)
+
+[node name="VideoModuleSpawner" parent="Modulespawner" unique_id=1014207002 instance=ExtResource("11_03yph")]
+position = Vector2(3019, 998)
+scale = Vector2(1.932, 1.932)
 
 [node name="RequirementsController" type="Node" parent="." unique_id=641434322 node_paths=PackedStringArray("requirements_display")]
 script = ExtResource("3_e27h6")
-requirements_display = NodePath("../RequirementsDisplay")
+requirements_display = NodePath("RequirementsDisplay")
 metadata/_custom_type_script = "uid://ysq0b44kie7y"
 
-[node name="RequirementsDisplay" parent="." unique_id=1392212936 instance=ExtResource("4_objro")]
-position = Vector2(805, 288)
+[node name="RequirementsDisplay" parent="RequirementsController" unique_id=1392212936 instance=ExtResource("4_objro")]
+position = Vector2(764, 80.00001)
+scale = Vector2(3.07, 3.07)
 
-[node name="Buzzer" parent="." unique_id=568201777 instance=ExtResource("5_objro")]
-position = Vector2(1030.0001, 635)
-scale = Vector2(7.885, 7.885)
+[node name="ServerbotController" type="Node" parent="." unique_id=2031239996 node_paths=PackedStringArray("player")]
+script = ExtResource("1_v382c")
+player = NodePath("Player")
+metadata/_custom_type_script = "uid://imja80xm0ma0"
 
-[node name="ServerSpawner Text" parent="." unique_id=718568711 instance=ExtResource("6_n5fob")]
-position = Vector2(1243, 387)
-scale = Vector2(9.265, 9.265)
-
-[node name="InteractableServerSpawner" parent="ServerSpawner Text" index="2" unique_id=1147824503]
-server_type = "text"
-hud_interaction_text = "[F] Pick Up Text Module"
-
-[node name="ServerSpawner Image" parent="." unique_id=408443115 instance=ExtResource("6_n5fob")]
-position = Vector2(1474.0001, 389.00003)
-scale = Vector2(9.265, 9.265)
-
-[node name="InteractableServerSpawner" parent="ServerSpawner Image" index="2" unique_id=1147824503]
-server_type = "image"
-hud_interaction_text = "[F] Pick Up Image Module"
-
-[node name="ServerSpawner Video" parent="." unique_id=288023080 instance=ExtResource("6_n5fob")]
-position = Vector2(1706.0001, 387.00003)
-scale = Vector2(9.265, 9.265)
-
-[node name="InteractableServerSpawner" parent="ServerSpawner Video" index="2" unique_id=1147824503]
-server_type = "video"
-hud_interaction_text = "[F] Pick Up Video Module"
-
-[editable path="Serverrack Text"]
-[editable path="Serverrack Image"]
-[editable path="Serverrack Video"]
-[editable path="ServerSpawner Text"]
-[editable path="ServerSpawner Image"]
-[editable path="ServerSpawner Video"]
+[node name="Player" parent="ServerbotController" unique_id=408542324 instance=ExtResource("9_gxmnm")]
+position = Vector2(960, 1037)

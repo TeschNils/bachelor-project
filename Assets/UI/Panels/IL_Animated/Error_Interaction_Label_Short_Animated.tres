@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://cj6wvqwiudmnx"]
+
+[ext_resource type="Texture2D" uid="uid://cx2pit1lsni6f" path="res://Assets/UI/Panels/Error_Interaction_Label_Short.png" id="1_qx22k"]
+[ext_resource type="Texture2D" uid="uid://k7encac2fp6l" path="res://Assets/UI/Panels/Error_Interaction_Label_Short_Flipped.png" id="2_805di"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_qx22k")
+frame_0/duration = 0.35
+frame_1/texture = ExtResource("2_805di")
+frame_1/duration = 0.35

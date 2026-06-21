@@ -21,8 +21,6 @@ signal remove_task_requested(key: String)
 signal reset_current_server_modules
 
 func _ready() -> void:
-	if SceneManager.scene_root == null:
-		await SceneManager.root_registered 									#NOTE Kommt in GameState eigentlich
 	self.ai_instructions_requested.connect(_on_ai_instructions_requested)
 	self.update_module_count_requested.connect(_update_module_count)
 	self.reset_current_server_modules.connect(_on_reset_current_server_modules)

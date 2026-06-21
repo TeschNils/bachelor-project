@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dhqvqcbjo0l6a"]
+
+[ext_resource type="Script" uid="uid://swqrc7q4dgyc" path="res://Player/serverbot.gd" id="1_gjcqk"]
+[ext_resource type="Texture2D" uid="uid://ddbp18x1po2jl" path="res://Assets/Robot/Idle/Idle00.png" id="2_a2gqt"]
+[ext_resource type="Texture2D" uid="uid://cwu8chfsc2h4p" path="res://Assets/Robot/Walk/Walk_Cycle_Left00.png" id="2_pui7r"]
+[ext_resource type="Texture2D" uid="uid://d1oxhvnuw3lwc" path="res://Assets/Robot/Walk/Walk_Cycle_Left01.png" id="3_a2gqt"]
+[ext_resource type="Texture2D" uid="uid://dspf033x2u70l" path="res://Assets/Robot/Idle/Idle01.png" id="3_kc3gv"]
+[ext_resource type="Texture2D" uid="uid://w5erwkhuahd0" path="res://Assets/Robot/Idle/Idle02.png" id="4_r7ci1"]
+[ext_resource type="Texture2D" uid="uid://cavwxt5dw6qto" path="res://Assets/Robot/Walk/Walk_Cycle_Left02.png" id="4_vffch"]
+[ext_resource type="Texture2D" uid="uid://dage8mqm22gxl" path="res://Assets/Robot/Walk/Walk_Cycle_Right00.png" id="5_e0nfu"]
+[ext_resource type="Texture2D" uid="uid://cm6nse4xgpj28" path="res://Assets/Robot/Idle/Idle03.png" id="5_u3qfm"]
+[ext_resource type="Texture2D" uid="uid://cqiovyqjhpmo1" path="res://Assets/Robot/Idle/Idle05.png" id="6_2gtwv"]
+[ext_resource type="Texture2D" uid="uid://bl4i4545am48u" path="res://Assets/Robot/Walk/Walk_Cycle_Right01.png" id="6_kfimf"]
+[ext_resource type="Texture2D" uid="uid://ms7vgoxn1oks" path="res://Assets/Robot/Walk/Walk_Cycle_Right02.png" id="7_kc3gv"]
+[ext_resource type="Script" uid="uid://c3dqqrsgu5ykq" path="res://Player/camera.gd" id="8_a2gqt"]
+[ext_resource type="Texture2D" uid="uid://chsyp18ng2j5f" path="res://Assets/Robot/Walk/Walk_Cycle_Left03.png" id="8_r7ci1"]
+[ext_resource type="Texture2D" uid="uid://c8ntnw7mdxe7c" path="res://Assets/Robot/Walk/Walk_Cycle_Left04.png" id="9_u3qfm"]
+[ext_resource type="Script" uid="uid://dcircncqjb5rn" path="res://Controller/CharacterSpeechbubbleController/character_speechbubble_controller.gd" id="9_vffch"]
+[ext_resource type="Texture2D" uid="uid://bemsf2iav6ya3" path="res://Assets/Robot/Walk/Walk_Cycle_Left05.png" id="10_2gtwv"]
+[ext_resource type="PackedScene" uid="uid://bpu3ko5cqyycb" path="res://Player/character_speechbubble.tscn" id="10_e0nfu"]
+[ext_resource type="Texture2D" uid="uid://8l4fpabww211" path="res://Assets/Robot/Walk/Walk_Cycle_Right03.png" id="11_6r3cp"]
+[ext_resource type="Texture2D" uid="uid://dhwktdn25yaao" path="res://Assets/Robot/Walk/Walk_Cycle_Right04.png" id="12_8i3gt"]
+[ext_resource type="Texture2D" uid="uid://240jgj1ur10r" path="res://Assets/Robot/Walk/Walk_Cycle_Right05.png" id="13_fhtuu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vffch"]
+atlas = ExtResource("2_a2gqt")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r3cp"]
+atlas = ExtResource("3_kc3gv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8i3gt"]
+atlas = ExtResource("4_r7ci1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhtuu"]
+atlas = ExtResource("5_u3qfm")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffuf5"]
+atlas = ExtResource("6_2gtwv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pwj1"]
+atlas = ExtResource("2_pui7r")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shh36"]
+atlas = ExtResource("3_a2gqt")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2a4s"]
+atlas = ExtResource("4_vffch")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svf8g"]
+atlas = ExtResource("5_e0nfu")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n7ty"]
+atlas = ExtResource("6_kfimf")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3t2gj"]
+atlas = ExtResource("7_kc3gv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7s4u"]
+atlas = ExtResource("8_r7ci1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a7fw"]
+atlas = ExtResource("9_u3qfm")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwi8f"]
+atlas = ExtResource("10_2gtwv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bue0a"]
+atlas = ExtResource("11_6r3cp")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k3fk"]
+atlas = ExtResource("12_8i3gt")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wqv7"]
+atlas = ExtResource("13_fhtuu")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_clpr6"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_vffch")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_6r3cp")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_8i3gt")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_fhtuu")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_ffuf5")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_fhtuu")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_8i3gt")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_6r3cp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pwj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shh36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2a4s")
+}],
+"loop": false,
+"name": &"walk_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svf8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1n7ty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3t2gj")
+}],
+"loop": false,
+"name": &"walk_right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7s4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a7fw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwi8f")
+}],
+"loop": true,
+"name": &"walking_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bue0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k3fk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wqv7")
+}],
+"loop": true,
+"name": &"walking_right",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
+radius = 6.5499606e-08
+height = 6.593406
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc3gv"]
+size = Vector2(53.95604, 82.527466)
+
+[node name="Player" type="CharacterBody2D" unique_id=408542324]
+script = ExtResource("1_gjcqk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
+sprite_frames = SubResource("SpriteFrames_clpr6")
+animation = &"walk_right"
+frame = 2
+offset = Vector2(0, -170)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
+position = Vector2(0, -78.99999)
+scale = Vector2(0.91, 0.91)
+shape = SubResource("CapsuleShape2D_fd4e3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=648953314]
+position = Vector2(53.000004, -171.00002)
+scale = Vector2(0.91, 0.91)
+shape = SubResource("RectangleShape2D_kc3gv")
+
+[node name="Marker" type="Marker2D" parent="." unique_id=1790640996]
+position = Vector2(0, -302)
+
+[node name="MarkerPutDownRight" type="Marker2D" parent="." unique_id=1148118839]
+position = Vector2(160, -80)
+
+[node name="MarkerPutDownLeft" type="Marker2D" parent="." unique_id=2105891553]
+position = Vector2(-160, -80)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1161398844]
+position = Vector2(0, -497)
+script = ExtResource("8_a2gqt")
+
+[node name="CharacterSpeechbubbleController" type="Node" parent="." unique_id=580581297 node_paths=PackedStringArray("character_speechbubble")]
+script = ExtResource("9_vffch")
+character_speechbubble = NodePath("../CharacterSpeechbubble")
+text_speed = 0.05
+metadata/_custom_type_script = "uid://dcircncqjb5rn"
+
+[node name="CharacterSpeechbubble" parent="." unique_id=1782678619 instance=ExtResource("10_e0nfu")]
+offset_left = 109.0
+offset_top = -496.0
+offset_right = 325.0
+offset_bottom = -372.0

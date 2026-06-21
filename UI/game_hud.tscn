@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dd8cvu5exi7w3"]
 
-[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="1_s04bl"]
-[ext_resource type="Theme" uid="uid://b2lvbrs88oos3" path="res://Themes/Mono/h4_rubik_mono.theme" id="2_5bqoq"]
+[ext_resource type="Texture2D" uid="uid://dgp8r1xokqxat" path="res://Assets/UI/Icons/Bolt.png" id="1_1rc8h"]
+[ext_resource type="Theme" uid="uid://b6e1wevjj2f4s" path="res://Themes/Mono/h0_rubik_mono.theme" id="2_qod3x"]
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
-[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="3_qbrru"]
-[ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="4_qbrru"]
+[ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="4_1rc8h"]
+[ext_resource type="Texture2D" uid="uid://yhxu6uqc2w4n" path="res://Assets/UI/Icons/Waterdrop.png" id="5_qod3x"]
 [ext_resource type="Texture2D" uid="uid://cetq378rgxwbi" path="res://Assets/UI/Icons/Tasklist_Icon.png" id="6_4tpbx"]
 [ext_resource type="Texture2D" uid="uid://b23uwvjmhu8ku" path="res://Assets/UI/Icons/Tasklist_Icon_Pressed.png" id="7_1rc8h"]
+[ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="8_a3wh3"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
 device = -1
@@ -27,9 +28,6 @@ bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tpbx"]
-bg_color = Color(0, 0, 0, 0.26200002)
 
 [node name="GameHUD" type="CanvasLayer" unique_id=1306443805]
 
@@ -69,23 +67,18 @@ theme_override_constants/separation = -3
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=1966221760]
+custom_minimum_size = Vector2(71, 71)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
 
 [node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/MarginContainer" unique_id=1732357885]
 custom_minimum_size = Vector2(25, 24)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/MarginContainer/IconFrame" unique_id=1710478112]
 layout_mode = 2
-texture = ExtResource("1_s04bl")
+texture = ExtResource("1_1rc8h")
 expand_mode = 1
 stretch_mode = 5
 
@@ -109,7 +102,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("2_qod3x")
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -117,7 +110,7 @@ horizontal_alignment = 3
 vertical_alignment = 1
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=975169491]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -138,7 +131,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer" unique_id=1432712392]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(71, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -150,9 +143,8 @@ theme_override_constants/margin_bottom = 4
 [node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer/UnitMarginContainer" unique_id=1451088077]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 4
-theme = ExtResource("4_qbrru")
+theme = ExtResource("4_1rc8h")
 text = "Wh"
 fit_content = true
 autowrap_mode = 0
@@ -179,7 +171,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("4_qbrru")
+theme = ExtResource("4_1rc8h")
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -196,23 +188,18 @@ theme_override_constants/separation = -3
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1538773906]
+custom_minimum_size = Vector2(37, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
 
 [node name="IconFrame" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer" unique_id=1689505971]
-custom_minimum_size = Vector2(25, 24)
+custom_minimum_size = Vector2(71, 71)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/MarginContainer/IconFrame" unique_id=1802681338]
 layout_mode = 2
-texture = ExtResource("3_qbrru")
+texture = ExtResource("5_qod3x")
 expand_mode = 1
 stretch_mode = 5
 
@@ -235,14 +222,14 @@ theme_override_constants/margin_bottom = 4
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("2_qod3x")
 text = "00000"
 fit_content = true
 autowrap_mode = 0
 vertical_alignment = 1
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1415028844]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -263,7 +250,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer" unique_id=1166090031]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(71, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -275,9 +262,8 @@ theme_override_constants/margin_bottom = 4
 [node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer/UnitMarginContainer" unique_id=543751298]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 4
-theme = ExtResource("4_qbrru")
+theme = ExtResource("4_1rc8h")
 text = "ml"
 fit_content = true
 autowrap_mode = 0
@@ -304,7 +290,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("4_qbrru")
+theme = ExtResource("4_1rc8h")
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -358,7 +344,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("4_1rc8h")
 text = "07"
 fit_content = true
 autowrap_mode = 0
@@ -384,7 +370,7 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("4_1rc8h")
 text = ":"
 fit_content = true
 autowrap_mode = 0
@@ -410,7 +396,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("4_1rc8h")
 text = "00"
 fit_content = true
 autowrap_mode = 0
@@ -436,7 +422,7 @@ theme_override_constants/margin_bottom = 4
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_5bqoq")
+theme = ExtResource("4_1rc8h")
 text = "am"
 fit_content = true
 autowrap_mode = 0
@@ -451,60 +437,52 @@ theme_override_constants/margin_top = 80
 [node name="BottomUI" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=308081287]
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_constants/margin_bottom = 96
+theme_override_constants/margin_bottom = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomUI" unique_id=293795373]
 layout_mode = 2
 theme_override_constants/separation = 48
 alignment = 1
 
-[node name="Main" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=1404552271]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
-
-[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main" unique_id=1020138457]
+[node name="Main" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=622498887]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+script = ExtResource("8_a3wh3")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
-[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main/InteractionMarginContainer" unique_id=1608778465]
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Main" unique_id=1608778465]
 layout_mode = 2
-theme = ExtResource("2_5bqoq")
-text = "Press [F] To Interact"
+theme = ExtResource("4_1rc8h")
+bbcode_enabled = true
+text = "[F] Chat With AI"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Second" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=815731855]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_4tpbx")
-
-[node name="InteractionMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second" unique_id=1807718574]
+[node name="Second" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer" unique_id=345520967]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+script = ExtResource("8_a3wh3")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
-[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second/InteractionMarginContainer" unique_id=432985544]
+[node name="InteractionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/BottomUI/HBoxContainer/Second" unique_id=432985544]
 layout_mode = 2
-theme = ExtResource("2_5bqoq")
-text = "Press [F] To Interact"
+theme = ExtResource("4_1rc8h")
+bbcode_enabled = true
+text = "[F] Enter Kitchen"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
