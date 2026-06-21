@@ -1,18 +1,23 @@
 extends Node
 
-enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN}
+enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM}
 var current_scene = 0
 var is_player_talking: bool = false
 
 signal next_scene_requested
 signal talking_ended
+signal next_line_requested
+signal start_dialog_requested
 
 func _ready() -> void:
 	self.next_scene_requested.connect(_play_next_scene)
+	self.start_dialog_requested.connect(_dialog)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
-	_run_game(Apartment.ALARMCLOCK)
+	#_run_game(Apartment.ALARMCLOCK)
+	#_run_game(Apartment.SERVERROOM)
+	_run_game(Apartment.MAIN)
 
 func _run_game(scene: int = 0):
 	current_scene = scene
@@ -21,6 +26,10 @@ func _run_game(scene: int = 0):
 			_apartment_alarm_clock()
 		Apartment.TUTORIAL:
 			_apartment_tutorial()
+		Apartment.MAIN:
+			_main()
+		Apartment.SERVERROOM:
+			_serverroom()
 
 func _activate_task(task: String):
 	InteractionManager.instantiate_task_requested.emit(task)
@@ -35,6 +44,10 @@ func _play_next_scene():
 	var next_scene = current_scene
 	_run_game(next_scene)
 
+func _dialog():
+	is_player_talking = true
+	InteractionManager.player_talking_enabled.emit()
+
 # Apartment Scenes
 func _apartment_alarm_clock():
 	InteractionManager.hide_game_hud_requested.emit()
@@ -48,13 +61,23 @@ func _apartment_tutorial():
 	InteractionManager.hide_tasklist_button_requested.emit()
 	InteractionManager.show_game_hud_requested.emit()
 	InteractionManager.freeze_player_requested.emit()
-	is_player_talking = true
-	#hier fehlt die sprechblase
+	await get_tree().create_timer(1).timeout #await blinzel animation finished 
+	_dialog()
 	await self.talking_ended
-	print("Jetzt kann es weitergehen")
-	is_player_talking = false
 	InteractionManager.unfreeze_player_requested.emit()
+	await self.talking_ended
 	InteractionManager.show_tasklist_interface_requested.emit()
 	await InteractionManager.hide_tasklist_interface_requested
 	InteractionManager.show_tasklist_button_requested.emit()
+	_dialog()
+	await self.talking_ended
+	InteractionManager.unfreeze_player_requested.emit()
 	#hier jetzt alle interactables freischalten
+	InteractionManager.enable_interactable_requested.emit("Dresser")
+
+func _serverroom():
+	SceneManager.instantiate_scene_requested.emit("Serverroom")
+
+func _main():
+	SceneManager.instantiate_scene_requested.emit("Apartment")
+	SceneManager.swap_scene_requested.emit("Childsroom", "Office")

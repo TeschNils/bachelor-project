@@ -12,7 +12,7 @@
 process_mode = 4
 visible = false
 
-[node name="ChildrensRoom" parent="." unique_id=1074080490 instance=ExtResource("2_tjxvj")]
+[node name="Childsroom" parent="." unique_id=1074080490 instance=ExtResource("2_tjxvj")]
 
 [node name="LivingRoom" parent="." unique_id=1190733353 instance=ExtResource("3_3l5v7")]
 process_mode = 4
