@@ -14,7 +14,7 @@ func _update_hud_container():
 		InteractionManager.show_interaction_container_requested.emit("[F] Pick Up " + server_type.to_pascal_case() + " Module", "main")
 		InteractionManager.hide_interaction_container_requested.emit("second")
 	elif AIManager.current_held_module != "":
-		InteractionManager.show_interaction_container_requested.emit("Cart full! Unload current module first", "main", true)
+		InteractionManager.show_interaction_container_requested.emit("Unload current module first", "main", true)
 		InteractionManager.hide_interaction_container_requested.emit("second")
 
 func _on_body_entered(body: Node2D) -> void:
