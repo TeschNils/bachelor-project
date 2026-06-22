@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="1_purmi"]
 [ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_purmi"]
-[ext_resource type="Texture2D" uid="uid://dy0o2cxjfpi1a" path="res://Assets/UI/Panels/speechbubble.png" id="2_seqe6"]
-[ext_resource type="Texture2D" uid="uid://dy784n3bb4pp8" path="res://Assets/UI/Panels/speechbubble_corner.png" id="4_8y6pu"]
+[ext_resource type="Texture2D" uid="uid://bn0tsqwd6lvtn" path="res://Assets/UI/Panels/Speechbubble_Corner.png" id="3_seqe6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_seqe6"]
+load_path = "res://.godot/imported/Speechbubble_Big.png-4c6459bff75fcfb83d44d74e7eed01c7.ctex"
 
 [node name="VBoxContainer" type="VBoxContainer" unique_id=521252830]
 offset_right = 466.0
@@ -14,12 +16,12 @@ theme_override_constants/separation = 0
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/margin_left = 20
+theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
+theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 20
 script = ExtResource("1_purmi")
-texture = ExtResource("2_seqe6")
+texture = SubResource("CompressedTexture2D_seqe6")
 metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="TextLabel" type="RichTextLabel" parent="TextureMarginContainer" unique_id=1782678619]
@@ -28,10 +30,10 @@ layout_mode = 2
 theme = ExtResource("2_purmi")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 bbcode_enabled = true
-text = "TestTestTestTestTestTestTestTestTestTest"
+text = "Wait! A real princess always keeps her kingdom clean."
 fit_content = true
 scroll_active = false
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2031688446]
 layout_mode = 2
-texture = ExtResource("4_8y6pu")
+texture = ExtResource("3_seqe6")

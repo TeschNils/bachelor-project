@@ -2,6 +2,14 @@ class_name CharacterSpeechbubbleController extends Node
 
 @export var character_speechbubble: Control
 @export var text_speed: float = 0.08
+
+@onready var text_label = character_speechbubble.get_node("TextureMarginContainer/TextLabel")
+@onready var texture_margin_container = character_speechbubble.get_node("TextureMarginContainer")
+
+@onready var texture_speechbubble_small: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Small.png")
+@onready var texture_speechbubble_middle: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Middle.png")
+@onready var texture_speechbubble_big: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Big.png")
+
 var textlines: Dictionary[int, String] = {
 	0: "[shake rate=20.0 level=5 connected=1]*yawn*[/shake] ... Mum? Dad?",
 	1: "It's so quiet here ...",
@@ -20,9 +28,6 @@ var textlines: Dictionary[int, String] = {
 	14: "Ta-daaa! Princess Klara is ready to save the kingdom!",
 	15: "First royal decree: The toys must return to their castle!"
 }
-
-@onready var text_label = character_speechbubble.get_node("TextureMarginContainer/TextLabel")
-
 var tween: Tween
 var current_line: int = 0
 var is_processing_dialog: bool = false
@@ -58,6 +63,14 @@ func _set_textline(textline: String):
 		tween.kill()
 	text_label.visible_ratio = 0.0
 	text_label.text = textline
+	var speechbubble_breakpoint_small: int = 110
+	var speechbubble_breakpoint_big: int = 138
+	if texture_margin_container.get_combined_minimum_size().y < speechbubble_breakpoint_small:
+		texture_margin_container.texture = texture_speechbubble_small
+	elif texture_margin_container.get_combined_minimum_size().y >= speechbubble_breakpoint_small and texture_margin_container.size.y < speechbubble_breakpoint_big:
+		texture_margin_container.texture = texture_speechbubble_middle
+	elif texture_margin_container.get_combined_minimum_size().y >= speechbubble_breakpoint_big:
+		texture_margin_container.texture = texture_speechbubble_big
 	show_speechbubble()
 	tween = get_tree().create_tween()
 	var duration = text_label.text.length() * text_speed
