@@ -48,12 +48,12 @@ animations = [{
 "duration": 20.0,
 "texture": SubResource("AtlasTexture_f4b6s")
 }],
-"loop": false,
+"loop": 0,
 "name": &"push",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 10.0,
 "texture": SubResource("AtlasTexture_5h4qt")
 }, {
 "duration": 1.0,
@@ -65,10 +65,10 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_daxrp")
 }, {
-"duration": 10.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ptk0q")
 }],
-"loop": false,
+"loop": 0,
 "name": &"retract",
 "speed": 10.0
 }, {
@@ -88,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5h4qt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"start",
 "speed": 10.0
 }]
@@ -119,7 +119,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119783915]
 sprite_frames = SubResource("SpriteFrames_x2lg2")
-animation = &"push"
+animation = &"start"
 
 [node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("static_body_collision_controller", "text_label", "animation_controller", "collision_controller")]
 script = ExtResource("9_jscf2")

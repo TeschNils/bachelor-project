@@ -12,10 +12,26 @@ func _on_enable_buzzer_requested():
 	for key in AIManager.current_server_modules:
 		if key == AIManager.current_instruction["format"] and AIManager.current_server_modules[key] == AIManager.current_instruction["modules"]:
 			is_interactable = true
-			await animation_controller.play("start")
-			text_label.show()
-			collision_controller.enable_collision()
 			static_body_collision_controller.enable_collision()
+			animation_controller.sprite.play(&"start", 1.0)
+			await animation_controller.sprite.animation_finished
+			if is_interactable:
+				text_label.show()
+				collision_controller.enable_collision()
+			return
+
+	is_interactable = false
+	if animation_controller.sprite.animation == "start" and animation_controller.sprite.is_playing():
+		animation_controller.sprite.play(&"start", -1.0)
+	elif animation_controller.sprite.animation == "start" and animation_controller.sprite.frame == 4:
+		animation_controller.sprite.play(&"start", -1.0)
+		text_label.text = "Module Missing"
+		await get_tree().create_timer(0.5).timeout
+	if not is_interactable:
+		text_label.hide()
+		text_label.text = "Send Instruction"
+		collision_controller.disable_collision()
+		static_body_collision_controller.disable_collision()
 
 func send_instruction():
 	SceneManager.swap_scene_requested.emit("Serverroom", "Office")
