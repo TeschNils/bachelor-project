@@ -21,6 +21,7 @@ signal player_end_interaction_requested
 signal freeze_player_requested
 signal unfreeze_player_requested
 signal player_talking_enabled(line: int)
+signal player_change_cloth_requested
 #HUD
 signal update_operational_costs_requested(energy: int, water: int)
 signal show_interaction_container_requested(text: String, node: String, is_error: bool)
