@@ -3,12 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://ccjmcbbp5hnr" path="res://Assets/Character/Idle/Idle01.png" id="2_gpjlu"]
 [ext_resource type="Texture2D" uid="uid://dus87qggn4rst" path="res://Assets/Character/Idle/Idle_Cycle_Pajamas00.png" id="2_lfmf2"]
 [ext_resource type="Texture2D" uid="uid://bwq7kmwfaxlj4" path="res://Assets/Character/Idle/Idle00.png" id="2_od3ui"]
+[ext_resource type="Texture2D" uid="uid://mmxgn7upv6sh" path="res://Assets/Character/Change Cloth/Change_Cloth00.png" id="2_qemgg"]
+[ext_resource type="Texture2D" uid="uid://cjcdvr1uhclpn" path="res://Assets/Character/Change Cloth/Change_Cloth01.png" id="3_8viyr"]
 [ext_resource type="Texture2D" uid="uid://cebtpidwftuw" path="res://Assets/Character/Idle/Idle_Cycle_Pajamas01.png" id="3_pisgm"]
+[ext_resource type="Texture2D" uid="uid://ho28qcok80y1" path="res://Assets/Character/Change Cloth/Change_Cloth02.png" id="4_sm0op"]
+[ext_resource type="Texture2D" uid="uid://lhxgn056e6it" path="res://Assets/Character/Change Cloth/Change_Cloth03.png" id="5_76lrf"]
 [ext_resource type="Texture2D" uid="uid://c770c0uqynot3" path="res://Assets/Character/Walk/Walk_Cycle_Left_Pajamas00.png" id="6_b1ygp"]
+[ext_resource type="Texture2D" uid="uid://cx5yt4wp1hhvx" path="res://Assets/Character/Change Cloth/Change_Cloth04.png" id="6_efx54"]
+[ext_resource type="Texture2D" uid="uid://f3de01jgv704" path="res://Assets/Character/Change Cloth/Change_Cloth05.png" id="7_755ss"]
 [ext_resource type="Texture2D" uid="uid://dgkgmk0wd3tna" path="res://Assets/Character/Walk/Walk_Cycle_Left_Pajamas01.png" id="7_o28un"]
+[ext_resource type="Texture2D" uid="uid://cnflqif8v4mmt" path="res://Assets/Character/Change Cloth/Change_Cloth06.png" id="8_bbimk"]
 [ext_resource type="Script" uid="uid://cuntdvxwinrbs" path="res://Player/player.gd" id="8_h4iuc"]
 [ext_resource type="Script" uid="uid://c3dqqrsgu5ykq" path="res://Player/camera.gd" id="8_od3ui"]
 [ext_resource type="Script" uid="uid://dcircncqjb5rn" path="res://Controller/CharacterSpeechbubbleController/character_speechbubble_controller.gd" id="9_00tjw"]
+[ext_resource type="Texture2D" uid="uid://rhxo0hbmb0fx" path="res://Assets/Character/Change Cloth/Change_Cloth07.png" id="9_m0h3t"]
+[ext_resource type="Texture2D" uid="uid://dtahmilyh1pgj" path="res://Assets/Character/Change Cloth/Change_Cloth08.png" id="10_i4o1l"]
 [ext_resource type="Texture2D" uid="uid://csidh60ampu0w" path="res://Assets/Character/Walk/Walk_Cycle_Right_Pajamas00.png" id="10_n471f"]
 [ext_resource type="PackedScene" uid="uid://bpu3ko5cqyycb" path="res://Player/character_speechbubble.tscn" id="10_x3vf3"]
 [ext_resource type="Texture2D" uid="uid://c4w5k0wwf22qt" path="res://Assets/Character/Walk/Walk_Cycle_Right_Pajamas01.png" id="11_7emwf"]
@@ -16,6 +25,42 @@
 [ext_resource type="Texture2D" uid="uid://dakf47xyevoss" path="res://Assets/Character/Walk/Walk_Cycle_Left01.png" id="14_8viyr"]
 [ext_resource type="Texture2D" uid="uid://ylpulaceoaci" path="res://Assets/Character/Walk/Walk_Cycle_Right00.png" id="18_sm0op"]
 [ext_resource type="Texture2D" uid="uid://d1qeiwyckaeyu" path="res://Assets/Character/Walk/Walk_Cycle_Right01.png" id="19_76lrf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6x0f"]
+atlas = ExtResource("2_qemgg")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp1hh"]
+atlas = ExtResource("3_8viyr")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs4pp"]
+atlas = ExtResource("4_sm0op")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyprq"]
+atlas = ExtResource("5_76lrf")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4lon"]
+atlas = ExtResource("6_efx54")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ynux"]
+atlas = ExtResource("7_755ss")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d30e8"]
+atlas = ExtResource("8_bbimk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pogt"]
+atlas = ExtResource("9_m0h3t")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie76m"]
+atlas = ExtResource("10_i4o1l")
+region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hshwv"]
 atlas = ExtResource("2_lfmf2")
@@ -67,6 +112,38 @@ region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_clpr6"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6x0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp1hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qs4pp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyprq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4lon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ynux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d30e8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pogt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie76m")
+}],
+"loop": 0,
+"name": &"changing_cloth",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hshwv")
@@ -143,7 +220,7 @@ script = ExtResource("8_h4iuc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
 sprite_frames = SubResource("SpriteFrames_clpr6")
-animation = &"walk_left_pajamas"
+animation = &"changing_cloth"
 offset = Vector2(0, -200)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]

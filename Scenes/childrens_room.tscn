@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
 [ext_resource type="Texture2D" uid="uid://cfsgfin2432v8" path="res://Assets/Objects/Childrens Room/Bookshelf04.png" id="2_53udq"]
+[ext_resource type="PackedScene" uid="uid://6gk37juefi6h" path="res://Objects/Apartment/Advanced Objects/Dresser.tscn" id="3_hrqg4"]
 [ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
 [ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
-[ext_resource type="Texture2D" uid="uid://c70syvgav0hsn" path="res://Assets/Objects/Childrens Room/Dresser.png" id="5_ls802"]
 [ext_resource type="Texture2D" uid="uid://nb2wch0yi1o3" path="res://Assets/Objects/Childrens Room/Lamp.png" id="6_1eq2b"]
 [ext_resource type="Texture2D" uid="uid://wk7baw4pnhus" path="res://Assets/Objects/Childrens Room/Mug.png" id="7_2nfpr"]
 [ext_resource type="Texture2D" uid="uid://c5yktd8i45csl" path="res://Assets/Objects/Childrens Room/Drawing_Table.png" id="8_yyhnt"]
@@ -28,6 +28,9 @@ texture = ExtResource("1_sskj2")
 position = Vector2(-1620, 696)
 texture = ExtResource("2_53udq")
 
+[node name="Dresser" parent="." unique_id=1275732488 instance=ExtResource("3_hrqg4")]
+position = Vector2(-248, 694)
+
 [node name="Tent" type="Sprite2D" parent="." unique_id=133134803]
 position = Vector2(1703, 690)
 scale = Vector2(1.4335938, 1.4335938)
@@ -37,10 +40,6 @@ texture = ExtResource("3_jph4i")
 position = Vector2(639, 850)
 scale = Vector2(1.21875, 1.21875)
 texture = ExtResource("4_hrqg4")
-
-[node name="Dresser" type="Sprite2D" parent="." unique_id=1157499796]
-position = Vector2(-248, 691)
-texture = ExtResource("5_ls802")
 
 [node name="Lamp" type="Sprite2D" parent="." unique_id=416851872]
 position = Vector2(-374, 439.00003)

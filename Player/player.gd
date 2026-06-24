@@ -19,7 +19,16 @@ func stop_movement():
 	_play_animation("idle")
 
 func _on_player_change_cloth_requested():
-	is_princess = true
+	if self.get_parent().process_mode != PROCESS_MODE_DISABLED and self.get_parent().name == "Childsroom":
+		InteractionManager.freeze_player_requested.emit()
+		$AnimatedSprite2D.play("changing_cloth")
+		await $AnimatedSprite2D.animation_finished
+		InteractionManager.change_cloth_finished.emit()
+		is_princess = true
+		_play_animation("idle")
+		InteractionManager.unfreeze_player_requested.emit()
+	else:
+		is_princess = true
 
 func _on_direction_changed(direction: Vector2) -> void:
 	input_axis = direction
