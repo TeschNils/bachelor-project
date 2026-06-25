@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ddm1uynmgcker"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_yaeeo"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_c4y74"]
+[ext_resource type="Texture2D" uid="uid://dhb4i7xenejm8" path="res://Assets/Objects/Childrens Room/Toy_Box00.png" id="3_yaeeo"]
+[ext_resource type="Texture2D" uid="uid://c5vdor1lx6w8e" path="res://Assets/Objects/Childrens Room/Toy_Box01.png" id="4_c4y74"]
+[ext_resource type="Texture2D" uid="uid://prkt21rwn1tg" path="res://Assets/Objects/Childrens Room/Toy_Box02.png" id="5_fjq4e"]
+[ext_resource type="Texture2D" uid="uid://c0hmhcw78ldxw" path="res://Assets/Objects/Childrens Room/Toy_Box03.png" id="6_x5s5v"]
+[ext_resource type="Texture2D" uid="uid://bh8cggb5fhh21" path="res://Assets/Objects/Childrens Room/Toy_Box04.png" id="7_h3j01"]
+[ext_resource type="Texture2D" uid="uid://bgt8uymsl843k" path="res://Assets/Objects/Childrens Room/Toy_Box05.png" id="8_6bskk"]
+[ext_resource type="Script" uid="uid://b1sexrsjbt4n" path="res://Interactables/ToyChest/interactable_toy_chest.gd" id="9_yaeeo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mbl8"]
+atlas = ExtResource("3_yaeeo")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_371un"]
+atlas = ExtResource("4_c4y74")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5apt8"]
+atlas = ExtResource("5_fjq4e")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afdb2"]
+atlas = ExtResource("6_x5s5v")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01laa"]
+atlas = ExtResource("7_h3j01")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn3sd"]
+atlas = ExtResource("8_6bskk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mbl8")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_371un")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5apt8")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afdb2")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01laa")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn3sd")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(222, 989)
+
+[node name="ToyChest" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_yaeeo")
+interactable = NodePath("InteractableToyChest")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_c4y74")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"0"
+offset = Vector2(0, -195.24)
+
+[node name="InteractableToyChest" type="Area2D" parent="." unique_id=831584179 node_paths=PackedStringArray("animation_controller")]
+script = ExtResource("9_yaeeo")
+remove_pickup_on_interaction = true
+animation_controller = NodePath("../AnimationController")
+object_name = "Toy Chest"
+is_interactable = true
+metadata/_custom_type_script = "uid://b1sexrsjbt4n"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableToyChest" unique_id=1605010346]
+position = Vector2(-7, 254)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableToyChest" to="InteractableToyChest" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableToyChest" to="InteractableToyChest" method="_on_body_exited"]
