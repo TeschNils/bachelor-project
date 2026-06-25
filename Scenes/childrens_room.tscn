@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://dh2ssl7wn4aor"]
 
 [ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
+[ext_resource type="PackedScene" uid="uid://cs5xosflbu0g3" path="res://Objects/Apartment/PickUps/Dragon.tscn" id="2_1u0u1"]
 [ext_resource type="PackedScene" uid="uid://c7wl0ms5injs" path="res://Objects/Apartment/Advanced Objects/Bookshelf.tscn" id="2_hrqg4"]
 [ext_resource type="PackedScene" uid="uid://6gk37juefi6h" path="res://Objects/Apartment/Advanced Objects/Dresser.tscn" id="3_hrqg4"]
 [ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
-[ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
+[ext_resource type="PackedScene" uid="uid://d1yrsmpbmviv2" path="res://Objects/Apartment/PickUps/WoodenSword.tscn" id="4_iaymn"]
+[ext_resource type="PackedScene" uid="uid://15cbrincrw8l" path="res://Objects/Apartment/PickUps/Castle.tscn" id="5_yuctt"]
 [ext_resource type="Texture2D" uid="uid://nb2wch0yi1o3" path="res://Assets/Objects/Childrens Room/Lamp.png" id="6_1eq2b"]
+[ext_resource type="PackedScene" uid="uid://caaumi1rxtqbs" path="res://Objects/Apartment/PickUps/Wand.tscn" id="6_1u0u1"]
 [ext_resource type="Texture2D" uid="uid://wk7baw4pnhus" path="res://Assets/Objects/Childrens Room/Mug.png" id="7_2nfpr"]
-[ext_resource type="Texture2D" uid="uid://c5yktd8i45csl" path="res://Assets/Objects/Childrens Room/Drawing_Table.png" id="8_yyhnt"]
-[ext_resource type="Texture2D" uid="uid://wm488uhgpvte" path="res://Assets/Objects/Childrens Room/Firefighter_Truck.png" id="9_yuctt"]
+[ext_resource type="PackedScene" uid="uid://bvwfo8uuoma7l" path="res://Objects/Apartment/Advanced Objects/DrawingTable.tscn" id="9_kqf33"]
 [ext_resource type="Texture2D" uid="uid://dfqpr51e0vv4r" path="res://Assets/Objects/Childrens Room/Kroki.png" id="10_kqf33"]
 [ext_resource type="Texture2D" uid="uid://sbs0morch7dl" path="res://Assets/Objects/Childrens Room/Carpet.png" id="11_iaymn"]
+[ext_resource type="PackedScene" uid="uid://bicuvavbx845i" path="res://Objects/Apartment/PickUps/FirefighterTruck.tscn" id="12_ukudm"]
 [ext_resource type="Texture2D" uid="uid://bvn2jy2wud40g" path="res://Assets/Objects/Childrens Room/Ceiling_Lamp.png" id="13_ukudm"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="14_53udq"]
 [ext_resource type="PackedScene" uid="uid://bj3e2gqtgaj8a" path="res://Objects/Apartment/PickUps/ToDoList.tscn" id="14_hrqg4"]
@@ -20,34 +23,43 @@
 [ext_resource type="PackedScene" uid="uid://dodfyhrcixld3" path="res://Objects/Apartment/PickUps/Books02.tscn" id="18_yyhnt"]
 [ext_resource type="PackedScene" uid="uid://doy7bw1ujwhwk" path="res://Objects/Apartment/PickUps/Books03.tscn" id="19_yuctt"]
 [ext_resource type="PackedScene" uid="uid://cbccmo3s6pogr" path="res://Objects/Apartment/PickUps/Books04.tscn" id="20_kqf33"]
+[ext_resource type="PackedScene" uid="uid://ddm1uynmgcker" path="res://Objects/Apartment/Advanced Objects/ToyChest.tscn" id="21_kqf33"]
 
 [node name="ChildsRoom" type="Node2D" unique_id=1074080490]
 
+[node name="Books03" parent="." unique_id=1108627485 instance=ExtResource("19_yuctt")]
+position = Vector2(855, 882)
+scale = Vector2(0.75, 0.75)
+
+[node name="Dragon" parent="." unique_id=1911039205 instance=ExtResource("2_1u0u1")]
+position = Vector2(1040, 512)
+
 [node name="Loftbed" type="Sprite2D" parent="." unique_id=1337048236]
-position = Vector2(818.00006, 630)
+position = Vector2(907, 630)
 scale = Vector2(1.2441406, 1.2441406)
 texture = ExtResource("1_sskj2")
 
 [node name="Bookshelf" parent="." unique_id=1275732488 instance=ExtResource("2_hrqg4")]
 position = Vector2(-1620, 696)
-texture = ExtResource("2_53udq")
 
-[node name="Dresser" parent="." unique_id=1275732488 instance=ExtResource("3_hrqg4")]
+[node name="WoodenSword" parent="." unique_id=917827182 instance=ExtResource("4_iaymn")]
+position = Vector2(1565, 977)
+
+[node name="Dresser" parent="." unique_id=120074887 instance=ExtResource("3_hrqg4")]
 position = Vector2(-248, 694)
+
+[node name="Wand" parent="." unique_id=1060472954 instance=ExtResource("6_1u0u1")]
+position = Vector2(1811, 912)
 
 [node name="Tent" type="Sprite2D" parent="." unique_id=133134803]
 position = Vector2(1703, 690)
-scale = Vector2(1.4335938, 1.4335938)
 texture = ExtResource("3_jph4i")
 
-[node name="Castle" type="Sprite2D" parent="." unique_id=352508152]
-position = Vector2(639, 850)
-scale = Vector2(1.21875, 1.21875)
-texture = ExtResource("4_hrqg4")
+[node name="Castle" parent="." unique_id=2112141931 instance=ExtResource("5_yuctt")]
+position = Vector2(603, 952)
 
 [node name="Lamp" type="Sprite2D" parent="." unique_id=416851872]
-position = Vector2(-374, 439.00003)
-scale = Vector2(1.5, 1.4257814)
+position = Vector2(-397, 485)
 texture = ExtResource("6_1eq2b")
 
 [node name="Mug" type="Sprite2D" parent="." unique_id=447356293]
@@ -55,19 +67,11 @@ position = Vector2(-5, 561)
 scale = Vector2(0.5761719, 0.5761719)
 texture = ExtResource("7_2nfpr")
 
-[node name="DrawingTable" type="Sprite2D" parent="." unique_id=2104579485]
-position = Vector2(280, 682)
-scale = Vector2(1.09375, 1.09375)
-texture = ExtResource("8_yyhnt")
+[node name="DrawingTable" parent="." unique_id=805619831 instance=ExtResource("9_kqf33")]
+position = Vector2(278, 681)
 
-[node name="FirefighterTruck" type="Sprite2D" parent="." unique_id=1963617651]
-position = Vector2(-6.9999695, 884.99994)
-scale = Vector2(0.892578, 0.892578)
-texture = ExtResource("9_yuctt")
-
-[node name="Kroki" type="Sprite2D" parent="." unique_id=1600144133]
-position = Vector2(-1319, 739)
-texture = ExtResource("10_kqf33")
+[node name="FirefighterTruck" parent="." unique_id=1428971523 instance=ExtResource("12_ukudm")]
+position = Vector2(-4, 991)
 
 [node name="Carpet" type="Sprite2D" parent="." unique_id=110048983]
 position = Vector2(-257, 944)
@@ -75,18 +79,21 @@ scale = Vector2(3.5703125, 1.5)
 texture = ExtResource("11_iaymn")
 
 [node name="CeilingLamp" type="Sprite2D" parent="." unique_id=77629138]
-position = Vector2(203.00003, 128)
-scale = Vector2(1.7148438, 1.7148438)
+position = Vector2(225, 131)
 texture = ExtResource("13_ukudm")
 
 [node name="ChildsDoor" parent="." unique_id=562266125 instance=ExtResource("15_jph4i")]
-position = Vector2(-803, 928)
+position = Vector2(-1035, 928)
 
 [node name="InteractableDoor" parent="ChildsDoor" index="1" unique_id=730381601]
 to_room = "Office"
 is_interactable = true
 
-[node name="ToDoList" parent="." unique_id=1911039205 instance=ExtResource("14_hrqg4")]
+[node name="Kroki" type="Sprite2D" parent="." unique_id=1600144133]
+position = Vector2(-1338, 739)
+texture = ExtResource("10_kqf33")
+
+[node name="ToDoList" parent="." unique_id=1400633723 instance=ExtResource("14_hrqg4")]
 position = Vector2(759, 656)
 scale = Vector2(0.59, 0.59)
 
@@ -97,6 +104,7 @@ metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
 position = Vector2(1226, 964)
+speed = 600
 
 [node name="Books01" parent="." unique_id=1318753044 instance=ExtResource("17_ls802")]
 position = Vector2(-1893, 937.99994)
@@ -106,12 +114,12 @@ scale = Vector2(0.75, 0.75)
 position = Vector2(-195, 607)
 scale = Vector2(0.75, 0.75)
 
-[node name="Books03" parent="." unique_id=1108627485 instance=ExtResource("19_yuctt")]
-position = Vector2(939, 525)
-scale = Vector2(0.75, 0.75)
-
 [node name="Books04" parent="." unique_id=1488616279 instance=ExtResource("20_kqf33")]
 position = Vector2(1325, 949)
 scale = Vector2(0.75, 0.75)
+
+[node name="ToyChest" parent="." unique_id=1720043065 instance=ExtResource("21_kqf33")]
+position = Vector2(-656, 1061)
+scale = Vector2(1.195, 1.195)
 
 [editable path="ChildsDoor"]

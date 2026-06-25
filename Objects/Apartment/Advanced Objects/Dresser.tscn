@@ -55,7 +55,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
-size = Vector2(446, 629)
+size = Vector2(364, 629)
 
 [node name="Dresser" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_5m1g1")
@@ -79,7 +79,7 @@ is_interactable = true
 metadata/_custom_type_script = "uid://ca8knumgqwtip"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDresser" unique_id=1605010346]
-position = Vector2(1, 302.5)
+position = Vector2(3, 302.5)
 shape = SubResource("RectangleShape2D_parxu")
 
 [connection signal="body_entered" from="InteractableDresser" to="InteractableDresser" method="_on_body_entered"]
