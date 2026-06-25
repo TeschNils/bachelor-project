@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://doy7bw1ujwhwk"]
+
+[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_crr1t"]
+[ext_resource type="Texture2D" uid="uid://3vr36ssqym7n" path="res://Assets/Objects/Childrens Room/Books03.png" id="2_crr1t"]
+[ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_gru55"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fpop"]
+atlas = ExtResource("2_crr1t")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sildg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fpop")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
+size = Vector2(216, 1092)
+
+[node name="Books03" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_crr1t")
+interactable = NodePath("PickUpObject")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+sprite_frames = SubResource("SpriteFrames_sildg")
+offset = Vector2(0, -105.865)
+
+[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
+script = ExtResource("3_gru55")
+object_name = "Books"
+is_interactable = true
+metadata/_custom_type_script = "uid://cm1aiuedneely"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
+position = Vector2(6, 536)
+shape = SubResource("RectangleShape2D_sildg")
+
+[connection signal="body_entered" from="PickUpObject" to="PickUpObject" method="_on_body_entered"]
+[connection signal="body_exited" from="PickUpObject" to="PickUpObject" method="_on_body_exited"]

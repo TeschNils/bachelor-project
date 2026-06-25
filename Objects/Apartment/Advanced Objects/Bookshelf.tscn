@@ -35,7 +35,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7k21m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -43,7 +43,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0f0db")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }, {
@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l6gax")
 }],
-"loop": true,
+"loop": 1,
 "name": &"2",
 "speed": 5.0
 }, {
@@ -59,7 +59,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f2kce")
 }],
-"loop": true,
+"loop": 1,
 "name": &"3",
 "speed": 5.0
 }, {
@@ -67,7 +67,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vid31")
 }],
-"loop": true,
+"loop": 1,
 "name": &"4",
 "speed": 5.0
 }]
@@ -75,7 +75,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
 size = Vector2(395, 989)
 
-[node name="DrawingTable" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+[node name="Bookshelf" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_mae5b")
 interactable = NodePath("InteractableBookshelf")
 
@@ -87,8 +87,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
 sprite_frames = SubResource("SpriteFrames_sjncj")
-animation = &"4"
-frame_progress = 0.5168559
+animation = &"0"
 
 [node name="InteractableBookshelf" type="Area2D" parent="." unique_id=2060166626 node_paths=PackedStringArray("animation_controller")]
 script = ExtResource("8_yweuk")

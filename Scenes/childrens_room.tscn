@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dh2ssl7wn4aor"]
 
 [ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
-[ext_resource type="Texture2D" uid="uid://cfsgfin2432v8" path="res://Assets/Objects/Childrens Room/Bookshelf04.png" id="2_53udq"]
+[ext_resource type="PackedScene" uid="uid://c7wl0ms5injs" path="res://Objects/Apartment/Advanced Objects/Bookshelf.tscn" id="2_hrqg4"]
 [ext_resource type="PackedScene" uid="uid://6gk37juefi6h" path="res://Objects/Apartment/Advanced Objects/Dresser.tscn" id="3_hrqg4"]
 [ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
 [ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://bj3e2gqtgaj8a" path="res://Objects/Apartment/PickUps/ToDoList.tscn" id="14_hrqg4"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="14_jph4i"]
 [ext_resource type="PackedScene" uid="uid://ccvsvrumcqylb" path="res://Objects/Apartment/Doors/ChildrensDoor.tscn" id="15_jph4i"]
+[ext_resource type="PackedScene" uid="uid://comlpiibpxlk" path="res://Objects/Apartment/PickUps/Books01.tscn" id="17_ls802"]
+[ext_resource type="PackedScene" uid="uid://dodfyhrcixld3" path="res://Objects/Apartment/PickUps/Books02.tscn" id="18_yyhnt"]
+[ext_resource type="PackedScene" uid="uid://doy7bw1ujwhwk" path="res://Objects/Apartment/PickUps/Books03.tscn" id="19_yuctt"]
+[ext_resource type="PackedScene" uid="uid://cbccmo3s6pogr" path="res://Objects/Apartment/PickUps/Books04.tscn" id="20_kqf33"]
 
 [node name="ChildsRoom" type="Node2D" unique_id=1074080490]
 
@@ -24,7 +28,7 @@ position = Vector2(818.00006, 630)
 scale = Vector2(1.2441406, 1.2441406)
 texture = ExtResource("1_sskj2")
 
-[node name="Bookshelf" type="Sprite2D" parent="." unique_id=1405630956]
+[node name="Bookshelf" parent="." unique_id=1275732488 instance=ExtResource("2_hrqg4")]
 position = Vector2(-1620, 696)
 texture = ExtResource("2_53udq")
 
@@ -93,5 +97,21 @@ metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
 position = Vector2(1226, 964)
+
+[node name="Books01" parent="." unique_id=1318753044 instance=ExtResource("17_ls802")]
+position = Vector2(-1893, 937.99994)
+scale = Vector2(0.75, 0.75)
+
+[node name="Books02" parent="." unique_id=1959573010 instance=ExtResource("18_yyhnt")]
+position = Vector2(-195, 607)
+scale = Vector2(0.75, 0.75)
+
+[node name="Books03" parent="." unique_id=1108627485 instance=ExtResource("19_yuctt")]
+position = Vector2(939, 525)
+scale = Vector2(0.75, 0.75)
+
+[node name="Books04" parent="." unique_id=1488616279 instance=ExtResource("20_kqf33")]
+position = Vector2(1325, 949)
+scale = Vector2(0.75, 0.75)
 
 [editable path="ChildsDoor"]

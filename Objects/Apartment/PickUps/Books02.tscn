@@ -1,20 +1,20 @@
-[gd_scene format=3 uid="uid://comlpiibpxlk"]
+[gd_scene format=3 uid="uid://dodfyhrcixld3"]
 
-[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_fl5rn"]
-[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_c6jyh"]
-[ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_rttsc"]
+[ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_hjta2"]
+[ext_resource type="Texture2D" uid="uid://dguerok3hlek7" path="res://Assets/Objects/Childrens Room/Books02.png" id="2_hjta2"]
+[ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_1ww41"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6sg66"]
-atlas = ExtResource("2_c6jyh")
-region = Rect2(0, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_03jmx"]
+atlas = ExtResource("2_hjta2")
+region = Rect2(0, 0, 256, 256)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sildg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6sg66")
+"texture": SubResource("AtlasTexture_03jmx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -22,8 +22,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
 size = Vector2(216, 1092)
 
-[node name="Books" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
-script = ExtResource("1_fl5rn")
+[node name="Books02" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_hjta2")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
@@ -31,13 +31,9 @@ sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
 [node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
-script = ExtResource("3_rttsc")
+script = ExtResource("3_1ww41")
 object_name = "Books"
 is_interactable = true
-is_oneshot_interaction = null
-show_popup = null
-show_speech_bubble = null
-crossout_task = null
 metadata/_custom_type_script = "uid://cm1aiuedneely"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
