@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c0hmhcw78ldxw" path="res://Assets/Objects/Childrens Room/Toy_Box03.png" id="6_x5s5v"]
 [ext_resource type="Texture2D" uid="uid://bh8cggb5fhh21" path="res://Assets/Objects/Childrens Room/Toy_Box04.png" id="7_h3j01"]
 [ext_resource type="Texture2D" uid="uid://bgt8uymsl843k" path="res://Assets/Objects/Childrens Room/Toy_Box05.png" id="8_6bskk"]
-[ext_resource type="Script" uid="uid://b1sexrsjbt4n" path="res://Interactables/ToyChest/interactable_toy_chest.gd" id="9_yaeeo"]
+[ext_resource type="Script" uid="uid://b1sexrsjbt4n" path="res://Interactables/ToyBox/interactable_toy_box.gd" id="9_yaeeo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8mbl8"]
 atlas = ExtResource("3_yaeeo")
@@ -88,9 +88,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
 size = Vector2(222, 989)
 
-[node name="ToyChest" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+[node name="ToyBox" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_yaeeo")
-interactable = NodePath("InteractableToyChest")
+interactable = NodePath("InteractableToyBox")
 
 [node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
 script = ExtResource("2_c4y74")
@@ -103,17 +103,15 @@ sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 offset = Vector2(0, -195.24)
 
-[node name="InteractableToyChest" type="Area2D" parent="." unique_id=831584179 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableToyBox" type="Area2D" parent="." unique_id=831584179 node_paths=PackedStringArray("animation_controller")]
 script = ExtResource("9_yaeeo")
 remove_pickup_on_interaction = true
 animation_controller = NodePath("../AnimationController")
-object_name = "Toy Chest"
-is_interactable = true
-metadata/_custom_type_script = "uid://b1sexrsjbt4n"
+object_name = "Toy Box"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableToyChest" unique_id=1605010346]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableToyBox" unique_id=1605010346]
 position = Vector2(-7, 254)
 shape = SubResource("RectangleShape2D_parxu")
 
-[connection signal="body_entered" from="InteractableToyChest" to="InteractableToyChest" method="_on_body_entered"]
-[connection signal="body_exited" from="InteractableToyChest" to="InteractableToyChest" method="_on_body_exited"]
+[connection signal="body_entered" from="InteractableToyBox" to="InteractableToyBox" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableToyBox" to="InteractableToyBox" method="_on_body_exited"]

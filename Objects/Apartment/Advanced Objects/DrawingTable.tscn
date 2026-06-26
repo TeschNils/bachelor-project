@@ -56,7 +56,6 @@ remove_pickup_on_interaction = true
 timer = 1.0
 animation_controller = NodePath("../AnimationController")
 object_name = "Drawing Table"
-is_interactable = true
 metadata/_custom_type_script = "uid://dwo0ar8i4igiv"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDrawingTable" unique_id=1605010346]

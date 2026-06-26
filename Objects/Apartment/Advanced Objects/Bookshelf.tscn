@@ -96,7 +96,6 @@ remove_pickup_on_interaction = true
 timer = 1.0
 animation_controller = NodePath("../AnimationController")
 object_name = "Bookshelf"
-is_interactable = true
 metadata/_custom_type_script = "uid://bwb2tnhirk684"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableBookshelf" unique_id=1605010346]

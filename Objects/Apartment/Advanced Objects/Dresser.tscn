@@ -75,7 +75,6 @@ animation = &"2.1"
 script = ExtResource("9_plc4s")
 animation_controller = NodePath("../AnimationController")
 object_name = "Dresser"
-is_interactable = true
 metadata/_custom_type_script = "uid://ca8knumgqwtip"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDresser" unique_id=1605010346]

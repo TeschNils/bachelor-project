@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbccmo3s6pogr"]
 
 [ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_clcfr"]
-[ext_resource type="Texture2D" uid="uid://duf6vcpdqts02" path="res://Assets/Objects/Childrens Room/Books04.png" id="2_clcfr"]
+[ext_resource type="Texture2D" uid="uid://dkjkr7r2rwhyl" path="res://Assets/Objects/Childrens Room/Books04.png" id="2_clcfr"]
 [ext_resource type="Script" uid="uid://cm1aiuedneely" path="res://Interactables/PickUpObject/interactable_pickup_object.gd" id="3_n87u8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o27xi"]
@@ -33,7 +33,6 @@ offset = Vector2(0, -105.865)
 [node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
 script = ExtResource("3_n87u8")
 object_name = "Books"
-is_interactable = true
 metadata/_custom_type_script = "uid://cm1aiuedneely"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]

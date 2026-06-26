@@ -3,6 +3,7 @@ class_name InteractablePickUpObject extends Interactable
 func _ready() -> void:
 	InteractionManager.object_picked.connect(_update_hud_container)
 	InteractionManager.update_hud.connect(_update_hud_container)
+	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
 
 func pick_up(object: Node):
 	InteractionManager.object_picked.emit(object)
@@ -28,5 +29,5 @@ func _on_body_entered(body: Node2D) -> void:
 			if interactable is InteractableDoor:
 				door_in_list = true
 				break
-		if not door_in_list:
+		if not door_in_list and is_interactable:
 			_update_hud_container()

@@ -51,13 +51,9 @@ func end_visual_interaction():
 	if show_popup:
 		operational_costs_controller.hide_oc_label()
 		operational_costs_controller.reset_oc_label()
-	if crossout_task:
-		InteractionManager.cross_out_task_requested.emit(object_name)
-	InteractionManager.interaction_ended.emit(object_name)
-	InteractionManager.cross_out_task_requested.emit(object_name)
 
 func _on_enable_interaction_requested(interactable: String):
-	if object_name == interactable:
+	if object_name.replace(" ", "") == interactable:
 		is_interactable = true
 
 func _on_generated_instruction_costs_requested(interactable: String, format: String):

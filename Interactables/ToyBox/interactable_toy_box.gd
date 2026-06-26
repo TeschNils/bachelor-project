@@ -43,6 +43,8 @@ func interact():
 					InteractionManager.remove_pickup_requested.emit()
 				animation_controller.play(str(current_state))
 			_update_hud_container()
+			is_interactable = false
+			InteractionManager.interaction_ended.emit(object_name)
 
 func _end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
