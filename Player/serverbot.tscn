@@ -21,6 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://8l4fpabww211" path="res://Assets/Robot/Walk/Walk_Cycle_Right03.png" id="11_6r3cp"]
 [ext_resource type="Texture2D" uid="uid://dhwktdn25yaao" path="res://Assets/Robot/Walk/Walk_Cycle_Right04.png" id="12_8i3gt"]
 [ext_resource type="Texture2D" uid="uid://240jgj1ur10r" path="res://Assets/Robot/Walk/Walk_Cycle_Right05.png" id="13_fhtuu"]
+[ext_resource type="Texture2D" uid="uid://cebqtkbr2qvil" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightWalkRight.png" id="22_u3qfm"]
+[ext_resource type="Texture2D" uid="uid://cusk20d2m2agv" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightWalkLeft.png" id="24_2gtwv"]
+[ext_resource type="Script" uid="uid://cln8ohcpx18td" path="res://Player/serverbot_light_controller.gd" id="24_6r3cp"]
+[ext_resource type="Texture2D" uid="uid://m3dl120jjo4c" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightIdleLeft.png" id="25_8i3gt"]
+[ext_resource type="Texture2D" uid="uid://b118ypt8shi4e" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightIdleRight.png" id="26_fhtuu"]
+[ext_resource type="Script" uid="uid://djo2d6kx40sad" path="res://Player/serverbot_occluder_controller.gd" id="27_fhtuu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vffch"]
 atlas = ExtResource("2_a2gqt")
@@ -117,7 +123,7 @@ animations = [{
 "duration": 0.7,
 "texture": SubResource("AtlasTexture_6r3cp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 10.0
 }, {
@@ -131,7 +137,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_v2a4s")
 }],
-"loop": false,
+"loop": 0,
 "name": &"walk_left",
 "speed": 10.0
 }, {
@@ -145,7 +151,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3t2gj")
 }],
-"loop": false,
+"loop": 0,
 "name": &"walk_right",
 "speed": 10.0
 }, {
@@ -159,7 +165,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jwi8f")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walking_left",
 "speed": 10.0
 }, {
@@ -173,7 +179,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8wqv7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walking_right",
 "speed": 10.0
 }]
@@ -185,13 +191,42 @@ height = 6.593406
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kc3gv"]
 size = Vector2(53.95604, 82.527466)
 
+[sub_resource type="Gradient" id="Gradient_2gtwv"]
+offsets = PackedFloat32Array(0.1515544, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_2gtwv")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_8i3gt"]
+offsets = PackedFloat32Array(0.15414508, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.019430041, 0.019430041, 0.019430041, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8i3gt"]
+gradient = SubResource("Gradient_8i3gt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fhtuu"]
+polygon = PackedVector2Array(-49, -130, -51, -78, 38, -77, 37, -130)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yhosu"]
+polygon = PackedVector2Array(-114, -129, -116, -83, -6, -84, -6, -131)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8i3gt"]
+polygon = PackedVector2Array(8, -129, 8, -82, 113, -81, 112, -129)
+
 [node name="Player" type="CharacterBody2D" unique_id=408542324]
 script = ExtResource("1_gjcqk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
+light_mask = 4
 sprite_frames = SubResource("SpriteFrames_clpr6")
-animation = &"walk_right"
-frame = 2
+animation = &"walking_right"
 offset = Vector2(0, -170)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
@@ -220,7 +255,6 @@ script = ExtResource("8_a2gqt")
 [node name="CharacterSpeechbubbleController" type="Node" parent="." unique_id=580581297 node_paths=PackedStringArray("character_speechbubble")]
 script = ExtResource("9_vffch")
 character_speechbubble = NodePath("../CharacterSpeechbubble")
-text_speed = 0.05
 metadata/_custom_type_script = "uid://dcircncqjb5rn"
 
 [node name="CharacterSpeechbubble" parent="." unique_id=1782678619 instance=ExtResource("10_e0nfu")]
@@ -228,3 +262,100 @@ offset_left = 109.0
 offset_top = -496.0
 offset_right = 325.0
 offset_bottom = -372.0
+
+[node name="ServerbotLightController" type="Node" parent="." unique_id=1680268732 node_paths=PackedStringArray("animated_sprite", "light_right", "light_left", "light_idle", "light_idle_right", "light_idle_left", "light_idle_transition_both", "light_idle_transition_right")]
+script = ExtResource("24_6r3cp")
+animated_sprite = NodePath("../AnimatedSprite2D")
+light_right = NodePath("../LampLightRight")
+light_left = NodePath("../LampLightLeft")
+light_idle = NodePath("../LampLightIdle")
+light_idle_right = NodePath("../LampLightIdleRight")
+light_idle_left = NodePath("../LampLightIdleLeft")
+light_idle_transition_both = NodePath("../LampLightIdleTransitionBoth")
+light_idle_transition_right = NodePath("../LampLightIdleTransitionRight")
+metadata/_custom_type_script = "uid://cln8ohcpx18td"
+
+[node name="LampLightRight" type="PointLight2D" parent="." unique_id=196990016]
+position = Vector2(238, -169.99998)
+scale = Vector2(0.11, 0.11)
+color = Color(0.39517874, 0.559375, 0.32688478, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = ExtResource("22_u3qfm")
+texture_scale = 6.73
+
+[node name="LampLightLeft" type="PointLight2D" parent="." unique_id=2011218109]
+position = Vector2(-234, -169.99998)
+scale = Vector2(0.11, 0.11)
+color = Color(0.39517874, 0.559375, 0.32688478, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = ExtResource("24_2gtwv")
+texture_scale = 6.73
+
+[node name="LampLightIdle" type="PointLight2D" parent="." unique_id=1914603477]
+position = Vector2(-6, -177)
+scale = Vector2(4.15625, 4.1562495)
+color = Color(0.39607844, 0.56078434, 0.3254902, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="LampLightIdleRight" type="PointLight2D" parent="." unique_id=1977660755]
+position = Vector2(157.14897, -181)
+scale = Vector2(1.2137114, 1.2137113)
+color = Color(0.39607844, 0.56078434, 0.3254902, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = ExtResource("25_8i3gt")
+
+[node name="LampLightIdleLeft" type="PointLight2D" parent="." unique_id=1622591212]
+position = Vector2(-157, -181)
+scale = Vector2(1.2137114, 1.2137113)
+color = Color(0.39607844, 0.56078434, 0.3254902, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = ExtResource("26_fhtuu")
+
+[node name="LampLightIdleTransitionBoth" type="PointLight2D" parent="." unique_id=414067690]
+position = Vector2(-2.0000076, -178)
+scale = Vector2(7.1875005, 4.156)
+color = Color(0.39517874, 0.559375, 0.32688478, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_8i3gt")
+
+[node name="LampLightIdleTransitionRight" type="PointLight2D" parent="." unique_id=1369250054]
+position = Vector2(137, -181)
+scale = Vector2(1.2137114, 1.2137113)
+color = Color(0.39607844, 0.56078434, 0.3254902, 1)
+energy = 1.23
+range_item_cull_mask = 7
+shadow_enabled = true
+texture = ExtResource("25_8i3gt")
+
+[node name="ServerbotOccluderController" type="Node" parent="." unique_id=811586771 node_paths=PackedStringArray("animated_sprite", "occ_idle", "occ_right", "occ_left")]
+script = ExtResource("27_fhtuu")
+animated_sprite = NodePath("../AnimatedSprite2D")
+occ_idle = NodePath("../OccluderIdle")
+occ_right = NodePath("../OccluderIdleRight")
+occ_left = NodePath("../OccluderIdleLeft")
+metadata/_custom_type_script = "uid://djo2d6kx40sad"
+
+[node name="OccluderIdle" type="LightOccluder2D" parent="." unique_id=579683559]
+occluder = SubResource("OccluderPolygon2D_fhtuu")
+occluder_light_mask = 32
+
+[node name="OccluderIdleRight" type="LightOccluder2D" parent="." unique_id=1808053064]
+occluder = SubResource("OccluderPolygon2D_yhosu")
+occluder_light_mask = 32
+
+[node name="OccluderIdleLeft" type="LightOccluder2D" parent="." unique_id=261335595]
+occluder = SubResource("OccluderPolygon2D_8i3gt")
+occluder_light_mask = 32

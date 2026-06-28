@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://tjgvyj1s0pxy" path="res://Assets/Objects/Serverroom/Video_Serverrack/Video_Serverrack_Full06.png" id="11_2rfsn"]
 [ext_resource type="Texture2D" uid="uid://e8q73vp751df" path="res://Assets/Objects/Serverroom/Video_Serverrack/Video_Serverrack_Full07.png" id="12_1yusn"]
 [ext_resource type="Texture2D" uid="uid://ds3iwaqipxn8j" path="res://Assets/Objects/Serverroom/Video_Serverrack/Video_Serverrack_Empty03.png" id="12_xms8u"]
+[ext_resource type="Texture2D" uid="uid://bppe68sxps76e" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture01.png" id="14_bhfht"]
+[ext_resource type="Script" uid="uid://cefh838kf7j88" path="res://Controller/serverrack_display_light.gd" id="15_g16w3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1yusn"]
 atlas = ExtResource("5_u6prc")
@@ -86,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g16w3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"empty_enter",
 "speed": 10.0
 }, {
@@ -100,7 +102,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2rfsn")
 }],
-"loop": false,
+"loop": 0,
 "name": &"empty_leave",
 "speed": 10.0
 }, {
@@ -111,7 +113,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d6dl0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"empty_remove",
 "speed": 10.0
 }, {
@@ -158,7 +160,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sp61m")
 }],
-"loop": false,
+"loop": 0,
 "name": &"full_add",
 "speed": 10.0
 }, {
@@ -181,7 +183,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7qxgi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"full_enter",
 "speed": 10.0
 }, {
@@ -204,13 +206,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7qxgi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"full_leave",
 "speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpnc5"]
 size = Vector2(327.5, 558)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-144, -3, -152, -57, 120, -48, 119, 5)
 
 [node name="VideoServerrack" type="Node2D" unique_id=1146216488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_lcq8b")
@@ -223,6 +228,7 @@ animation_on_ready = "empty_enter"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=394638303]
+light_mask = 4
 position = Vector2(2, -226)
 sprite_frames = SubResource("SpriteFrames_tae5b")
 animation = &"full_leave"
@@ -238,6 +244,24 @@ metadata/_custom_type_script = "uid://8fxpnpl884ln"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServer" unique_id=2029295570]
 position = Vector2(-12.25, 233)
 shape = SubResource("RectangleShape2D_jpnc5")
+
+[node name="DisplayLight" type="PointLight2D" parent="." unique_id=2104539323 node_paths=PackedStringArray("animated_sprite")]
+position = Vector2(16, 26)
+scale = Vector2(0.3047579, 0.51225424)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.73
+range_item_cull_mask = 7
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 32
+texture = ExtResource("14_bhfht")
+texture_scale = 6.73
+script = ExtResource("15_g16w3")
+animated_sprite = NodePath("../AnimatedSprite2D")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=589504400]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 64
 
 [connection signal="body_entered" from="InteractableServer" to="InteractableServer" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableServer" to="InteractableServer" method="_on_body_exited"]

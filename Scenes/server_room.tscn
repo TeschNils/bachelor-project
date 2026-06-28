@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://dt7uc3p6oagat"]
 
 [ext_resource type="Script" uid="uid://imja80xm0ma0" path="res://Controller/ServerbotController/serverbot_controller.gd" id="1_v382c"]
+[ext_resource type="PackedScene" uid="uid://ctcx2c1cf7g2w" path="res://Objects/Serverroom/serverroom_wallpaper.tscn" id="1_yhosu"]
+[ext_resource type="Script" uid="uid://dym3h4afecxbi" path="res://Controller/ServerroomBackgroundLightController.gd" id="2_00cdm"]
 [ext_resource type="Script" uid="uid://ysq0b44kie7y" path="res://Controller/RequirementsController/requirements_controller.gd" id="3_e27h6"]
+[ext_resource type="Texture2D" uid="uid://dg0navv5kjr4y" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Serverrack_Empty00.png" id="3_nbjkg"]
+[ext_resource type="Texture2D" uid="uid://bppe68sxps76e" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture01.png" id="4_03yph"]
 [ext_resource type="PackedScene" uid="uid://m832hh7vmc3p" path="res://Objects/Serverroom/requirements_display.tscn" id="4_objro"]
+[ext_resource type="Texture2D" uid="uid://deeuu642eek3s" path="res://Assets/Objects/Serverroom/Text_Serverrack/Text_Serverrack_Filled03.png" id="4_te5o8"]
 [ext_resource type="PackedScene" uid="uid://jm8hwy7qrf0n" path="res://Objects/Serverroom/Buzzer/buzzer.tscn" id="5_objro"]
+[ext_resource type="Texture2D" uid="uid://dpk80s8sb2amx" path="res://Assets/Objects/Serverroom/Video_Serverrack/Video_Serverrack_Empty00.png" id="5_v0sbf"]
 [ext_resource type="PackedScene" uid="uid://bni7vpoi7lj1d" path="res://Objects/Serverroom/Serverrack/serverrack_text.tscn" id="6_v734w"]
+[ext_resource type="Texture2D" uid="uid://bvxo231j5nd81" path="res://Assets/Objects/Serverroom/Image_Serverrack/Image_Serverrack_Empty00.png" id="6_wi2fr"]
 [ext_resource type="PackedScene" uid="uid://p783n7r7lijp" path="res://Objects/Serverroom/Serverrack/serverrack_image.tscn" id="8_v382c"]
 [ext_resource type="PackedScene" uid="uid://cobut1x81slc6" path="res://Objects/Serverroom/ModuleSpawner/text_module_spawner.tscn" id="9_48i50"]
 [ext_resource type="PackedScene" uid="uid://165w5vnqn2ij" path="res://Objects/Serverroom/Serverrack/serverrack_video.tscn" id="9_bmdog"]
@@ -12,63 +19,311 @@
 [ext_resource type="PackedScene" uid="uid://der4fsfasq0pl" path="res://Objects/Serverroom/ModuleSpawner/image_module_spawner.tscn" id="10_gxmnm"]
 [ext_resource type="PackedScene" uid="uid://m85jff5o8gvh" path="res://Objects/Serverroom/ModuleSpawner/video_module_spawner.tscn" id="11_03yph"]
 
+[sub_resource type="Gradient" id="Gradient_03yph"]
+offsets = PackedFloat32Array(0, 0.6369509, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.24687499, 0.24687499, 0.24687499, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_03yph")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_byyfn"]
+offsets = PackedFloat32Array(0.14599483, 0.54392767)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fyh2r"]
+gradient = SubResource("Gradient_byyfn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(11.756989, 117.757, 74.75699, -42.243, 30.756989, -61.243, -46.24301, 120.757)
+
+[sub_resource type="Gradient" id="Gradient_00cdm"]
+offsets = PackedFloat32Array(0, 0.70413435)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_byyfn"]
+gradient = SubResource("Gradient_00cdm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_yhosu"]
+offsets = PackedFloat32Array(0, 0.704)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nbjkg"]
+gradient = SubResource("Gradient_yhosu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 1094)
+
 [node name="Serverroom" type="Node2D" unique_id=151526122]
+
+[node name="Background" type="Parallax2D" parent="." unique_id=556961884]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(2048, 0)
+repeat_times = 2
+
+[node name="ServerroomWallpaper" parent="Background" unique_id=1671024554 instance=ExtResource("1_yhosu")]
+
+[node name="Node2D" type="Node2D" parent="Background" unique_id=826640352]
+
+[node name="PointLight2D" type="PointLight2D" parent="Background/Node2D" unique_id=274775746]
+position = Vector2(392.24255, 57.2425)
+scale = Vector2(5.8719172, 5.8719172)
+color = Color(0.921875, 0.1735294, 0, 1)
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 98
+texture = SubResource("GradientTexture2D_g4v7s")
+texture_scale = 5.5
+
+[node name="PointLight2D2" type="PointLight2D" parent="Background/Node2D" unique_id=1814267667]
+position = Vector2(392.2425, 57.242493)
+scale = Vector2(2.625, 2.625)
+color = Color(1, 0.1875, 0, 1)
+energy = 2.9
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 66
+texture = SubResource("GradientTexture2D_fyh2r")
+texture_scale = 0.56
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Background/Node2D" unique_id=1515153822]
+position = Vector2(392.243, 57.243)
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 2
+script = ExtResource("2_00cdm")
+rotation_speed = 6.0
+
+[node name="Node2D2" type="Node2D" parent="Background" unique_id=1154573495]
+position = Vector2(2048, 0)
+
+[node name="PointLight2D" type="PointLight2D" parent="Background/Node2D2" unique_id=1785701396]
+position = Vector2(392.24255, 57.2425)
+scale = Vector2(5.8719172, 5.8719172)
+color = Color(0.921875, 0.1735294, 0, 1)
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 98
+texture = SubResource("GradientTexture2D_g4v7s")
+texture_scale = 5.5
+
+[node name="PointLight2D2" type="PointLight2D" parent="Background/Node2D2" unique_id=75294229]
+position = Vector2(392.2425, 57.242493)
+scale = Vector2(2.625, 2.625)
+color = Color(1, 0.1875, 0, 1)
+energy = 2.9
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 66
+texture = SubResource("GradientTexture2D_fyh2r")
+texture_scale = 0.56
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Background/Node2D2" unique_id=1655293678]
+position = Vector2(392.243, 57.243)
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 2
+script = ExtResource("2_00cdm")
+rotation_speed = 6.0
+
+[node name="Node2D3" type="Node2D" parent="Background" unique_id=1879789997]
+position = Vector2(-2048, 0)
+
+[node name="PointLight2D" type="PointLight2D" parent="Background/Node2D3" unique_id=599441542]
+position = Vector2(392.24255, 57.2425)
+scale = Vector2(5.8719172, 5.8719172)
+color = Color(0.921875, 0.1735294, 0, 1)
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 98
+texture = SubResource("GradientTexture2D_g4v7s")
+texture_scale = 5.5
+
+[node name="PointLight2D2" type="PointLight2D" parent="Background/Node2D3" unique_id=1955464923]
+position = Vector2(392.2425, 57.242493)
+scale = Vector2(2.625, 2.625)
+color = Color(1, 0.1875, 0, 1)
+energy = 2.9
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 66
+texture = SubResource("GradientTexture2D_fyh2r")
+texture_scale = 0.56
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Background/Node2D3" unique_id=1303062882]
+position = Vector2(392.243, 57.243)
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 2
+script = ExtResource("2_00cdm")
+rotation_speed = 6.0
+
+[node name="BackgroundServerracks" type="Parallax2D" parent="." unique_id=522144255]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(3000, 0)
+repeat_times = 3
+
+[node name="Node2D" type="Node2D" parent="BackgroundServerracks" unique_id=571130239]
+modulate = Color(0.68030244, 0.68030244, 0.68030244, 1)
+position = Vector2(-372.00003, -1182)
+scale = Vector2(0.73, 0.73)
+
+[node name="TextServerrackEmpty00" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=1398885835]
+position = Vector2(-585, 2332)
+texture = ExtResource("3_nbjkg")
+
+[node name="TextServerrackFilled03" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=974771899]
+position = Vector2(-211, 2327)
+texture = ExtResource("4_te5o8")
+
+[node name="VideoServerrackEmpty02" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=282075748]
+position = Vector2(343.83563, 2156.0002)
+scale = Vector2(1.672, 1.672)
+texture = ExtResource("5_v0sbf")
+
+[node name="ImageServerrackEmpty02" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=607513118]
+position = Vector2(1053, 2234)
+scale = Vector2(1.405, 1.405)
+texture = ExtResource("6_wi2fr")
+
+[node name="ImageServerrackEmpty01" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=1485451649]
+position = Vector2(-1627.3971, 2211)
+scale = Vector2(1.405, 1.405)
+texture = ExtResource("6_wi2fr")
+
+[node name="MiddlegroundServerracks" type="Parallax2D" parent="." unique_id=1538142786]
+scroll_scale = Vector2(0.75, 0.75)
+repeat_size = Vector2(3076.735, 0)
+repeat_times = 3
+
+[node name="Node2D" type="Node2D" parent="MiddlegroundServerracks" unique_id=28418034]
+modulate = Color(0.735357, 0.735357, 0.735357, 1)
+position = Vector2(-425, 177)
+scale = Vector2(0.805, 0.805)
+
+[node name="TextServerrackEmpty01" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1871887178]
+position = Vector2(-2348, 478.03177)
+texture = ExtResource("3_nbjkg")
+
+[node name="ImageServerrackEmpty00" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=342343106]
+position = Vector2(-196.27333, 390.03177)
+scale = Vector2(1.405, 1.405)
+texture = ExtResource("6_wi2fr")
+
+[node name="VideoServerrackEmpty00" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1864155836]
+position = Vector2(-1160, 298.032)
+scale = Vector2(1.672, 1.672)
+texture = ExtResource("5_v0sbf")
+
+[node name="VideoServerrackEmpty01" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=10700321]
+position = Vector2(-1822, 301.03177)
+scale = Vector2(1.672, 1.672)
+texture = ExtResource("5_v0sbf")
+
+[node name="TextServerrackEmpty02" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1047713839]
+position = Vector2(418.63354, 518.03174)
+texture = ExtResource("3_nbjkg")
+
+[node name="Middleground" type="Parallax2D" parent="." unique_id=1009552789]
+scroll_scale = Vector2(0.8, 0.8)
+
+[node name="RequirementsController" type="Node" parent="Middleground" unique_id=641434322 node_paths=PackedStringArray("requirements_display")]
+script = ExtResource("3_e27h6")
+requirements_display = NodePath("../RequirementsDisplay")
+metadata/_custom_type_script = "uid://ysq0b44kie7y"
+
+[node name="RequirementsDisplay" parent="Middleground" unique_id=1392212936 instance=ExtResource("4_objro")]
+position = Vector2(764, 80.00001)
+scale = Vector2(2.535, 2.535)
+
+[node name="UpperDisplayGlare" type="PointLight2D" parent="Middleground" unique_id=1833809976]
+position = Vector2(928, 252.00002)
+scale = Vector2(9.656249, 9.991538)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.48
+texture = SubResource("GradientTexture2D_byyfn")
+
+[node name="LowerDisplayGlare" type="PointLight2D" parent="Middleground" unique_id=710742820]
+position = Vector2(930.50006, 522)
+scale = Vector2(9.656, 5.187499)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.48
+texture = SubResource("GradientTexture2D_nbjkg")
+
+[node name="PointLight2D3" type="PointLight2D" parent="Middleground" unique_id=1377968043]
+position = Vector2(934.00006, 629.5)
+scale = Vector2(0.9370166, 0.60996413)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.73
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 96
+texture = ExtResource("4_03yph")
+texture_scale = 6.73
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1298685439]
+scroll_scale = Vector2(0.95, 0.95)
+
+[node name="Serverracks" type="Node2D" parent="Parallax2D2" unique_id=591987295]
+position = Vector2(0, -52)
+
+[node name="TextServerrack" parent="Parallax2D2/Serverracks" unique_id=1146216488 instance=ExtResource("6_v734w")]
+position = Vector2(509, 970)
+
+[node name="ImageServerrack" parent="Parallax2D2/Serverracks" unique_id=1638036821 instance=ExtResource("8_v382c")]
+position = Vector2(118.999985, 970)
+scale = Vector2(1.405, 1.405)
+
+[node name="ImageServerrack2" parent="Parallax2D2/Serverracks" unique_id=497448336 instance=ExtResource("8_v382c")]
+position = Vector2(-351, 968)
+scale = Vector2(1.405, 1.405)
+
+[node name="ImageServerrack3" parent="Parallax2D2/Serverracks" unique_id=2026126621 instance=ExtResource("8_v382c")]
+position = Vector2(-846, 968)
+scale = Vector2(1.405, 1.405)
+
+[node name="VideoServerrack2" parent="Parallax2D2/Serverracks" unique_id=198547441 instance=ExtResource("9_bmdog")]
+position = Vector2(-1444, 958)
+scale = Vector2(1.672, 1.672)
+
+[node name="VideoServerrack3" parent="Parallax2D2/Serverracks" unique_id=773381148 instance=ExtResource("9_bmdog")]
+position = Vector2(-2166, 948)
+scale = Vector2(1.672, 1.672)
+
+[node name="VideoServerrack4" parent="Parallax2D2/Serverracks" unique_id=1088066305 instance=ExtResource("9_bmdog")]
+position = Vector2(-2872, 948)
+scale = Vector2(1.672, 1.672)
+
+[node name="Modulespawner" type="Node2D" parent="Parallax2D2" unique_id=2143518459]
+position = Vector2(380, -63)
+
+[node name="TextModuleSpawner" parent="Parallax2D2/Modulespawner" unique_id=718568711 instance=ExtResource("9_48i50")]
+position = Vector2(1784, 998)
+
+[node name="ImageModuleSpawner" parent="Parallax2D2/Modulespawner" unique_id=686759958 instance=ExtResource("10_gxmnm")]
+position = Vector2(2266, 998)
+scale = Vector2(1.405, 1.405)
+
+[node name="VideoModuleSpawner" parent="Parallax2D2/Modulespawner" unique_id=1014207002 instance=ExtResource("11_03yph")]
+position = Vector2(2879, 998)
+scale = Vector2(1.672, 1.672)
 
 [node name="Buzzer" parent="." unique_id=568201777 instance=ExtResource("5_objro")]
 position = Vector2(1800, 518)
 scale = Vector2(0.895, 0.895)
-
-[node name="Serverracks" type="Node2D" parent="." unique_id=591987295]
-
-[node name="TextServerrack" parent="Serverracks" unique_id=1146216488 instance=ExtResource("6_v734w")]
-position = Vector2(509, 970)
-
-[node name="ImageServerrack" parent="Serverracks" unique_id=1638036821 instance=ExtResource("8_v382c")]
-position = Vector2(118.999985, 970)
-scale = Vector2(1.405, 1.405)
-
-[node name="ImageServerrack2" parent="Serverracks" unique_id=497448336 instance=ExtResource("8_v382c")]
-position = Vector2(-351, 968)
-scale = Vector2(1.405, 1.405)
-
-[node name="VideoServerrack" parent="Serverracks" unique_id=1542399156 instance=ExtResource("9_bmdog")]
-position = Vector2(-1040.0001, 962)
-scale = Vector2(1.932, 1.932)
-
-[node name="VideoServerrack2" parent="Serverracks" unique_id=198547441 instance=ExtResource("9_bmdog")]
-position = Vector2(-1890, 958)
-scale = Vector2(1.932, 1.932)
-
-[node name="VideoServerrack3" parent="Serverracks" unique_id=773381148 instance=ExtResource("9_bmdog")]
-position = Vector2(-2749, 948)
-scale = Vector2(1.932, 1.932)
-
-[node name="VideoServerrack4" parent="Serverracks" unique_id=1088066305 instance=ExtResource("9_bmdog")]
-position = Vector2(-3604, 948)
-scale = Vector2(1.932, 1.932)
-
-[node name="Modulespawner" type="Node2D" parent="." unique_id=2143518459]
-position = Vector2(380, 0)
-
-[node name="TextModuleSpawner" parent="Modulespawner" unique_id=718568711 instance=ExtResource("9_48i50")]
-position = Vector2(1784, 998)
-
-[node name="ImageModuleSpawner" parent="Modulespawner" unique_id=686759958 instance=ExtResource("10_gxmnm")]
-position = Vector2(2266, 998)
-scale = Vector2(1.405, 1.405)
-
-[node name="VideoModuleSpawner" parent="Modulespawner" unique_id=1014207002 instance=ExtResource("11_03yph")]
-position = Vector2(3019, 998)
-scale = Vector2(1.932, 1.932)
-
-[node name="RequirementsController" type="Node" parent="." unique_id=641434322 node_paths=PackedStringArray("requirements_display")]
-script = ExtResource("3_e27h6")
-requirements_display = NodePath("RequirementsDisplay")
-metadata/_custom_type_script = "uid://ysq0b44kie7y"
-
-[node name="RequirementsDisplay" parent="RequirementsController" unique_id=1392212936 instance=ExtResource("4_objro")]
-position = Vector2(764, 80.00001)
-scale = Vector2(3.07, 3.07)
 
 [node name="ServerbotController" type="Node" parent="." unique_id=2031239996 node_paths=PackedStringArray("player")]
 script = ExtResource("1_v382c")
@@ -77,3 +332,16 @@ metadata/_custom_type_script = "uid://imja80xm0ma0"
 
 [node name="Player" parent="ServerbotController" unique_id=408542324 instance=ExtResource("9_gxmnm")]
 position = Vector2(960, 1037)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=665054397]
+color = Color(0.834375, 0.6023145, 0.6023145, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=977420676]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1844933499]
+position = Vector2(-3610, 537)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=57057916]
+position = Vector2(4510, 537)
+shape = SubResource("RectangleShape2D_g4v7s")

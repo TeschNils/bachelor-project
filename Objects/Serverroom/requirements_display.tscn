@@ -75,6 +75,7 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="InstructionImage" type="TextureRect" parent="VBoxContainer/TextureRect/VBoxContainer/MarginContainer2" unique_id=1361832676]
+self_modulate = Color(0.8039216, 0.8039216, 0.8039216, 1)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("2_bnxgj")
@@ -123,6 +124,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ModulImage" type="TextureRect" parent="VBoxContainer/TextureRect2/MarginContainer/HBoxContainer/MarginContainer3" unique_id=2074341130]
+self_modulate = Color(0.803125, 0.803125, 0.803125, 1)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 4

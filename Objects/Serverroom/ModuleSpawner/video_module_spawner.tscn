@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qemvb"]
 size = Vector2(342, 298)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-214, -14, -184, -76, -40, -75, -2, -13, 40, -76, 179, -73, 215, -9)
+
 [node name="VideoModuleSpawner" type="Node2D" unique_id=718568711 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_led5u")
 interactable = NodePath("InteractableServerSpawner")
@@ -54,7 +57,7 @@ position = Vector2(130.99998, -272)
 rotation = -2.451263
 texture = ExtResource("2_led5u")
 
-[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503]
+[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503 groups=["AdvancedObject"]]
 script = ExtResource("3_7m4ol")
 server_type = "video"
 object_name = "Video Module Spawner"
@@ -64,6 +67,10 @@ metadata/_custom_type_script = "uid://bs23tao6nw2pk"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServerSpawner" unique_id=1961462126]
 position = Vector2(0, 54)
 shape = SubResource("RectangleShape2D_qemvb")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1676354250]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 64
 
 [connection signal="body_entered" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_exited"]
