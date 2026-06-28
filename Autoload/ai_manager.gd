@@ -50,9 +50,9 @@ func _on_ai_instructions_requested(format: String, dict: Dictionary):
 		"text":
 			current_instruction["modules"] = 2
 		"image":
-			current_instruction["modules"] = 4
+			current_instruction["modules"] = 3
 		"video":
-			current_instruction["modules"] = 4
+			current_instruction["modules"] = 3
 
 func _on_reset_current_server_modules():
 	for key in current_server_modules:
