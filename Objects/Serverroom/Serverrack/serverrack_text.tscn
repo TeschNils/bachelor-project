@@ -328,7 +328,7 @@ position = Vector2(2, -226)
 sprite_frames = SubResource("SpriteFrames_tae5b")
 animation = &"filled_add"
 
-[node name="InteractableServer" type="Area2D" parent="." unique_id=1975753083 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableServer" type="Area2D" parent="." unique_id=1975753083 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("5_36cad")
 server_type = "text"
 max_modules = 2

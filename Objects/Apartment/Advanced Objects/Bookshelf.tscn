@@ -89,7 +89,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 
-[node name="InteractableBookshelf" type="Area2D" parent="." unique_id=2060166626 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableBookshelf" type="Area2D" parent="." unique_id=2060166626 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("8_yweuk")
 required_pickup = "Books"
 remove_pickup_on_interaction = true

@@ -24,10 +24,4 @@ func _on_body_entered(body: Node2D) -> void:
 		InteractionManager.register(self)
 		if show_speech_bubble:
 			speech_bubble_controller.show_speech_bubble()
-		var door_in_list = false
-		for interactable in InteractionManager.current_interactable_list:
-			if interactable is InteractableDoor:
-				door_in_list = true
-				break
-		if not door_in_list and is_interactable:
-			_update_hud_container()
+		InteractionManager.evaluate_highest_priority_interaction()

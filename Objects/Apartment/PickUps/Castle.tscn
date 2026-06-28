@@ -30,7 +30,7 @@ interactable = NodePath("PickUpObject")
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
-[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
+[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003 groups=["Pickup"]]
 script = ExtResource("3_6wc84")
 object_name = "Castle"
 metadata/_custom_type_script = "uid://cm1aiuedneely"

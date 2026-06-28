@@ -103,7 +103,7 @@ sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 offset = Vector2(0, -195.24)
 
-[node name="InteractableToyBox" type="Area2D" parent="." unique_id=831584179 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableToyBox" type="Area2D" parent="." unique_id=831584179 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("9_yaeeo")
 remove_pickup_on_interaction = true
 animation_controller = NodePath("../AnimationController")

@@ -31,7 +31,7 @@ sprite_frames = SubResource("SpriteFrames_tin2x")
 frame_progress = 0.64119494
 offset = Vector2(0, -338.411)
 
-[node name="InteractableDoor" type="Area2D" parent="." unique_id=730381601]
+[node name="InteractableDoor" type="Area2D" parent="." unique_id=730381601 groups=["AdvancedObject"]]
 script = ExtResource("3_xbkb7")
 from_room = "Childsroom"
 object_name = "ChildsDoor"

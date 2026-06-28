@@ -71,7 +71,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"2.1"
 
-[node name="InteractableDresser" type="Area2D" parent="." unique_id=1587938388 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableDresser" type="Area2D" parent="." unique_id=1587938388 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("9_plc4s")
 animation_controller = NodePath("../AnimationController")
 object_name = "Dresser"

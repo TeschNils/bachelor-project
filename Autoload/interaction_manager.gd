@@ -90,3 +90,36 @@ func remove_module():
 		for interactable in current_interactable_list:
 			if interactable is InteractableServer:
 				self.remove_module_requested.emit(interactable)
+
+func evaluate_highest_priority_interaction():
+	if current_interactable_list.is_empty():
+		hide_interaction_container_requested.emit("all")
+		return
+
+	var best_io = null
+	var best_pickup = null
+
+	for interactable in current_interactable_list:
+		if interactable.is_in_group("AdvancedObject"):
+			if interactable.is_interactable:
+				best_io = interactable
+				break
+		elif interactable.is_in_group("Pickup"):
+			if interactable.is_interactable:
+				best_pickup = interactable
+
+	if best_io:
+		_show_hud_for(best_io)
+	elif best_pickup:
+		_show_hud_for(best_pickup)
+	else:
+		hide_interaction_container_requested.emit("all")
+
+func _show_hud_for(interactable):
+	if interactable.has_method("_update_hud_container"):
+		interactable._update_hud_container()
+	else:
+		if interactable.hud_interaction_text.strip_edges().is_empty():
+			InteractionManager.show_interaction_container_requested.emit("[F] Interact", "main")
+		else:
+			InteractionManager.show_interaction_container_requested.emit(interactable.hud_interaction_text, "main")

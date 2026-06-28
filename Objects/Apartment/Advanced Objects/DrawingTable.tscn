@@ -50,7 +50,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 
-[node name="InteractableDrawingTable" type="Area2D" parent="." unique_id=968439776 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableDrawingTable" type="Area2D" parent="." unique_id=968439776 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("7_atbhh")
 remove_pickup_on_interaction = true
 timer = 1.0
