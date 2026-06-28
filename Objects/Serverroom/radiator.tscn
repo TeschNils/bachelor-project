@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dsmmuu723md07"]
+
+[ext_resource type="Texture2D" uid="uid://cojxcdf1lbdmw" path="res://Assets/Objects/Serverroom/Radiator00.png" id="1_8clym"]
+[ext_resource type="Texture2D" uid="uid://c155abs31tbtj" path="res://Assets/Objects/Serverroom/Radiator01.png" id="2_jh12h"]
+[ext_resource type="Texture2D" uid="uid://bseoyyn7av71b" path="res://Assets/Objects/Serverroom/Radiator02.png" id="3_2x1qu"]
+[ext_resource type="Texture2D" uid="uid://dbm27sfj0g47c" path="res://Assets/Objects/Serverroom/Radiator03.png" id="4_adv54"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnbht"]
+atlas = ExtResource("1_8clym")
+region = Rect2(0, 0, 168, 163)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd5ff"]
+atlas = ExtResource("2_jh12h")
+region = Rect2(0, 0, 168, 163)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07ly1"]
+atlas = ExtResource("3_2x1qu")
+region = Rect2(0, 0, 168, 163)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8t3r"]
+atlas = ExtResource("4_adv54")
+region = Rect2(0, 0, 168, 163)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hx287"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnbht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd5ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07ly1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8t3r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="Radiator" type="AnimatedSprite2D" unique_id=308058630]
+sprite_frames = SubResource("SpriteFrames_hx287")
+autoplay = "default"
+frame_progress = 0.09121582
