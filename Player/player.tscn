@@ -232,7 +232,9 @@ shape = SubResource("CapsuleShape2D_fd4e3")
 position = Vector2(0, -472)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161398844]
-position = Vector2(0, -497)
+position = Vector2(0, -450)
+process_callback = 0
+position_smoothing_enabled = true
 script = ExtResource("8_od3ui")
 
 [node name="CharacterSpeechbubbleController" type="Node" parent="." unique_id=580581297 node_paths=PackedStringArray("character_speechbubble")]
