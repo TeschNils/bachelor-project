@@ -8,6 +8,7 @@ signal player_interaction_started(target: Interactable)
 signal player_interaction_ended(target: Interactable)
 signal interaction_ended(object: String)
 signal enable_interactable_requested(target: String)
+signal disable_interactable_requested(target: String)
 signal generated_instruction_costs_requested(target: String, type: String)
 #Server
 signal add_module_requested(target: Interactable)
@@ -76,19 +77,19 @@ func interact():
 					return
 			elif interactable.is_interactable and not interactable.is_busy:
 				self.player_interaction_started.emit(interactable)
-			elif not interactable.is_interactable:
+			elif not interactable.is_interactable and InteractionManager.current_interactable_list.size() == 1:
 				return
 
 func add_module():
 	if not current_interactable_list.is_empty():
 		for interactable in current_interactable_list:
-			if interactable is InteractableServer:
+			if interactable is InteractableServer and interactable.is_interactable:
 				self.add_module_requested.emit(interactable)
 
 func remove_module():
 	if not current_interactable_list.is_empty():
 		for interactable in current_interactable_list:
-			if interactable is InteractableServer:
+			if interactable is InteractableServer and interactable.is_interactable:
 				self.remove_module_requested.emit(interactable)
 
 func evaluate_highest_priority_interaction():

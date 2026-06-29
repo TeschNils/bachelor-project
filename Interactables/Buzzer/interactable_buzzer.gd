@@ -40,6 +40,7 @@ func send_instruction():
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and is_interactable:
 		is_interactable = false
+		InteractionManager.disable_interactable_requested.emit("Serverrack")
 		text_label.text = "Loading"
 		await animation_controller.play("push")
 		text_label.hide()

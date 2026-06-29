@@ -238,6 +238,7 @@ script = ExtResource("5_uy8hj")
 server_type = "video"
 max_modules = 1
 animation_controller = NodePath("../AnimationController")
+object_name = "Serverrack"
 is_interactable = true
 metadata/_custom_type_script = "uid://8fxpnpl884ln"
 

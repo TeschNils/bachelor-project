@@ -3,7 +3,7 @@ class_name InteractablePickUpObject extends Interactable
 func _ready() -> void:
 	InteractionManager.object_picked.connect(_update_hud_container)
 	InteractionManager.update_hud.connect(_update_hud_container)
-	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
+	InteractionManager.enable_interactable_requested.connect(_on_enable_interactable_requested)
 
 func pick_up(object: Node):
 	InteractionManager.object_picked.emit(object)

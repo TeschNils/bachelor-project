@@ -333,6 +333,7 @@ script = ExtResource("5_36cad")
 server_type = "text"
 max_modules = 2
 animation_controller = NodePath("../AnimationController")
+object_name = "Serverrack"
 is_interactable = true
 metadata/_custom_type_script = "uid://8fxpnpl884ln"
 

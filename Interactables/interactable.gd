@@ -30,7 +30,8 @@ var ai_water: int = 0
 var is_busy: bool = false
 
 func _ready() -> void:
-	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
+	InteractionManager.enable_interactable_requested.connect(_on_enable_interactable_requested)
+	InteractionManager.disable_interactable_requested.connect(_on_disable_interactable_requested)
 	if popup_controller != null:
 		await popup_controller.ready
 		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water))
@@ -52,9 +53,13 @@ func end_visual_interaction():
 		operational_costs_controller.hide_oc_label()
 		operational_costs_controller.reset_oc_label()
 
-func _on_enable_interaction_requested(interactable: String):
+func _on_enable_interactable_requested(interactable: String):
 	if object_name.replace(" ", "") == interactable:
 		is_interactable = true
+
+func _on_disable_interactable_requested(interactable: String):
+	if object_name.replace(" ", "") == interactable:
+		is_interactable = false
 
 func _on_generated_instruction_costs_requested(interactable: String, format: String):
 	if object_name == interactable:
