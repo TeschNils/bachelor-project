@@ -30,7 +30,8 @@ var ai_water: int = 0
 var is_busy: bool = false
 
 func _ready() -> void:
-	InteractionManager.enable_interactable_requested.connect(_on_enable_interaction_requested)
+	InteractionManager.enable_interactable_requested.connect(_on_enable_interactable_requested)
+	InteractionManager.disable_interactable_requested.connect(_on_disable_interactable_requested)
 	if popup_controller != null:
 		await popup_controller.ready
 		InteractionManager.popup_labels_sent.emit(popup_controller, object_name, object_description, str(object_energy), str(object_water))
@@ -51,14 +52,14 @@ func end_visual_interaction():
 	if show_popup:
 		operational_costs_controller.hide_oc_label()
 		operational_costs_controller.reset_oc_label()
-	if crossout_task:
-		InteractionManager.cross_out_task_requested.emit(object_name)
-	InteractionManager.interaction_ended.emit(object_name)
-	InteractionManager.cross_out_task_requested.emit(object_name)
 
-func _on_enable_interaction_requested(interactable: String):
-	if object_name == interactable:
+func _on_enable_interactable_requested(interactable: String):
+	if object_name.replace(" ", "") == interactable:
 		is_interactable = true
+
+func _on_disable_interactable_requested(interactable: String):
+	if object_name.replace(" ", "") == interactable:
+		is_interactable = false
 
 func _on_generated_instruction_costs_requested(interactable: String, format: String):
 	if object_name == interactable:
@@ -99,11 +100,4 @@ func _on_body_exited(body: Node2D) -> void:
 		popup_controller.hide_popup()
 	if show_speech_bubble:
 		speech_bubble_controller.hide_speech_bubble()
-	if not InteractionManager.current_interactable_list.is_empty():
-		for interactable in InteractionManager.current_interactable_list:
-			if not interactable.is_interactable and interactable is not InteractableServer:
-				InteractionManager.hide_interaction_container_requested.emit("all")
-			elif interactable is InteractablePickUpObject and InteractionManager.current_interactable_list.size() == 1:
-				InteractionManager.update_hud.emit()
-	else:
-		InteractionManager.hide_interaction_container_requested.emit("all")
+	InteractionManager.evaluate_highest_priority_interaction()

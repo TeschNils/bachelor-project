@@ -32,7 +32,7 @@ func _on_module_placed():
 func _on_give_player_pickup_requested(pickup: String):
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
 		var format_path = "res://Objects/Serverroom/PickUps/%s_module.tscn"
-		var actual_path = format_path %pickup.to_pascal_case()
+		var actual_path = format_path %pickup
 		var blueprint_object = load(actual_path)
 		marker.add_child(blueprint_object.instantiate())
 		var instantiated_object = null

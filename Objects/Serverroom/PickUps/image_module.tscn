@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_him68")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -27,10 +27,11 @@ script = ExtResource("1_voqeo")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 4
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
-[node name="PickUpObject" type="Area2D" parent="." unique_id=1539615640]
+[node name="PickUpObject" type="Area2D" parent="." unique_id=1539615640 groups=["Pickup"]]
 script = ExtResource("3_ygx65")
 type = "image"
 object_name = "Image Module"

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Bachelor"
 run/main_scene="uid://dvblhpp5smtq0"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -33,6 +33,11 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
+
+[global_group]
+
+AdvancedObject=""
+Pickup=""
 
 [gui]
 
@@ -72,6 +77,14 @@ remove={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":9,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
+
+[layer_names]
+
+2d_render/layer_1="Background"
+2d_render/layer_2="Background Objects"
+2d_render/layer_4="Pickups"
+2d_render/layer_5="Middleground Objects"
+2d_render/layer_6="Foreground Objects"
 
 [physics]
 

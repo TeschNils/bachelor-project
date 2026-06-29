@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_07md2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -22,15 +22,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
 size = Vector2(216, 1092)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-101, -62, 89, -63, 90, -10, -101, -10)
+
 [node name="TextModule" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_kvx5f")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 4
 sprite_frames = SubResource("SpriteFrames_sildg")
-offset = Vector2(0, -105.865)
+offset = Vector2(0, -37.025)
 
-[node name="PickUpObject" type="Area2D" parent="." unique_id=1539615640]
+[node name="PickUpObject" type="Area2D" parent="." unique_id=1539615640 groups=["Pickup"]]
 script = ExtResource("3_lgutt")
 type = "text"
 object_name = "Text Module"
@@ -40,6 +44,10 @@ metadata/_custom_type_script = "uid://dcl1ilwcqamqa"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
 position = Vector2(6, 536)
 shape = SubResource("RectangleShape2D_sildg")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1155179644]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 256
 
 [connection signal="body_entered" from="PickUpObject" to="PickUpObject" method="_on_body_entered"]
 [connection signal="body_exited" from="PickUpObject" to="PickUpObject" method="_on_body_exited"]

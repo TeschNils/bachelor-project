@@ -13,8 +13,9 @@ func interact():
 			animation_controller.play(str(current_state))
 			if crossout_task:
 				InteractionManager.cross_out_task_requested.emit(object_name)
-			is_interactable = false
 			_update_hud_container()
+			is_interactable = false
+			InteractionManager.interaction_ended.emit(object_name)
 
 func _end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()

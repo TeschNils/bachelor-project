@@ -87,7 +87,6 @@ visible = false
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("8_5ukof")]
 position = Vector2(516, 1021)
-speed = 200
 
 [node name="DishesDirty" parent="." unique_id=348170608 instance=ExtResource("12_lkloo")]
 position = Vector2(1147, 612)

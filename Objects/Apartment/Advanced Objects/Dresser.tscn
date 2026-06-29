@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://6gk37juefi6h"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_5m1g1"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_uypbl"]
+[ext_resource type="Texture2D" uid="uid://c70syvgav0hsn" path="res://Assets/Objects/Childrens Room/Dresser.png" id="3_3cgv8"]
+[ext_resource type="Texture2D" uid="uid://dnu5gt15omhe1" path="res://Assets/Objects/Childrens Room/Dresser01.png" id="4_hdskl"]
+[ext_resource type="Texture2D" uid="uid://dcwlo5l2l32k7" path="res://Assets/Objects/Childrens Room/Dresser02.png" id="5_mp8uj"]
+[ext_resource type="Script" uid="uid://ca8knumgqwtip" path="res://Interactables/Dresser/interactable_dresser.gd" id="9_plc4s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plc4s"]
+atlas = ExtResource("3_3cgv8")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5y3lw"]
+atlas = ExtResource("4_hdskl")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpa1c"]
+atlas = ExtResource("5_mp8uj")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plc4s")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5y3lw")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpa1c")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plc4s")
+}],
+"loop": 1,
+"name": &"2.1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(364, 629)
+
+[node name="Dresser" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_5m1g1")
+interactable = NodePath("InteractableDresser")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_uypbl")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 2
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"2.1"
+
+[node name="InteractableDresser" type="Area2D" parent="." unique_id=1587938388 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
+script = ExtResource("9_plc4s")
+animation_controller = NodePath("../AnimationController")
+object_name = "Dresser"
+metadata/_custom_type_script = "uid://ca8knumgqwtip"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDresser" unique_id=1605010346]
+position = Vector2(3, 302.5)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableDresser" to="InteractableDresser" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableDresser" to="InteractableDresser" method="_on_body_exited"]

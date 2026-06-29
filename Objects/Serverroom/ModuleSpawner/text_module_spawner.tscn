@@ -7,6 +7,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qemvb"]
 size = Vector2(342, 298)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-34, -9, -31, -62, 88, -62, 88, -8)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qsc8x"]
+polygon = PackedVector2Array(-186, -4, -181, -94, -128, -93, -133, -1)
+
 [node name="TextModuleSpawner" type="Node2D" unique_id=718568711 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_ou4lm")
 interactable = NodePath("InteractableServerSpawner")
@@ -50,7 +56,7 @@ position = Vector2(-143, -243)
 rotation = -0.47997355
 texture = ExtResource("2_g7t78")
 
-[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503]
+[node name="InteractableServerSpawner" type="Area2D" parent="." unique_id=1147824503 groups=["AdvancedObject"]]
 script = ExtResource("4_obijk")
 server_type = "text"
 object_name = "Text Module Spawner"
@@ -60,6 +66,14 @@ metadata/_custom_type_script = "uid://bs23tao6nw2pk"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableServerSpawner" unique_id=1961462126]
 position = Vector2(0, 54)
 shape = SubResource("RectangleShape2D_qemvb")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1060189940]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 64
+
+[node name="LightOccluder2D3" type="LightOccluder2D" parent="." unique_id=2109476563]
+occluder = SubResource("OccluderPolygon2D_qsc8x")
+occluder_light_mask = 64
 
 [connection signal="body_entered" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableServerSpawner" to="InteractableServerSpawner" method="_on_body_exited"]

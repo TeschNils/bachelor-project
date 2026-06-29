@@ -20,7 +20,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qvuf8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -28,13 +28,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lxi4i")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
-size = Vector2(395, 989)
+size = Vector2(252, 989)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-145, 210, -141, 134, 178, 140, 181, 218)
 
 [node name="DrawingTable" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_atbhh")
@@ -47,21 +50,24 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sjncj")
-animation = &"1"
+animation = &"0"
 
-[node name="InteractableDrawingTable" type="Area2D" parent="." unique_id=968439776 node_paths=PackedStringArray("animation_controller")]
+[node name="InteractableDrawingTable" type="Area2D" parent="." unique_id=968439776 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("7_atbhh")
 remove_pickup_on_interaction = true
 timer = 1.0
 animation_controller = NodePath("../AnimationController")
 object_name = "Drawing Table"
-is_interactable = true
 metadata/_custom_type_script = "uid://dwo0ar8i4igiv"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDrawingTable" unique_id=1605010346]
-position = Vector2(23.5, 579.5)
+position = Vector2(20, 579.5)
 shape = SubResource("RectangleShape2D_parxu")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1870092643]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
 
 [connection signal="body_entered" from="InteractableDrawingTable" to="InteractableDrawingTable" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableDrawingTable" to="InteractableDrawingTable" method="_on_body_exited"]

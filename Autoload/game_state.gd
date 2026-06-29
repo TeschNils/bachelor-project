@@ -15,9 +15,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
-	#_run_game(Apartment.ALARMCLOCK)
+	_run_game(Apartment.ALARMCLOCK)
+	#_run_game(Apartment.TUTORIAL)
 	#_run_game(Apartment.SERVERROOM)
-	_run_game(Apartment.MAIN)
+	#_run_game(Apartment.MAIN)
 
 func _run_game(scene: int = 0):
 	current_scene = scene
@@ -36,8 +37,11 @@ func _activate_task(task: String):
 
 func _await_task_completion(task: String):
 	var task_from_signal = ""
-	while task_from_signal != task:
+	while task_from_signal.replace(" ", "") != task:
 		task_from_signal = await InteractionManager.interaction_ended
+	if task_from_signal.replace(" ", "") == task:
+		InteractionManager.cross_out_task_requested.emit(task)
+		return
 
 func _play_next_scene():
 	current_scene += 1
@@ -60,6 +64,7 @@ func _apartment_tutorial():
 	InteractionManager.hide_global_consumption_container_requested.emit()
 	InteractionManager.hide_tasklist_button_requested.emit()
 	InteractionManager.show_game_hud_requested.emit()
+	
 	InteractionManager.freeze_player_requested.emit()
 	await get_tree().create_timer(1).timeout #await blinzel animation finished 
 	_dialog()
@@ -72,8 +77,49 @@ func _apartment_tutorial():
 	_dialog()
 	await self.talking_ended
 	InteractionManager.unfreeze_player_requested.emit()
-	#hier jetzt alle interactables freischalten
+	
 	InteractionManager.enable_interactable_requested.emit("Dresser")
+	await _await_task_completion("Dresser")
+	await InteractionManager.hide_tasklist_interface_requested
+	InteractionManager.freeze_player_requested.emit()
+	_dialog()
+	await self.talking_ended
+	InteractionManager.unfreeze_player_requested.emit()
+	
+	InteractionManager.enable_interactable_requested.emit("ToyBox")
+	InteractionManager.enable_interactable_requested.emit("FirefighterTruck")
+	InteractionManager.enable_interactable_requested.emit("Wand")
+	InteractionManager.enable_interactable_requested.emit("Castle")
+	InteractionManager.enable_interactable_requested.emit("WoodenSword")
+	InteractionManager.enable_interactable_requested.emit("Dragon")
+	await _await_task_completion("ToyBox")
+	await InteractionManager.hide_tasklist_interface_requested
+	InteractionManager.freeze_player_requested.emit()
+	_dialog()
+	await self.talking_ended
+	InteractionManager.unfreeze_player_requested.emit()
+	
+	InteractionManager.enable_interactable_requested.emit("Bookshelf")
+	InteractionManager.enable_interactable_requested.emit("Books")
+	await _await_task_completion("Bookshelf")
+	await InteractionManager.hide_tasklist_interface_requested
+	InteractionManager.freeze_player_requested.emit()
+	_dialog()
+	await self.talking_ended
+	InteractionManager.unfreeze_player_requested.emit()
+	
+	InteractionManager.enable_interactable_requested.emit("DrawingTable")
+	await _await_task_completion("DrawingTable")
+	await InteractionManager.hide_tasklist_interface_requested
+	InteractionManager.freeze_player_requested.emit()
+	_dialog()
+	await self.talking_ended
+	InteractionManager.unfreeze_player_requested.emit()
+	
+	_dialog()
+	await self.talking_ended
+	
+	InteractionManager.enable_interactable_requested.emit("ChildsDoor")
 
 func _serverroom():
 	SceneManager.instantiate_scene_requested.emit("Serverroom")

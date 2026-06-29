@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ctcx2c1cf7g2w"]
+
+[ext_resource type="Texture2D" uid="uid://bucurp0fq7mgj" path="res://Assets/Objects/Serverroom/Serverroom_Wallpaper01.png" id="1_autma"]
+[ext_resource type="Texture2D" uid="uid://bfhf68uqynord" path="res://Assets/Objects/Serverroom/Serverroom_Wallpaper00.png" id="2_g3b07"]
+[ext_resource type="PackedScene" uid="uid://dsmmuu723md07" path="res://Objects/Serverroom/radiator.tscn" id="3_g3b07"]
+
+[node name="ServerroomWallpaper" type="Node2D" unique_id=1671024554]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069058330]
+light_mask = 66
+texture = ExtResource("1_autma")
+offset = Vector2(512, 540)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=345538860]
+light_mask = 66
+texture = ExtResource("2_g3b07")
+offset = Vector2(1536, 540)
+
+[node name="Radiator" parent="." unique_id=308058630 instance=ExtResource("3_g3b07")]
+position = Vector2(87, 167)
+
+[node name="Radiator2" parent="." unique_id=381546352 instance=ExtResource("3_g3b07")]
+position = Vector2(1114, 167)

@@ -1,89 +1,132 @@
 [gd_scene format=3 uid="uid://dh2ssl7wn4aor"]
 
 [ext_resource type="Texture2D" uid="uid://3q3dytfrie6e" path="res://Assets/Objects/Childrens Room/Loftbed.png" id="1_sskj2"]
-[ext_resource type="Texture2D" uid="uid://cfsgfin2432v8" path="res://Assets/Objects/Childrens Room/Bookshelf04.png" id="2_53udq"]
+[ext_resource type="Texture2D" uid="uid://3vt6j6wwslrr" path="res://Assets/Objects/Childrens Room/Childs_Room_Wallpaper.png" id="1_ukudm"]
+[ext_resource type="PackedScene" uid="uid://cs5xosflbu0g3" path="res://Objects/Apartment/PickUps/Dragon.tscn" id="2_1u0u1"]
+[ext_resource type="PackedScene" uid="uid://c7wl0ms5injs" path="res://Objects/Apartment/Advanced Objects/Bookshelf.tscn" id="2_hrqg4"]
+[ext_resource type="PackedScene" uid="uid://6gk37juefi6h" path="res://Objects/Apartment/Advanced Objects/Dresser.tscn" id="3_hrqg4"]
 [ext_resource type="Texture2D" uid="uid://clcolf4d3qs1n" path="res://Assets/Objects/Childrens Room/Tent.png" id="3_jph4i"]
-[ext_resource type="Texture2D" uid="uid://4o8ae688cuwg" path="res://Assets/Objects/Childrens Room/Castle.png" id="4_hrqg4"]
-[ext_resource type="Texture2D" uid="uid://c70syvgav0hsn" path="res://Assets/Objects/Childrens Room/Dresser.png" id="5_ls802"]
+[ext_resource type="PackedScene" uid="uid://d1yrsmpbmviv2" path="res://Objects/Apartment/PickUps/WoodenSword.tscn" id="4_iaymn"]
+[ext_resource type="PackedScene" uid="uid://15cbrincrw8l" path="res://Objects/Apartment/PickUps/Castle.tscn" id="5_yuctt"]
 [ext_resource type="Texture2D" uid="uid://nb2wch0yi1o3" path="res://Assets/Objects/Childrens Room/Lamp.png" id="6_1eq2b"]
+[ext_resource type="PackedScene" uid="uid://caaumi1rxtqbs" path="res://Objects/Apartment/PickUps/Wand.tscn" id="6_1u0u1"]
 [ext_resource type="Texture2D" uid="uid://wk7baw4pnhus" path="res://Assets/Objects/Childrens Room/Mug.png" id="7_2nfpr"]
-[ext_resource type="Texture2D" uid="uid://c5yktd8i45csl" path="res://Assets/Objects/Childrens Room/Drawing_Table.png" id="8_yyhnt"]
-[ext_resource type="Texture2D" uid="uid://wm488uhgpvte" path="res://Assets/Objects/Childrens Room/Firefighter_Truck.png" id="9_yuctt"]
+[ext_resource type="Texture2D" uid="uid://bppe68sxps76e" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture01.png" id="7_ukudm"]
+[ext_resource type="PackedScene" uid="uid://bvwfo8uuoma7l" path="res://Objects/Apartment/Advanced Objects/DrawingTable.tscn" id="9_kqf33"]
 [ext_resource type="Texture2D" uid="uid://dfqpr51e0vv4r" path="res://Assets/Objects/Childrens Room/Kroki.png" id="10_kqf33"]
-[ext_resource type="Texture2D" uid="uid://sbs0morch7dl" path="res://Assets/Objects/Childrens Room/Carpet.png" id="11_iaymn"]
+[ext_resource type="PackedScene" uid="uid://bicuvavbx845i" path="res://Objects/Apartment/PickUps/FirefighterTruck.tscn" id="12_ukudm"]
 [ext_resource type="Texture2D" uid="uid://bvn2jy2wud40g" path="res://Assets/Objects/Childrens Room/Ceiling_Lamp.png" id="13_ukudm"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="14_53udq"]
 [ext_resource type="PackedScene" uid="uid://bj3e2gqtgaj8a" path="res://Objects/Apartment/PickUps/ToDoList.tscn" id="14_hrqg4"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="14_jph4i"]
 [ext_resource type="PackedScene" uid="uid://ccvsvrumcqylb" path="res://Objects/Apartment/Doors/ChildrensDoor.tscn" id="15_jph4i"]
+[ext_resource type="PackedScene" uid="uid://comlpiibpxlk" path="res://Objects/Apartment/PickUps/Books01.tscn" id="17_ls802"]
+[ext_resource type="PackedScene" uid="uid://dodfyhrcixld3" path="res://Objects/Apartment/PickUps/Books02.tscn" id="18_yyhnt"]
+[ext_resource type="PackedScene" uid="uid://doy7bw1ujwhwk" path="res://Objects/Apartment/PickUps/Books03.tscn" id="19_yuctt"]
+[ext_resource type="PackedScene" uid="uid://cbccmo3s6pogr" path="res://Objects/Apartment/PickUps/Books04.tscn" id="20_kqf33"]
+[ext_resource type="PackedScene" uid="uid://ddm1uynmgcker" path="res://Objects/Apartment/Advanced Objects/ToyBox.tscn" id="21_kqf33"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-198.53058, 214.60599, -192.10046, 113.33127, -151.10834, 168.79123, -151.10834, 220.23233)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_d0u6y"]
+polygon = PackedVector2Array(187.2779, 213.80222, 14.467834, 79.57303, 13.6640625, 204.96078)
+
+[sub_resource type="Gradient" id="Gradient_ukudm"]
+offsets = PackedFloat32Array(0.5491803, 0.912178, 0.95433253)
+colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ay8cu"]
+gradient = SubResource("Gradient_ukudm")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_57qmd"]
+polygon = PackedVector2Array(195, 217, 220, 160, -99, 136, -225, 204)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yf5fn"]
+polygon = PackedVector2Array(-217, 199, 207, 207, 209, 128, -209, 128)
 
 [node name="ChildsRoom" type="Node2D" unique_id=1074080490]
 
-[node name="Loftbed" type="Sprite2D" parent="." unique_id=1337048236]
-position = Vector2(818.00006, 630)
-scale = Vector2(1.2441406, 1.2441406)
-texture = ExtResource("1_sskj2")
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1753622042]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
 
-[node name="Bookshelf" type="Sprite2D" parent="." unique_id=1405630956]
-position = Vector2(-1620, 696)
-texture = ExtResource("2_53udq")
+[node name="ChildsRoomWallpaper" type="Sprite2D" parent="Parallax2D" unique_id=897550061]
+light_mask = 3
+texture = ExtResource("1_ukudm")
+offset = Vector2(512, 540)
 
-[node name="Tent" type="Sprite2D" parent="." unique_id=133134803]
-position = Vector2(1703, 690)
-scale = Vector2(1.4335938, 1.4335938)
-texture = ExtResource("3_jph4i")
+[node name="Background" type="Parallax2D" parent="." unique_id=1964806204]
+scroll_scale = Vector2(0.9, 0.9)
 
-[node name="Castle" type="Sprite2D" parent="." unique_id=352508152]
-position = Vector2(639, 850)
-scale = Vector2(1.21875, 1.21875)
-texture = ExtResource("4_hrqg4")
+[node name="ChildsDoor" parent="Background" unique_id=562266125 instance=ExtResource("15_jph4i")]
+position = Vector2(-1035, 846)
 
-[node name="Dresser" type="Sprite2D" parent="." unique_id=1157499796]
-position = Vector2(-248, 691)
-texture = ExtResource("5_ls802")
+[node name="Dresser" parent="Background" unique_id=120074887 instance=ExtResource("3_hrqg4")]
+position = Vector2(-248, 694)
 
-[node name="Lamp" type="Sprite2D" parent="." unique_id=416851872]
-position = Vector2(-374, 439.00003)
-scale = Vector2(1.5, 1.4257814)
+[node name="Books02" parent="Background" unique_id=1959573010 instance=ExtResource("18_yyhnt")]
+position = Vector2(-195, 600)
+scale = Vector2(0.75, 0.75)
+
+[node name="Books03" parent="Background" unique_id=1108627485 instance=ExtResource("19_yuctt")]
+position = Vector2(841, 882)
+scale = Vector2(0.75, 0.75)
+
+[node name="Lamp" type="Sprite2D" parent="Background" unique_id=416851872]
+light_mask = 2
+position = Vector2(-397, 485)
 texture = ExtResource("6_1eq2b")
 
-[node name="Mug" type="Sprite2D" parent="." unique_id=447356293]
+[node name="PointLight2D" type="PointLight2D" parent="Background" unique_id=334209559]
+position = Vector2(-392, 706)
+scale = Vector2(1.8367348, 2.458815)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 48
+texture = ExtResource("7_ukudm")
+
+[node name="Mug" type="Sprite2D" parent="Background" unique_id=447356293]
+light_mask = 2
 position = Vector2(-5, 561)
 scale = Vector2(0.5761719, 0.5761719)
 texture = ExtResource("7_2nfpr")
 
-[node name="DrawingTable" type="Sprite2D" parent="." unique_id=2104579485]
-position = Vector2(280, 682)
-scale = Vector2(1.09375, 1.09375)
-texture = ExtResource("8_yyhnt")
+[node name="Castle" parent="Background" unique_id=2112141931 instance=ExtResource("5_yuctt")]
+position = Vector2(547, 897)
 
-[node name="FirefighterTruck" type="Sprite2D" parent="." unique_id=1963617651]
-position = Vector2(-6.9999695, 884.99994)
-scale = Vector2(0.892578, 0.892578)
-texture = ExtResource("9_yuctt")
+[node name="Bookshelf" parent="Background" unique_id=1275732488 instance=ExtResource("2_hrqg4")]
+position = Vector2(-1620, 696)
 
-[node name="Kroki" type="Sprite2D" parent="." unique_id=1600144133]
-position = Vector2(-1319, 739)
-texture = ExtResource("10_kqf33")
+[node name="Dragon" parent="." unique_id=1911039205 instance=ExtResource("2_1u0u1")]
+position = Vector2(1050, 521)
 
-[node name="Carpet" type="Sprite2D" parent="." unique_id=110048983]
-position = Vector2(-257, 944)
-scale = Vector2(3.5703125, 1.5)
-texture = ExtResource("11_iaymn")
+[node name="Loftbed" type="Sprite2D" parent="." unique_id=1337048236]
+light_mask = 16
+position = Vector2(907, 630)
+scale = Vector2(1.2441406, 1.2441406)
+texture = ExtResource("1_sskj2")
 
-[node name="CeilingLamp" type="Sprite2D" parent="." unique_id=77629138]
-position = Vector2(203.00003, 128)
-scale = Vector2(1.7148438, 1.7148438)
-texture = ExtResource("13_ukudm")
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Loftbed" unique_id=1832863176]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
 
-[node name="ChildsDoor" parent="." unique_id=562266125 instance=ExtResource("15_jph4i")]
-position = Vector2(-803, 928)
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="Loftbed" unique_id=1599673863]
+occluder = SubResource("OccluderPolygon2D_d0u6y")
 
-[node name="InteractableDoor" parent="ChildsDoor" index="1" unique_id=730381601]
-to_room = "Office"
-is_interactable = true
+[node name="Books04" parent="." unique_id=1488616279 instance=ExtResource("20_kqf33")]
+position = Vector2(1325, 949)
+scale = Vector2(0.75, 0.75)
 
-[node name="ToDoList" parent="." unique_id=1911039205 instance=ExtResource("14_hrqg4")]
+[node name="DrawingTable" parent="." unique_id=805619831 instance=ExtResource("9_kqf33")]
+position = Vector2(278, 783)
+
+[node name="ToDoList" parent="." unique_id=1400633723 instance=ExtResource("14_hrqg4")]
 position = Vector2(759, 656)
 scale = Vector2(0.59, 0.59)
 
@@ -92,7 +135,77 @@ script = ExtResource("14_jph4i")
 player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
-[node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
-position = Vector2(1226, 964)
+[node name="ToyBox" parent="." unique_id=1720043065 instance=ExtResource("21_kqf33")]
+light_mask = 0
+position = Vector2(-758.00006, 977)
+scale = Vector2(1.195, 1.195)
 
-[editable path="ChildsDoor"]
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
+position = Vector2(1093, 990)
+speed = 600
+
+[node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
+limit_left = -2160
+limit_right = 2440
+
+[node name="Middleground01" type="Parallax2D" parent="." unique_id=2144262827]
+light_mask = 0
+scroll_scale = Vector2(1.1, 1.1)
+
+[node name="FirefighterTruck" parent="Middleground01" unique_id=1428971523 instance=ExtResource("12_ukudm")]
+position = Vector2(-4, 1066)
+
+[node name="CeilingLamp" type="Sprite2D" parent="Middleground01" unique_id=77629138]
+light_mask = 16
+position = Vector2(225, 131)
+texture = ExtResource("13_ukudm")
+
+[node name="WoodenSword" parent="Middleground01" unique_id=917827182 instance=ExtResource("4_iaymn")]
+position = Vector2(1501, 1032)
+
+[node name="Wand" parent="Middleground01" unique_id=1060472954 instance=ExtResource("6_1u0u1")]
+position = Vector2(2096, 1000)
+
+[node name="Books01" parent="Middleground01" unique_id=1318753044 instance=ExtResource("17_ls802")]
+position = Vector2(-1893, 1050)
+scale = Vector2(0.75, 0.75)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1597019087]
+scroll_scale = Vector2(1.1, 1.1)
+repeat_times = 3
+
+[node name="CeilingLamp" type="PointLight2D" parent="Parallax2D2" unique_id=1336293800]
+scale = Vector2(1.585, 1.585)
+color = Color(1, 0.9266634, 0.696875, 1)
+energy = 0.67
+range_item_cull_mask = 59
+shadow_enabled = true
+shadow_color = Color(0.17, 0.12829334, 0.0918, 1)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_ay8cu")
+offset = Vector2(0, 1500)
+texture_scale = 50.0
+
+[node name="Foreground" type="Parallax2D" parent="." unique_id=636824335]
+scroll_scale = Vector2(1.2, 1.2)
+
+[node name="Kroki" type="Sprite2D" parent="Foreground" unique_id=1600144133]
+light_mask = 32
+position = Vector2(-1442, 846)
+texture = ExtResource("10_kqf33")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Foreground/Kroki" unique_id=1795005387]
+occluder = SubResource("OccluderPolygon2D_57qmd")
+
+[node name="Tent" type="Sprite2D" parent="Foreground" unique_id=133134803]
+light_mask = 32
+position = Vector2(1716, 840)
+texture = ExtResource("3_jph4i")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Foreground/Tent" unique_id=173612566]
+occluder = SubResource("OccluderPolygon2D_yf5fn")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=139494009]
+color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[editable path="Player"]

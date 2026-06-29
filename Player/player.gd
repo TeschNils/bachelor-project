@@ -3,10 +3,32 @@ extends CharacterBody2D
 @export var speed: int = 300
 var input_axis: Vector2 = Vector2.ZERO
 var current_direction_name: String = ""
+var is_princess: bool = false
 
 func _ready() -> void:
-	$AnimatedSprite2D.play("idle")
+	if is_princess:
+		$AnimatedSprite2D.play("idle_princess")
+	else:
+		$AnimatedSprite2D.play("idle_pajamas")
 	InteractionManager.player_direction_changed.connect(_on_direction_changed)
+	InteractionManager.player_change_cloth_requested.connect(_on_player_change_cloth_requested)
+
+func stop_movement():
+	input_axis = Vector2.ZERO
+	velocity = Vector2.ZERO
+	_play_animation("idle")
+
+func _on_player_change_cloth_requested():
+	if self.get_parent().process_mode != PROCESS_MODE_DISABLED and self.get_parent().name == "Childsroom":
+		InteractionManager.freeze_player_requested.emit()
+		$AnimatedSprite2D.play("changing_cloth")
+		await $AnimatedSprite2D.animation_finished
+		InteractionManager.change_cloth_finished.emit()
+		is_princess = true
+		_play_animation("idle")
+		InteractionManager.unfreeze_player_requested.emit()
+	else:
+		is_princess = true
 
 func _on_direction_changed(direction: Vector2) -> void:
 	input_axis = direction
@@ -20,11 +42,6 @@ func _physics_process(_delta: float) -> void:
 		_play_animation("idle")
 	move_and_slide()
 
-func stop_movement():
-	input_axis = Vector2.ZERO
-	velocity = Vector2.ZERO
-	_play_animation("idle")
-
 func _get_direction_name(vector: Vector2) -> String:
 	if vector.x > 0:
 		return "right"
@@ -33,8 +50,17 @@ func _get_direction_name(vector: Vector2) -> String:
 	return current_direction_name
 
 func _play_animation(state: String) -> void:
-	if state == "idle":
-		$AnimatedSprite2D.play("idle")
-		return
-	var anim_name = state + "_" + current_direction_name
-	$AnimatedSprite2D.play(anim_name)
+	if is_princess:
+		if state == "idle":
+			$AnimatedSprite2D.play("idle_princess")
+			return
+		elif state == "walk":
+			var anim_name = "walk_" + current_direction_name + "_princess"
+			$AnimatedSprite2D.play(anim_name)
+	else:
+		if state == "idle":
+			$AnimatedSprite2D.play("idle_pajamas")
+			return
+		elif state == "walk":
+			var anim_name = "walk_" + current_direction_name + "_pajamas"
+			$AnimatedSprite2D.play(anim_name)

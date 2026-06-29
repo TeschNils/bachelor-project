@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://0crpo2kywlgd" path="res://Assets/Objects/Serverroom/Buzzer/Buzzer06.png" id="9_f4b6s"]
 [ext_resource type="Script" uid="uid://b5mqxigr2qxhc" path="res://Interactables/Buzzer/interactable_buzzer.gd" id="9_jscf2"]
 [ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="10_f4b6s"]
+[ext_resource type="Texture2D" uid="uid://bppe68sxps76e" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture01.png" id="11_jscf2"]
+[ext_resource type="Script" uid="uid://bbnhw81y3ca87" path="res://Objects/Serverroom/Buzzer/buzzer_display_light.gd" id="12_hwkfu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jscf2"]
 atlas = ExtResource("9_f4b6s")
@@ -48,12 +50,12 @@ animations = [{
 "duration": 20.0,
 "texture": SubResource("AtlasTexture_f4b6s")
 }],
-"loop": false,
+"loop": 0,
 "name": &"push",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 10.0,
 "texture": SubResource("AtlasTexture_5h4qt")
 }, {
 "duration": 1.0,
@@ -65,10 +67,10 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_daxrp")
 }, {
-"duration": 10.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ptk0q")
 }],
-"loop": false,
+"loop": 0,
 "name": &"retract",
 "speed": 10.0
 }, {
@@ -88,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5h4qt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"start",
 "speed": 10.0
 }]
@@ -98,6 +100,15 @@ size = Vector2(160, 191)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f4b6s"]
 size = Vector2(122.5, 191)
+
+[sub_resource type="Gradient" id="Gradient_fyh2r"]
+offsets = PackedFloat32Array(0, 0.704)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hwkfu"]
+gradient = SubResource("Gradient_fyh2r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Buzzer" type="Node2D" unique_id=568201777]
 
@@ -118,10 +129,11 @@ animation_on_ready = "start"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119783915]
+light_mask = 4
 sprite_frames = SubResource("SpriteFrames_x2lg2")
-animation = &"push"
+animation = &"start"
 
-[node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("static_body_collision_controller", "text_label", "animation_controller", "collision_controller")]
+[node name="InteractableBuzzer" type="Area2D" parent="." unique_id=1126195707 node_paths=PackedStringArray("static_body_collision_controller", "text_label", "animation_controller", "collision_controller") groups=["AdvancedObject"]]
 script = ExtResource("9_jscf2")
 static_body_collision_controller = NodePath("../StaticBodyCollisionController")
 text_label = NodePath("../RichTextLabel")
@@ -134,6 +146,7 @@ position = Vector2(-406, 403.5)
 shape = SubResource("RectangleShape2D_xqpyp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2098881683]
+light_mask = 4
 offset_left = -500.0
 offset_top = 62.0
 offset_right = -161.0
@@ -151,5 +164,33 @@ vertical_alignment = 1
 position = Vector2(-386.25, 404)
 shape = SubResource("RectangleShape2D_f4b6s")
 debug_color = Color(0.4036273, 0, 0.70196074, 0.41960785)
+
+[node name="BuzzerDisplayLightController" type="Node" parent="." unique_id=1460951894 node_paths=PackedStringArray("animated_sprite", "light_glare", "light_cone")]
+script = ExtResource("12_hwkfu")
+animated_sprite = NodePath("../AnimatedSprite2D")
+light_glare = NodePath("../DisplayGlare")
+light_cone = NodePath("../DisplayCone")
+metadata/_custom_type_script = "uid://bbnhw81y3ca87"
+
+[node name="DisplayGlare" type="PointLight2D" parent="." unique_id=2000404889]
+position = Vector2(-329, 109.00001)
+scale = Vector2(9.656, 5.187499)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.48
+range_item_cull_mask = 4
+texture = SubResource("GradientTexture2D_hwkfu")
+
+[node name="DisplayCone" type="PointLight2D" parent="." unique_id=1904398201]
+light_mask = 5
+position = Vector2(-317, 592)
+scale = Vector2(1.0231687, 0.66604614)
+color = Color(0.5294118, 1, 0.972549, 1)
+energy = 0.73
+range_item_cull_mask = 6
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 32
+texture = ExtResource("11_jscf2")
+texture_scale = 6.73
 
 [connection signal="body_entered" from="InteractableBuzzer" to="InteractableBuzzer" method="_on_body_entered"]

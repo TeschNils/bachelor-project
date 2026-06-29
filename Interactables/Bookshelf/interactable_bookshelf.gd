@@ -37,6 +37,7 @@ func interact():
 					animation_controller.play(str(current_state))
 			_update_hud_container()
 			is_interactable = false
+			InteractionManager.interaction_ended.emit(object_name)
 
 func _end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
@@ -76,9 +77,8 @@ func _update_hud_container(_argument = null):
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
-		if is_interactable:
-			_update_hud_container()
 		if show_popup:
 			popup_controller.show_popup()
 		if show_speech_bubble:
 			speech_bubble_controller.show_speech_bubble()
+		InteractionManager.evaluate_highest_priority_interaction()
