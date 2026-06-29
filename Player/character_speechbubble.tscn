@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="1_purmi"]
 [ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_purmi"]
+[ext_resource type="Script" uid="uid://y33bej2ujo5f" path="res://RichTextEffects/RichTextBounce.gd" id="3_8y6pu"]
 [ext_resource type="Texture2D" uid="uid://bn0tsqwd6lvtn" path="res://Assets/UI/Panels/Speechbubble_Corner.png" id="3_seqe6"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_seqe6"]
 load_path = "res://.godot/imported/Speechbubble_Big.png-4c6459bff75fcfb83d44d74e7eed01c7.ctex"
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_qemgg"]
+script = ExtResource("3_8y6pu")
+metadata/_custom_type_script = "uid://y33bej2ujo5f"
 
 [node name="VBoxContainer" type="VBoxContainer" unique_id=521252830]
 offset_right = 466.0
@@ -30,9 +35,11 @@ layout_mode = 2
 theme = ExtResource("2_purmi")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 bbcode_enabled = true
-text = "Wait! A real princess always keeps her kingdom clean."
+text = "Wait! A real princess [bounce speed=5, freq=-1, height=5]... [/bounce]always keeps her kingdom clean."
 fit_content = true
 scroll_active = false
+custom_effects = [SubResource("RichTextEffect_qemgg")]
+visible_characters_behavior = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2031688446]
 layout_mode = 2
