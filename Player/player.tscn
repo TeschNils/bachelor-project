@@ -186,7 +186,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_left_princess",
-"speed": 4.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -208,7 +208,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_right_princess",
-"speed": 4.0
+"speed": 3.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
@@ -225,7 +225,7 @@ speed = 600
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
 light_mask = 16
 sprite_frames = SubResource("SpriteFrames_clpr6")
-animation = &"changing_cloth"
+animation = &"walk_left_pajamas"
 offset = Vector2(0, -200)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520022898]
@@ -245,7 +245,6 @@ script = ExtResource("8_od3ui")
 [node name="CharacterSpeechbubbleController" type="Node" parent="." unique_id=580581297 node_paths=PackedStringArray("character_speechbubble")]
 script = ExtResource("9_00tjw")
 character_speechbubble = NodePath("../CharacterSpeechbubble")
-text_speed = 0.05
 metadata/_custom_type_script = "uid://dcircncqjb5rn"
 
 [node name="CharacterSpeechbubble" parent="." unique_id=1782678619 instance=ExtResource("10_x3vf3")]
