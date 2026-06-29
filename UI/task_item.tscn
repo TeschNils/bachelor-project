@@ -1,20 +1,25 @@
 [gd_scene format=3 uid="uid://b063h4dluu8yq"]
 
-[ext_resource type="Texture2D" uid="uid://ckco3dsgwn030" path="res://Assets/UI/Icons/checkbox_unchecked.svg" id="1_h8x3h"]
+[ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="1_6po5n"]
+[ext_resource type="Texture2D" uid="uid://pibfxjtk35rx" path="res://Assets/UI/Panels/Task_Item_Panel.png" id="2_6po5n"]
 [ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_h8x3h"]
+[ext_resource type="Texture2D" uid="uid://xsu1qv824tcx" path="res://Assets/UI/Icons/Checkbox_Unchecked.png" id="3_t18k1"]
 
 [node name="TaskItem" type="PanelContainer" unique_id=647695027]
-offset_right = 128.0
-offset_bottom = 38.0
+offset_right = 853.0
+offset_bottom = 80.0
 size_flags_horizontal = 3
 size_flags_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1633302941]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1265743552]
 layout_mode = 2
-theme_override_constants/margin_left = 16
+theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
+script = ExtResource("1_6po5n")
+texture = ExtResource("2_6po5n")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=709541839]
 layout_mode = 2
@@ -30,7 +35,7 @@ size_flags_horizontal = 4
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-texture = ExtResource("1_h8x3h")
+texture = ExtResource("3_t18k1")
 expand_mode = 1
 stretch_mode = 4
 
@@ -43,6 +48,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme = ExtResource("2_h8x3h")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 bbcode_enabled = true
 text = "this is a dummy task"
 fit_content = true

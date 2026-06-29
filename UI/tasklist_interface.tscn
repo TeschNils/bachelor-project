@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c4byxxfqpa2ov" path="res://UI/tasklist.tscn" id="1_1nafw"]
 [ext_resource type="Script" uid="uid://dyq8ca0u641e8" path="res://Controller/TasklistController/tasklist_controller.gd" id="1_aurow"]
+[ext_resource type="Texture2D" uid="uid://cul07ceuf71er" path="res://Assets/UI/Panels/Tasklist_Interface_Note.png" id="1_ep8pk"]
 [ext_resource type="Texture2D" uid="uid://cbml40mwh3pdj" path="res://Assets/UI/Keys/Close/Close_Icon.png" id="3_aurow"]
 [ext_resource type="Texture2D" uid="uid://dx6li0bfycls2" path="res://Assets/UI/Keys/Close/Close_Icon_Pressed.png" id="4_127qo"]
 
@@ -17,6 +18,14 @@ keycode = 4194306
 events = [SubResource("InputEventKey_aurow"), SubResource("InputEventKey_127qo")]
 
 [node name="TaskListInterface" type="CanvasLayer" unique_id=1029462060]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=568898078]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.24, 0.24, 0.7137255)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2132920469]
 anchors_preset = 15
@@ -41,6 +50,7 @@ size_flags_vertical = 3
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=489209543]
 layout_mode = 2
 size_flags_horizontal = 3
+texture = ExtResource("1_ep8pk")
 
 [node name="Tasklist" parent="MarginContainer/VBoxContainer/AspectRatioContainer/TextureRect" unique_id=87047113 instance=ExtResource("1_1nafw")]
 layout_mode = 0
