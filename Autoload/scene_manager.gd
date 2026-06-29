@@ -35,7 +35,8 @@ func _instantiate_scene(requested_scene: String):
 		scene_root.add_child(blueprint.instantiate())
 
 func _remove_scene(requested_scene: String):
-	scene_root.get_node(requested_scene).queue_free()
+	if scene_root.get_node(requested_scene):
+		scene_root.get_node(requested_scene).queue_free()
 
 func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
