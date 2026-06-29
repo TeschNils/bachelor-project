@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckco3dsgwn030"
-path="res://.godot/imported/checkbox_unchecked.svg-01ae2f8d237adeaa417371aa4f8b5cfa.ctex"
+uid="uid://pibfxjtk35rx"
+path="res://.godot/imported/Task_Item_Panel.png-90a9d8bc8a78a1278b22ca43b66c7cec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Icons/checkbox_unchecked.svg"
-dest_files=["res://.godot/imported/checkbox_unchecked.svg-01ae2f8d237adeaa417371aa4f8b5cfa.ctex"]
+source_file="res://Assets/UI/Panels/Task_Item_Panel.png"
+dest_files=["res://.godot/imported/Task_Item_Panel.png-90a9d8bc8a78a1278b22ca43b66c7cec.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
