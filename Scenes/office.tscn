@@ -20,7 +20,6 @@ metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_2jlrf")]
 position = Vector2(529, 1047)
-speed = 200
 
 [node name="Door" parent="." unique_id=562266125 node_paths=PackedStringArray("interactable") instance=ExtResource("4_eqlnk")]
 position = Vector2(1200, 869)
