@@ -78,6 +78,14 @@ remove={
 ]
 }
 
+[layer_names]
+
+2d_render/layer_1="Background"
+2d_render/layer_2="Background Objects"
+2d_render/layer_4="Pickups"
+2d_render/layer_5="Middleground Objects"
+2d_render/layer_6="Foreground Objects"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

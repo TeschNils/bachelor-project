@@ -18,6 +18,7 @@ offset_bottom = 100.0
 theme_override_constants/separation = 0
 
 [node name="TextureMarginContainer" type="MarginContainer" parent="." unique_id=1079809056]
+light_mask = 16
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -42,5 +43,6 @@ custom_effects = [SubResource("RichTextEffect_qemgg")]
 visible_characters_behavior = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2031688446]
+light_mask = 16
 layout_mode = 2
 texture = ExtResource("3_seqe6")

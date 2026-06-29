@@ -20,13 +20,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
-size = Vector2(170, 1092)
+size = Vector2(170, 1272)
 
 [node name="WoodenSword" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_sf4n5")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 8
 position = Vector2(89.00001, -34)
 rotation = -1.1195822
 sprite_frames = SubResource("SpriteFrames_sildg")
@@ -38,7 +39,7 @@ object_name = "Wooden Sword"
 metadata/_custom_type_script = "uid://cm1aiuedneely"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
-position = Vector2(2, 536)
+position = Vector2(2, 446)
 shape = SubResource("RectangleShape2D_sildg")
 
 [connection signal="body_entered" from="PickUpObject" to="PickUpObject" method="_on_body_entered"]

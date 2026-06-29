@@ -20,13 +20,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
-size = Vector2(216, 1092)
+size = Vector2(216, 1332)
 
 [node name="FirefighterTruck" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_kjfct")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 8
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
@@ -36,7 +37,7 @@ object_name = "Firefighter Truck"
 metadata/_custom_type_script = "uid://cm1aiuedneely"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
-position = Vector2(6, 382)
+position = Vector2(6, 262)
 shape = SubResource("RectangleShape2D_sildg")
 
 [connection signal="body_entered" from="PickUpObject" to="PickUpObject" method="_on_body_entered"]

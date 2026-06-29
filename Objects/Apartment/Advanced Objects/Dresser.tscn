@@ -68,6 +68,7 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 2
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"2.1"
 

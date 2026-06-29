@@ -27,6 +27,7 @@ script = ExtResource("1_hjta2")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 8
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 

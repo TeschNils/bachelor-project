@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rb0pp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -22,11 +22,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sildg"]
 size = Vector2(216, 1092)
 
-[node name="ToDoList" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+[node name="ToDoList" type="Node2D" unique_id=1911039205]
 script = ExtResource("1_tc23f")
-interactable = NodePath("")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 

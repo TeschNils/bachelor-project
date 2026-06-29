@@ -88,6 +88,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
 size = Vector2(222, 989)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_eleam"]
+polygon = PackedVector2Array(-117.154785, -35.146423, 105.43933, -36.82007, 106.276184, 0, -117.154785, 1.673645)
+
 [node name="ToyBox" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_yaeeo")
 interactable = NodePath("InteractableToyBox")
@@ -99,6 +102,7 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 offset = Vector2(0, -195.24)
@@ -112,6 +116,9 @@ object_name = "Toy Box"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableToyBox" unique_id=1605010346]
 position = Vector2(-7, 254)
 shape = SubResource("RectangleShape2D_parxu")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1057654059]
+occluder = SubResource("OccluderPolygon2D_eleam")
 
 [connection signal="body_entered" from="InteractableToyBox" to="InteractableToyBox" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableToyBox" to="InteractableToyBox" method="_on_body_exited"]

@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hqi0o")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -27,6 +27,7 @@ script = ExtResource("1_x6ylx")
 interactable = NodePath("InteractableDoor")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558181198]
+light_mask = 2
 sprite_frames = SubResource("SpriteFrames_tin2x")
 frame_progress = 0.64119494
 offset = Vector2(0, -338.411)

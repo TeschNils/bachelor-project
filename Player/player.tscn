@@ -215,10 +215,14 @@ animations = [{
 radius = 3.296703
 height = 6.593406
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-50, 16, 34, 16, 34, -26, -50, -26)
+
 [node name="Player" type="CharacterBody2D" unique_id=408542324]
 script = ExtResource("8_h4iuc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328214582]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_clpr6")
 animation = &"changing_cloth"
 offset = Vector2(0, -200)
@@ -248,3 +252,6 @@ offset_left = 109.0
 offset_top = -496.0
 offset_right = 325.0
 offset_bottom = -372.0
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1989012890]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
