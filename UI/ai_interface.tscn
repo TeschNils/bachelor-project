@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mjj46im1gm43"]
 
 [ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="1_irja6"]
+[ext_resource type="Texture2D" uid="uid://cwcux1rgfwvdw" path="res://Assets/UI/Panels/AI_Interface_Background.png" id="1_o87h5"]
 [ext_resource type="Texture2D" uid="uid://cmp4d8l1r4uha" path="res://Assets/UI/Keys/Q/Q_Key.png" id="2_creof"]
 [ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="2_w3qii"]
 [ext_resource type="Texture2D" uid="uid://jy688ahhtglg" path="res://Assets/UI/Panels/AIInterface_Instruction_Text.png" id="3_7xgic"]
@@ -12,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://6usy5dsk251v" path="res://Assets/UI/Panels/AIInterface_Image_Background_Pressed.png" id="7_o22v3"]
 [ext_resource type="Texture2D" uid="uid://vlk08gaaaer0" path="res://Assets/UI/Keys/E/E_Key_Pressed.png" id="7_o87h5"]
 [ext_resource type="Texture2D" uid="uid://b1yxaqx0k05gd" path="res://Assets/UI/Panels/AIInterface_Image_Background_Hover.png" id="8_pb3a8"]
+[ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="13_r4sl4"]
+[ext_resource type="Texture2D" uid="uid://bnhqv4q4vaxrb" path="res://Assets/UI/Panels/AIInterface_Instruction_Generated_Text.png" id="14_fhmo3"]
+[ext_resource type="Texture2D" uid="uid://bl0ex07qtk6i6" path="res://Assets/UI/Panels/Done_Button.png" id="16_fhmo3"]
+[ext_resource type="Texture2D" uid="uid://dtwohtto57a4b" path="res://Assets/UI/Panels/Done_Button_Pressed.png" id="17_u3mic"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_irja6"]
 keycode = 81
@@ -29,6 +34,14 @@ events = [SubResource("InputEventKey_w3qii")]
 
 [node name="AIInterface" type="CanvasLayer" unique_id=1652991902]
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=841895214]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_o87h5")
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1157320408]
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,13 +50,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 191
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
 [node name="SelectionInstructionContainer" type="VBoxContainer" parent="MarginContainer" unique_id=791127612]
+visible = false
 layout_mode = 2
-theme_override_constants/separation = 96
+theme_override_constants/separation = 32
 alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SelectionInstructionContainer" unique_id=1243213883]
@@ -264,7 +278,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GeneratedInstructionContainer" type="VBoxContainer" parent="MarginContainer" unique_id=273796601]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 32
 
@@ -272,12 +285,16 @@ theme_override_constants/separation = 32
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer" unique_id=1246510581]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer" unique_id=645701689]
 layout_mode = 2
+script = ExtResource("13_r4sl4")
+texture = ExtResource("14_fhmo3")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="GeneratedInstructionHeadline" type="RichTextLabel" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer/MarginContainer" unique_id=721619608]
 layout_mode = 2
 theme = ExtResource("4_w3qii")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "Generated Instruction: How To Water The Plants"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -293,10 +310,25 @@ texture = ExtResource("2_w3qii")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReadInstructionButton" type="Button" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1014313800]
+[node name="ReadInstructionButton" type="TextureButton" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1310626562]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 theme = ExtResource("3_rw1yp")
+texture_normal = ExtResource("16_fhmo3")
+texture_pressed = ExtResource("17_u3mic")
+texture_hover = ExtResource("17_u3mic")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/GeneratedInstructionContainer/ReadInstructionButton" unique_id=817122277]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "Done"
+horizontal_alignment = 1
+vertical_alignment = 1

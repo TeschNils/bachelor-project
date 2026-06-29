@@ -111,6 +111,7 @@ func _on_gi_button_pressed():
 	InteractionManager.generated_instruction_costs_requested.emit(AIManager.get_task_key(), AIManager.get_format())
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
 	AIManager.reset_current_server_modules.emit()
+	InteractionManager.disable_crt_shader.emit()
 
 func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():
