@@ -212,8 +212,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fd4e3"]
-radius = 3.296703
-height = 6.593406
+radius = 19.780218
+height = 39.560436
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
 polygon = PackedVector2Array(-50, 16, 34, 16, 34, -26, -50, -26)
