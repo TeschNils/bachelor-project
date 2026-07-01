@@ -52,12 +52,12 @@ size = Vector2(244, 1086)
 
 [node name="ChildsRoom" type="Node2D" unique_id=1074080490]
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1753622042]
+[node name="Repeating Background" type="Parallax2D" parent="." unique_id=1753622042]
 scroll_scale = Vector2(0.9, 0.9)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="ChildsRoomWallpaper" type="Sprite2D" parent="Parallax2D" unique_id=897550061]
+[node name="ChildsRoomWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=897550061]
 light_mask = 3
 texture = ExtResource("1_ukudm")
 offset = Vector2(512, 540)
@@ -65,7 +65,7 @@ offset = Vector2(512, 540)
 [node name="Background" type="Parallax2D" parent="." unique_id=1964806204]
 scroll_scale = Vector2(0.9, 0.9)
 
-[node name="ChildsDoor" parent="Background" unique_id=562266125 instance=ExtResource("15_jph4i")]
+[node name="Childsroom" parent="Background" unique_id=562266125 instance=ExtResource("15_jph4i")]
 position = Vector2(-1035, 846)
 
 [node name="Dresser" parent="Background" unique_id=120074887 instance=ExtResource("3_hrqg4")]
