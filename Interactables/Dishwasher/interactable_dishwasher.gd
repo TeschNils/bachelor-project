@@ -62,7 +62,7 @@ func _calculate_operational_costs():
 				var current_water = int(lerp(0.0, float(object_water + ai_water), progress))
 				var current_energy_to_str = str(current_energy)
 				var current_water_to_str = str(current_water)
-				operational_costs_controller.set_operational_costs_text(current_energy_to_str.lpad(5, "0") + "WH", current_water_to_str.lpad(5, "0") + "ML"),
+				operational_costs_controller.set_operational_costs_text(current_energy_to_str.lpad(5, "0") + " WH", current_water_to_str.lpad(5, "0") + " ML"),
 			0.0,
 			1.0,
 			duration

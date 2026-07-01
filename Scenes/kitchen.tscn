@@ -78,10 +78,10 @@ position = Vector2(2809, 629)
 [node name="Dishwasher" parent="." unique_id=884403816 instance=ExtResource("10_t5hpn")]
 position = Vector2(1245, 717)
 
-[node name="OperationalCostsLabel" parent="Dishwasher" index="5" unique_id=2107821977]
+[node name="PopUp" parent="Dishwasher" index="5" unique_id=1171018397]
 visible = false
 
-[node name="PopUp" parent="Dishwasher" index="6" unique_id=1171018397]
+[node name="OperationalCostsLabel" parent="Dishwasher" index="6" unique_id=2107821977]
 visible = false
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("8_5ukof")]

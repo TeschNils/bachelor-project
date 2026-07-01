@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://b05f4ql13jq7j" path="res://Assets/UI/Panels/AIInterface_Image_Background.png" id="1_pshdr"]
 [ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
 [ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="3_wtkhs"]
-[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="4_kx48h"]
-[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="5_5wcp5"]
 [ext_resource type="Theme" uid="uid://cqja1w1frovto" path="res://Themes/Rubik Regular/h6_rubik_regular.theme" id="5_gqclk"]
 [ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="6_svuna"]
 [ext_resource type="Texture2D" uid="uid://cnqsbsjmvgpw7" path="res://Assets/UI/Panels/Popup_Costs_AI.png" id="6_ufy0p"]
 [ext_resource type="Texture2D" uid="uid://cs6iocaxcqqgm" path="res://Assets/UI/Panels/Popup_Costs.png" id="10_svuna"]
+[ext_resource type="Texture2D" uid="uid://dgp8r1xokqxat" path="res://Assets/UI/Icons/Bolt.png" id="11_8nefl"]
+[ext_resource type="Texture2D" uid="uid://yhxu6uqc2w4n" path="res://Assets/UI/Icons/Waterdrop.png" id="12_sh2ys"]
 
 [sub_resource type="Theme" id="Theme_bu38d"]
 default_font = ExtResource("1_3d0l1")
@@ -117,7 +117,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_kx48h")
+texture = ExtResource("11_8nefl")
 expand_mode = 1
 stretch_mode = 4
 
@@ -145,7 +145,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_5wcp5")
+texture = ExtResource("12_sh2ys")
 expand_mode = 1
 stretch_mode = 4
 
@@ -204,7 +204,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_kx48h")
+texture = ExtResource("11_8nefl")
 expand_mode = 1
 stretch_mode = 4
 
@@ -232,7 +232,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_5wcp5")
+texture = ExtResource("12_sh2ys")
 expand_mode = 1
 stretch_mode = 4
 
