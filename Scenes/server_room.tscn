@@ -181,24 +181,29 @@ position = Vector2(-372.00003, -1182)
 scale = Vector2(0.73, 0.73)
 
 [node name="TextServerrackEmpty00" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=1398885835]
+light_mask = 3
 position = Vector2(-585, 2332)
 texture = ExtResource("3_nbjkg")
 
 [node name="TextServerrackFilled03" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=974771899]
+light_mask = 3
 position = Vector2(-211, 2327)
 texture = ExtResource("4_te5o8")
 
 [node name="VideoServerrackEmpty02" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=282075748]
+light_mask = 3
 position = Vector2(343.83563, 2156.0002)
 scale = Vector2(1.672, 1.672)
 texture = ExtResource("5_v0sbf")
 
 [node name="ImageServerrackEmpty02" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=607513118]
+light_mask = 3
 position = Vector2(1053, 2234)
 scale = Vector2(1.405, 1.405)
 texture = ExtResource("6_wi2fr")
 
 [node name="ImageServerrackEmpty01" type="Sprite2D" parent="BackgroundServerracks/Node2D" unique_id=1485451649]
+light_mask = 3
 position = Vector2(-1627.3971, 2211)
 scale = Vector2(1.405, 1.405)
 texture = ExtResource("6_wi2fr")
@@ -214,25 +219,30 @@ position = Vector2(-425, 177)
 scale = Vector2(0.805, 0.805)
 
 [node name="TextServerrackEmpty01" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1871887178]
+light_mask = 3
 position = Vector2(-2348, 478.03177)
 texture = ExtResource("3_nbjkg")
 
 [node name="ImageServerrackEmpty00" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=342343106]
+light_mask = 3
 position = Vector2(-196.27333, 390.03177)
 scale = Vector2(1.405, 1.405)
 texture = ExtResource("6_wi2fr")
 
 [node name="VideoServerrackEmpty00" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1864155836]
+light_mask = 3
 position = Vector2(-1160, 298.032)
 scale = Vector2(1.672, 1.672)
 texture = ExtResource("5_v0sbf")
 
 [node name="VideoServerrackEmpty01" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=10700321]
+light_mask = 3
 position = Vector2(-1822, 301.03177)
 scale = Vector2(1.672, 1.672)
 texture = ExtResource("5_v0sbf")
 
 [node name="TextServerrackEmpty02" type="Sprite2D" parent="MiddlegroundServerracks/Node2D" unique_id=1047713839]
+light_mask = 3
 position = Vector2(418.63354, 518.03174)
 texture = ExtResource("3_nbjkg")
 
