@@ -44,7 +44,7 @@ func _play_idle_animation():
 	var player_animation = player.get_node("AnimatedSprite2D")
 	player_animation.play("idle")
 
-func _on_scene_switched():
+func _on_scene_switched(_argument1 = null, _argument2 = null):
 	if InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED and get_parent().name != "Serverroom":
 		var object_to_be_spawned = InteractionManager.current_held_object.name
 		var format_path = "res://Objects/Apartment/PickUps/%s.tscn"
