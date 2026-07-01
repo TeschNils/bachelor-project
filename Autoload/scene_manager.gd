@@ -8,7 +8,8 @@ extends Node
 	"Kitchen": preload("res://Scenes/kitchen.tscn"),
 	"Childsroom": preload("res://Scenes/childrens_room.tscn"),
 	"Livingroom": preload("res://Scenes/living_room.tscn"),
-	"Bathroom": preload("res://Scenes/bathroom.tscn")
+	"Bathroom": preload("res://Scenes/bathroom.tscn"),
+	"Hallway": preload("res://Scenes/hallway.tscn")
 }
 
 var scene_root: Node

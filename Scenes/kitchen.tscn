@@ -44,14 +44,13 @@ position = Vector2(2124, 668)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_ykbxl")
 
-[node name="Door" parent="." unique_id=562266125 node_paths=PackedStringArray("interactable") instance=ExtResource("8_4clir")]
+[node name="Door" parent="." unique_id=562266125 instance=ExtResource("8_4clir")]
 position = Vector2(124, 1033)
 scale = Vector2(1.5, 1.5)
-interactable = NodePath("InteractableDoor")
 
 [node name="InteractableDoor" parent="Door" index="1" unique_id=730381601]
 from_room = "Kitchen"
-to_room = "Office"
+to_room = "Hallway"
 is_interactable = true
 
 [node name="PlayerController" type="Node" parent="." unique_id=332197841 node_paths=PackedStringArray("player")]
