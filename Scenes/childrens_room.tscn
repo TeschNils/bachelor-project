@@ -47,6 +47,9 @@ polygon = PackedVector2Array(195, 217, 220, 160, -99, 136, -225, 204)
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yf5fn"]
 polygon = PackedVector2Array(-217, 199, 207, 207, 209, 128, -209, 128)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(244, 1086)
+
 [node name="ChildsRoom" type="Node2D" unique_id=1074080490]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1753622042]
@@ -142,7 +145,6 @@ scale = Vector2(1.195, 1.195)
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
 position = Vector2(1093, 990)
-speed = 600
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -2160
@@ -207,5 +209,15 @@ occluder = SubResource("OccluderPolygon2D_yf5fn")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=139494009]
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1475065812]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=725484075]
+position = Vector2(2436, 543)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=672548182]
+position = Vector2(-2155, 543)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [editable path="Player"]
