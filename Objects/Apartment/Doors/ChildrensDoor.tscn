@@ -37,7 +37,7 @@ script = ExtResource("3_xbkb7")
 from_room = "Childsroom"
 to_room = "Hallway"
 object_name = "Childs Door"
-hud_interaction_text = "[F] Enter Corridor"
+hud_interaction_text = "[F] Enter Hallway"
 metadata/_custom_type_script = "uid://b2batfk5gx5ix"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDoor" unique_id=91678137]
