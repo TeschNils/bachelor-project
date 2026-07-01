@@ -1,31 +1,227 @@
 [gd_scene format=3 uid="uid://bu4cfavbru6jn"]
 
 [ext_resource type="PackedScene" uid="uid://behdakffwl2p6" path="res://Objects/Apartment/Advanced Objects/Desktop/desktop.tscn" id="1_cumm5"]
+[ext_resource type="Texture2D" uid="uid://bu5lsc6o1u2oh" path="res://Assets/Objects/Office/Office_Wallpaper.png" id="1_o2cca"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="2_2jlrf"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="2_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="4_eqlnk"]
+[ext_resource type="Texture2D" uid="uid://bwhsmcuj0b3rr" path="res://Assets/Objects/Office/Bookboard00.png" id="6_v47wj"]
+[ext_resource type="Texture2D" uid="uid://2iqux2tg52f8" path="res://Assets/Objects/Hallway/Gradient Textures/Hallway_Lamp_Cone.png" id="7_ari0y"]
+[ext_resource type="Texture2D" uid="uid://cmehjonwcljbj" path="res://Assets/Objects/Office/Bookboard01.png" id="7_s31ab"]
+[ext_resource type="Texture2D" uid="uid://br5i8ylhok4up" path="res://Assets/Objects/Office/Globe_Board.png" id="8_oaeid"]
+[ext_resource type="Texture2D" uid="uid://b8w61apomc424" path="res://Assets/Objects/Office/Office_Bookshelf.png" id="9_kn5q7"]
+[ext_resource type="Texture2D" uid="uid://bsoxy1ho15l01" path="res://Assets/Objects/Office/Office_Chair.png" id="10_lsk72"]
+[ext_resource type="Texture2D" uid="uid://dwwq7kjyy2lxj" path="res://Assets/Objects/Office/Bookboard02.png" id="10_uc7l7"]
+[ext_resource type="Texture2D" uid="uid://dkdleyjdruigj" path="res://Assets/Objects/Office/Vase02.png" id="11_ari0y"]
+[ext_resource type="Texture2D" uid="uid://b66hjq1ktnpjw" path="res://Assets/Objects/Office/Vase_Small00.png" id="12_uc7l7"]
+[ext_resource type="Texture2D" uid="uid://dtw4jmffx0mdc" path="res://Assets/Objects/Office/Reading_Chair01.png" id="13_2uc8b"]
+[ext_resource type="Texture2D" uid="uid://beclf40jggkrt" path="res://Assets/Objects/Office/Vase_Small01.png" id="13_oqaoe"]
+[ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="14_2btma"]
+[ext_resource type="Texture2D" uid="uid://gvv6k43fp7c7" path="res://Assets/Objects/Office/Floor_Lamp.png" id="17_8yipd"]
+[ext_resource type="Texture2D" uid="uid://bgb0xoqiism88" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture00.png" id="18_vjyg3"]
+
+[sub_resource type="Gradient" id="Gradient_ss1ob"]
+offsets = PackedFloat32Array(0.08392435, 0.57092196, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.26, 0.26, 0.26, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yhc3t"]
+gradient = SubResource("Gradient_ss1ob")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.67, 0)
+
+[sub_resource type="Gradient" id="Gradient_sdpas"]
+offsets = PackedFloat32Array(0.3676123, 0.83806145, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.26, 0.26, 0.26, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1fy8r"]
+gradient = SubResource("Gradient_sdpas")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.67, 0)
+
+[sub_resource type="Gradient" id="Gradient_ukudm"]
+offsets = PackedFloat32Array(0.5491803, 0.912178, 0.95433253)
+colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ite3u"]
+gradient = SubResource("Gradient_ukudm")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-142, 187, -140, 142, 116, 147, 123, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(186, 1161)
 
 [node name="Office" type="Node2D" unique_id=680913284]
-y_sort_enabled = true
 
-[node name="Desktop" parent="." unique_id=394890852 instance=ExtResource("1_cumm5")]
-position = Vector2(145, 639)
+[node name="Repeating Background" type="Parallax2D" parent="." unique_id=1395408719]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="OfficeWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=1948314840]
+texture = ExtResource("1_o2cca")
+offset = Vector2(512, 540)
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1344730334]
+scroll_scale = Vector2(0.9, 0.9)
+scroll_offset = Vector2(371, 0)
+
+[node name="Office" parent="Background" unique_id=562266125 instance=ExtResource("4_eqlnk")]
+position = Vector2(737, 846)
+
+[node name="InteractableDoor" parent="Background/Office" index="1" unique_id=730381601]
+from_room = "Office"
+to_room = "Hallway"
+is_interactable = true
+hud_interaction_text = "[F] Enter Hallway"
+
+[node name="OfficeBookshelf" type="Sprite2D" parent="Background" unique_id=2124220665]
+position = Vector2(-522, 654)
+texture = ExtResource("9_kn5q7")
+
+[node name="VaseSmall00" type="Sprite2D" parent="Background" unique_id=963531131]
+position = Vector2(-459, 374)
+texture = ExtResource("12_uc7l7")
+
+[node name="VaseSmall01" type="Sprite2D" parent="Background" unique_id=616735151]
+position = Vector2(-594, 392)
+texture = ExtResource("13_oqaoe")
+
+[node name="GlobeBoard" type="Sprite2D" parent="Background" unique_id=2117700216]
+position = Vector2(6.999939, 208.00002)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("8_oaeid")
+
+[node name="LampGlare" type="PointLight2D" parent="Background/GlobeBoard" unique_id=1200791533]
+position = Vector2(58.999943, -41.800053)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_yhc3t")
+
+[node name="LampCone" type="PointLight2D" parent="Background/GlobeBoard" unique_id=1118996085]
+position = Vector2(58.999947, 138.19997)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("7_ari0y")
+texture_scale = 1.86
+
+[node name="Bookboard00" type="Sprite2D" parent="Background" unique_id=1635227837]
+position = Vector2(1269, 537)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("6_v47wj")
+
+[node name="Bookboard01" type="Sprite2D" parent="Background" unique_id=541560683]
+position = Vector2(1272, 207.00002)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("7_s31ab")
+
+[node name="Bookboard02" type="Sprite2D" parent="Background" unique_id=705841193]
+position = Vector2(1646, 417)
+texture = ExtResource("10_uc7l7")
+
+[node name="MidBackground" type="Parallax2D" parent="." unique_id=2016878085]
+scroll_scale = Vector2(0.93, 0.93)
+scroll_offset = Vector2(371, 0)
+
+[node name="Desktop" parent="MidBackground" unique_id=394890852 instance=ExtResource("1_cumm5")]
+position = Vector2(25, 687.00006)
+scale = Vector2(1.27, 1.27)
+
+[node name="Vase02" type="Sprite2D" parent="MidBackground" unique_id=1509224598]
+position = Vector2(-743, 856)
+texture = ExtResource("11_ari0y")
+
+[node name="ReadingChair01" type="Sprite2D" parent="MidBackground" unique_id=1726137213]
+position = Vector2(1654, 765)
+texture = ExtResource("13_2uc8b")
+
+[node name="HangingPlant01" type="Sprite2D" parent="MidBackground" unique_id=2017354605]
+position = Vector2(1652, 431)
+texture = ExtResource("14_2btma")
 
 [node name="PlayerController" type="Node" parent="." unique_id=152548821 node_paths=PackedStringArray("player")]
 script = ExtResource("2_7xo7e")
 player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
+[node name="FloorLamp" type="Sprite2D" parent="." unique_id=537706585]
+position = Vector2(2378, 709)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("17_8yipd")
+
+[node name="LampGlare" type="PointLight2D" parent="FloorLamp" unique_id=368487143]
+position = Vector2(0.8403053, -141.17648)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_1fy8r")
+
+[node name="LampCone" type="PointLight2D" parent="FloorLamp" unique_id=611788884]
+position = Vector2(0.84039617, 27.731108)
+scale = Vector2(2.3189716, 1)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 19
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 17
+texture = ExtResource("18_vjyg3")
+texture_scale = 1.86
+
+[node name="CeilingLamp" type="PointLight2D" parent="." unique_id=836116552]
+position = Vector2(693, 0)
+scale = Vector2(1.585, 1.585)
+color = Color(1, 0.888105, 0.5375, 1)
+energy = 0.67
+range_item_cull_mask = 59
+shadow_enabled = true
+shadow_color = Color(0.14, 0.10565334, 0.0756, 1)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_ite3u")
+offset = Vector2(0, 1500)
+texture_scale = 50.0
+
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_2jlrf")]
-position = Vector2(529, 1047)
+position = Vector2(1177, 990)
 
-[node name="Door" parent="." unique_id=562266125 instance=ExtResource("4_eqlnk")]
-position = Vector2(1200, 846)
+[node name="AnimatedSprite2D" parent="Player" index="0" unique_id=328214582]
+animation = &"walk_right_pajamas"
 
-[node name="InteractableDoor" parent="Door" index="1" unique_id=730381601]
-from_room = "Office"
-to_room = "Hallway"
-is_interactable = true
-hud_interaction_text = "[F] Enter Hallway"
+[node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
+limit_left = -672
+limit_right = 2730
 
-[editable path="Door"]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=571124967]
+color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[node name="Foreground" type="Parallax2D" parent="." unique_id=55165735]
+scroll_scale = Vector2(1.05, 1.05)
+
+[node name="OfficeChair" type="Sprite2D" parent="Foreground" unique_id=78395310]
+light_mask = 2
+position = Vector2(275, 847)
+texture = ExtResource("10_lsk72")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Foreground/OfficeChair" unique_id=1277102545]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1298550748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1227314744]
+position = Vector2(-633, 569.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1641766755]
+position = Vector2(2696, 569.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[editable path="Background/Office"]
+[editable path="Player"]
