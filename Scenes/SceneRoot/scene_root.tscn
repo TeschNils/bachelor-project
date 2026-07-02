@@ -9,6 +9,15 @@
 [ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
 [ext_resource type="Script" uid="uid://lsgadml4nlh5" path="res://Controller/crt_shader_controller.gd" id="8_5keml"]
 [ext_resource type="Shader" uid="uid://b7ywwkdwjh8a1" path="res://server_room.gdshader" id="8_hjttc"]
+[ext_resource type="Script" uid="uid://cwajj4tepbh2p" path="res://touch_controls.gd" id="10_w7jjp"]
+[ext_resource type="Texture2D" uid="uid://vta5ctge8nqo" path="res://Assets/UI/Keys/JoystickTip/Joystick_Tip.png" id="11_5eyho"]
+[ext_resource type="Texture2D" uid="uid://dgjvdslac10j5" path="res://Assets/UI/Keys/JoystickTip/Joystick_Tip_Pressed.png" id="12_7rw2f"]
+[ext_resource type="Texture2D" uid="uid://bvp11jqd68vec" path="res://Assets/UI/Keys/F/F_Key_Mobile.png" id="13_ulmbs"]
+[ext_resource type="Texture2D" uid="uid://bwuceg4ngr2fc" path="res://Assets/UI/Keys/F/F_Key_Pressed_Mobile.png" id="14_7hdbo"]
+[ext_resource type="Texture2D" uid="uid://bi3kuh4j32ha1" path="res://Assets/UI/Keys/Q/Q_Key_Mobile.png" id="15_syhty"]
+[ext_resource type="Texture2D" uid="uid://n6025h34on2g" path="res://Assets/UI/Keys/Q/Q_Key_Pressed_Mobile.png" id="16_52g3h"]
+[ext_resource type="Texture2D" uid="uid://cy7kd15fbgob6" path="res://Assets/UI/Keys/E/E_Key_Mobile.png" id="17_3fdat"]
+[ext_resource type="Texture2D" uid="uid://dhneam26o24ih" path="res://Assets/UI/Keys/E/E_Key_Pressed_Mobile.png" id="18_toyjw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5keml"]
 shader = ExtResource("8_hjttc")
@@ -28,6 +37,12 @@ shader_parameter/enable_smearing = true
 shader_parameter/smearing_strength = 0.30000000447036
 shader_parameter/enable_wiggle = true
 shader_parameter/wiggle = 0.03999999910594
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4vwu6"]
+texture = ExtResource("11_5eyho")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lf4es"]
+texture = ExtResource("12_7rw2f")
 
 [node name="SceneRoot" type="Node2D" unique_id=838344243]
 script = ExtResource("1_4ttrt")
@@ -66,3 +81,85 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="CurrentScene" type="Node2D" parent="." unique_id=274175071]
+
+[node name="TouchControls" type="CanvasLayer" parent="." unique_id=1045232090]
+script = ExtResource("10_w7jjp")
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="TouchControls" unique_id=1940542789]
+offset_left = 143.0
+offset_top = 684.0
+offset_right = 388.0
+offset_bottom = 934.305
+theme_override_styles/normal_tip = SubResource("StyleBoxTexture_4vwu6")
+theme_override_styles/pressed_tip = SubResource("StyleBoxTexture_lf4es")
+joystick_size = 175.0
+tip_size = 121.0
+deadzone_ratio = 0.44
+clampzone_ratio = 0.35
+action_left = &"left"
+action_right = &"right"
+
+[node name="MarginContainer" type="MarginContainer" parent="TouchControls" unique_id=249155922]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -341.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TouchControls/MarginContainer" unique_id=1141254686]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 53
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TouchControls/MarginContainer/VBoxContainer" unique_id=597711519]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 64
+alignment = 2
+
+[node name="F_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1277500743]
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("13_ulmbs")
+texture_pressed = ExtResource("14_7hdbo")
+texture_hover = ExtResource("14_7hdbo")
+stretch_mode = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TouchControls/MarginContainer/VBoxContainer" unique_id=1786086739]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 64
+alignment = 2
+
+[node name="Q_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2133378658]
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("15_syhty")
+texture_pressed = ExtResource("16_52g3h")
+texture_hover = ExtResource("16_52g3h")
+stretch_mode = 4
+
+[node name="E_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1131294419]
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("17_3fdat")
+texture_pressed = ExtResource("18_toyjw")
+texture_hover = ExtResource("18_toyjw")
+stretch_mode = 4
+
+[connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/F_Key" to="TouchControls" method="_on_f_key_pressed"]
+[connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/Q_Key" to="TouchControls" method="_on_q_key_pressed"]
+[connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/E_Key" to="TouchControls" method="_on_e_key_pressed"]

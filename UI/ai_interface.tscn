@@ -178,6 +178,7 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonText/MarginContainer/VBoxContainer" unique_id=566703833]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("3_rw1yp")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 text = "Generate Text"
@@ -224,6 +225,7 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonImage/MarginContainer/VBoxContainer" unique_id=1526722967]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("3_rw1yp")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 text = "Generate Image"
@@ -270,6 +272,7 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/HBoxContainer/ButtonVideo/MarginContainer/VBoxContainer" unique_id=1015448057]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("3_rw1yp")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 text = "Generate Video"
@@ -311,7 +314,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="ReadInstructionButton" type="TextureButton" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1310626562]
-custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
