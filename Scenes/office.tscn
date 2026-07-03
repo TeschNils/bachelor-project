@@ -68,10 +68,9 @@ offset = Vector2(512, 540)
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1344730334]
 scroll_scale = Vector2(0.9, 0.9)
-scroll_offset = Vector2(371, 0)
 
 [node name="Office" parent="Background" unique_id=562266125 instance=ExtResource("4_eqlnk")]
-position = Vector2(737, 846)
+position = Vector2(1116, 846)
 
 [node name="InteractableDoor" parent="Background/Office" index="1" unique_id=730381601]
 from_room = "Office"
@@ -80,19 +79,19 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Hallway"
 
 [node name="OfficeBookshelf" type="Sprite2D" parent="Background" unique_id=2124220665]
-position = Vector2(-522, 654)
+position = Vector2(-143, 654)
 texture = ExtResource("9_kn5q7")
 
 [node name="VaseSmall00" type="Sprite2D" parent="Background" unique_id=963531131]
-position = Vector2(-459, 374)
+position = Vector2(-80, 374)
 texture = ExtResource("12_uc7l7")
 
 [node name="VaseSmall01" type="Sprite2D" parent="Background" unique_id=616735151]
-position = Vector2(-594, 392)
+position = Vector2(-215, 392)
 texture = ExtResource("13_oqaoe")
 
 [node name="GlobeBoard" type="Sprite2D" parent="Background" unique_id=2117700216]
-position = Vector2(6.999939, 208.00002)
+position = Vector2(385.9999, 208.00002)
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("8_oaeid")
 
@@ -114,17 +113,17 @@ texture = ExtResource("7_ari0y")
 texture_scale = 1.86
 
 [node name="Bookboard00" type="Sprite2D" parent="Background" unique_id=1635227837]
-position = Vector2(1269, 537)
+position = Vector2(1648, 537)
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("6_v47wj")
 
 [node name="Bookboard01" type="Sprite2D" parent="Background" unique_id=541560683]
-position = Vector2(1272, 207.00002)
+position = Vector2(1651, 207.00002)
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("7_s31ab")
 
 [node name="Bookboard02" type="Sprite2D" parent="Background" unique_id=705841193]
-position = Vector2(1646, 417)
+position = Vector2(2025, 417)
 texture = ExtResource("10_uc7l7")
 
 [node name="MidBackground" type="Parallax2D" parent="." unique_id=2016878085]
