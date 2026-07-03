@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5rcch")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -23,6 +23,7 @@ animations = [{
 size = Vector2(216, 1092)
 
 [node name="ToastToasted" type="Node2D" unique_id=1911039205 node_paths=PackedStringArray("interactable")]
+scale = Vector2(0.82, 0.82)
 script = ExtResource("1_sv2bw")
 interactable = NodePath("PickUpObject")
 
@@ -30,7 +31,7 @@ interactable = NodePath("PickUpObject")
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
-[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
+[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003 groups=["Pickup"]]
 script = ExtResource("3_3c3sp")
 object_name = "Toasted Toast"
 is_interactable = true

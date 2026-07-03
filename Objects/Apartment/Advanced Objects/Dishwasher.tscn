@@ -103,6 +103,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
 size = Vector2(304.5, 989)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(530, -76, 531, -42, -515, -44, -517, -80)
+
 [node name="Dishwasher" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_exyf4")
 interactable = NodePath("InteractableDishwasher")
@@ -114,11 +117,12 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"5"
 
-[node name="InteractableDishwasher" type="Area2D" parent="." unique_id=157445824 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+[node name="InteractableDishwasher" type="Area2D" parent="." unique_id=157445824 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
 script = ExtResource("7_exyf4")
 required_pickup = "DishesDirty"
 remove_pickup_on_interaction = true
@@ -160,6 +164,10 @@ offset_left = -466.00003
 offset_top = -240.0
 offset_right = -326.80002
 offset_bottom = -153.0
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=537032290]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 3
 
 [connection signal="body_entered" from="InteractableDishwasher" to="InteractableDishwasher" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableDishwasher" to="InteractableDishwasher" method="_on_body_exited"]

@@ -1,95 +1,321 @@
 [gd_scene format=3 uid="uid://b14ndcpt8vd0v"]
 
 [ext_resource type="Texture2D" uid="uid://yhkht7qairms" path="res://Assets/Objects/Kitchen/Extractor_Hood.png" id="1_kr0tx"]
+[ext_resource type="Texture2D" uid="uid://cflqambaes6se" path="res://Assets/Objects/Kitchen/Kitchen_Wallpaper.png" id="1_lkloo"]
+[ext_resource type="Texture2D" uid="uid://dsaah4lrkgfkb" path="res://Assets/Objects/Kitchen/Kitchen_Wallpaper_Tiles.png" id="2_5ukof"]
 [ext_resource type="Texture2D" uid="uid://bfwcpy8c78ufh" path="res://Assets/Objects/Kitchen/Kitchen_Table.png" id="4_t5hpn"]
-[ext_resource type="Texture2D" uid="uid://dqlwrqjl5xruu" path="res://Assets/Objects/Kitchen/Kitchen_Wall_Cabinet.png" id="5_lkloo"]
+[ext_resource type="Texture2D" uid="uid://dkjtw65v2jaes" path="res://Assets/Objects/Kitchen/Kitchen_Shelf.png" id="5_ykbxl"]
+[ext_resource type="Texture2D" uid="uid://danvib0wmrd8k" path="res://Assets/Objects/Kitchen/Pot_Shelf.png" id="6_32235"]
 [ext_resource type="Texture2D" uid="uid://deqrs4ike3nfy" path="res://Assets/Objects/Kitchen/Refrigerator.png" id="6_ykbxl"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="8_2cl3g"]
 [ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="8_4clir"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="8_5ukof"]
 [ext_resource type="Texture2D" uid="uid://byq28ggffn5o0" path="res://Assets/Objects/Living Room/Cactus.png" id="9_iw6an"]
+[ext_resource type="Texture2D" uid="uid://nlkomhi3v8f8" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp00.png" id="10_32235"]
 [ext_resource type="PackedScene" uid="uid://dlxxbsms7duxo" path="res://Objects/Apartment/Advanced Objects/Dishwasher.tscn" id="10_t5hpn"]
 [ext_resource type="PackedScene" uid="uid://gunlednxpoit" path="res://Objects/Apartment/Advanced Objects/Toaster.tscn" id="11_4clir"]
 [ext_resource type="PackedScene" uid="uid://cyu5rx13t6n24" path="res://Objects/Apartment/PickUps/DishesDirty.tscn" id="12_lkloo"]
 [ext_resource type="PackedScene" uid="uid://cy8k23xfgyebm" path="res://Objects/Apartment/PickUps/Toast.tscn" id="12_t5hpn"]
+[ext_resource type="Texture2D" uid="uid://bgb0xoqiism88" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture00.png" id="14_2l700"]
+[ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_5ukof"]
+
+[sub_resource type="Gradient" id="Gradient_32235"]
+offsets = PackedFloat32Array(0, 0.0011820331, 0.21867612, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.13437498, 0.13437498, 0.13437498, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5ukof"]
+gradient = SubResource("Gradient_32235")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_iw6an"]
+offsets = PackedFloat32Array(0, 0.0011820331, 0.21867612, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.13437498, 0.13437498, 0.13437498, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2l700"]
+gradient = SubResource("Gradient_iw6an")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_r0dk1"]
+offsets = PackedFloat32Array(0, 0.0011820331, 0.38652483, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.09687501, 0.09687501, 0.09687501, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i6vcq"]
+gradient = SubResource("Gradient_r0dk1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_r0dk1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bgcuo"]
+gradient = SubResource("Gradient_r0dk1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ukudm"]
+offsets = PackedFloat32Array(0.5491803, 0.912178, 0.95433253)
+colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2cl3g"]
+gradient = SubResource("Gradient_ukudm")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_44fth"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m1yx5"]
+gradient = SubResource("Gradient_44fth")
+
+[sub_resource type="Gradient" id="Gradient_g5pop"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hc3lq"]
+gradient = SubResource("Gradient_g5pop")
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1i8y3"]
+gradient = SubResource("Gradient_g5pop")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_hqj0s"]
+polygon = PackedVector2Array(-844.8988, 444.37274, -826.611, 446.72968, -826, 453, -845.4075, 454.25916)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(176, 1105)
 
 [node name="Kitchen" type="Node2D" unique_id=856899690]
 
-[node name="ExtractorHood" type="Sprite2D" parent="." unique_id=1978629980]
-position = Vector2(1412, 202.00002)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("1_kr0tx")
+[node name="Repeating Background" type="Parallax2D" parent="." unique_id=935523282]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
 
-[node name="KitchenTable" type="Sprite2D" parent="." unique_id=16032099]
-position = Vector2(2905, 722)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("4_t5hpn")
+[node name="KitchenWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=1809005594]
+texture = ExtResource("1_lkloo")
+offset = Vector2(512, 540)
 
-[node name="KitchenWallCabinet" type="Sprite2D" parent="." unique_id=1176787248]
-position = Vector2(952.00006, 216)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5_lkloo")
-region_enabled = true
-region_rect = Rect2(0, 0, 405.6, 303.99997)
+[node name="Background" type="Parallax2D" parent="." unique_id=1445259705]
+scroll_scale = Vector2(0.9, 0.9)
 
-[node name="KitchenWallCabinet2" type="Sprite2D" parent="." unique_id=1281335657]
-position = Vector2(1745.0001, 231.00002)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5_lkloo")
-region_enabled = true
-region_rect = Rect2(536.7999, 0, 231.20007, 304)
+[node name="KitchenWallpaperTiles" type="Sprite2D" parent="Background" unique_id=1052833927]
+position = Vector2(805, 540)
+texture = ExtResource("2_5ukof")
 
-[node name="Refrigerator" type="Sprite2D" parent="." unique_id=1323717330]
-position = Vector2(2124, 668)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("6_ykbxl")
+[node name="Kitchen" parent="Background" unique_id=562266125 instance=ExtResource("8_4clir")]
+position = Vector2(2085, 846)
 
-[node name="Door" parent="." unique_id=562266125 instance=ExtResource("8_4clir")]
-position = Vector2(124, 1033)
-scale = Vector2(1.5, 1.5)
-
-[node name="InteractableDoor" parent="Door" index="1" unique_id=730381601]
+[node name="InteractableDoor" parent="Background/Kitchen" index="1" unique_id=730381601]
 from_room = "Kitchen"
 to_room = "Hallway"
 is_interactable = true
+hud_interaction_text = "[F] Enter Hallway"
+
+[node name="KitchenShelf" type="Sprite2D" parent="Background" unique_id=2068321570]
+position = Vector2(569, 172)
+texture = ExtResource("5_ykbxl")
+
+[node name="Objects" type="Parallax2D" parent="." unique_id=931617601]
+scroll_scale = Vector2(0.92, 0.92)
+
+[node name="Toast" parent="Objects" unique_id=1911039205 instance=ExtResource("12_t5hpn")]
+position = Vector2(2823, 596)
+scale = Vector2(0.82, 0.82)
+
+[node name="DishesDirty" parent="Objects" unique_id=348170608 instance=ExtResource("12_lkloo")]
+position = Vector2(700, 509)
+
+[node name="Toaster" parent="Objects" unique_id=1275732488 instance=ExtResource("11_4clir")]
+position = Vector2(1222, 444)
+scale = Vector2(0.82, 0.82)
+
+[node name="Sprite2D" parent="Objects/Toaster" index="1" unique_id=263713182]
+light_mask = 2
+
+[node name="OperationalCostsLabel" parent="Objects/Toaster" index="5" unique_id=2107821977]
+visible = false
+
+[node name="PopUp" parent="Objects/Toaster" index="6" unique_id=1171018397]
+visible = false
+
+[node name="MidBackground" type="Parallax2D" parent="." unique_id=1846567097]
+scroll_scale = Vector2(0.93, 0.93)
+scroll_offset = Vector2(-598, -123)
+
+[node name="KitchentableLamp00" type="Sprite2D" parent="MidBackground" unique_id=488122817]
+position = Vector2(3441, 324)
+texture = ExtResource("10_32235")
+
+[node name="PointLight2D" type="PointLight2D" parent="MidBackground/KitchentableLamp00" unique_id=588410236]
+position = Vector2(-79, 117)
+scale = Vector2(6.4375, 6.4375)
+color = Color(1, 0.8222656, 0.6875, 1)
+texture = SubResource("GradientTexture2D_5ukof")
+
+[node name="PointLight2D2" type="PointLight2D" parent="MidBackground/KitchentableLamp00" unique_id=263671643]
+position = Vector2(102, 116)
+scale = Vector2(6.4375, 6.4375)
+color = Color(0.96875, 0.71170956, 0.22099607, 1)
+texture = SubResource("GradientTexture2D_2l700")
+
+[node name="Refrigerator" type="Sprite2D" parent="MidBackground" unique_id=1323717330]
+position = Vector2(2184, 725.00006)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("6_ykbxl")
+
+[node name="Dishwasher" parent="MidBackground" unique_id=884403816 instance=ExtResource("10_t5hpn")]
+position = Vector2(1399, 735)
+
+[node name="PopUp" parent="MidBackground/Dishwasher" index="5" unique_id=1171018397]
+visible = false
+
+[node name="OperationalCostsLabel" parent="MidBackground/Dishwasher" index="6" unique_id=2107821977]
+visible = false
+
+[node name="KitchenTable" type="Sprite2D" parent="MidBackground" unique_id=16032099]
+position = Vector2(3459, 789)
+scale = Vector2(1.265, 1.265)
+texture = ExtResource("4_t5hpn")
+
+[node name="Cactus" type="Sprite2D" parent="MidBackground" unique_id=243731054]
+position = Vector2(2177, 356.00003)
+scale = Vector2(0.745, 0.745)
+texture = ExtResource("9_iw6an")
+flip_h = true
+
+[node name="ExtractorHood" type="Sprite2D" parent="MidBackground" unique_id=192098171]
+position = Vector2(1585.9999, 290)
+scale = Vector2(1.23, 1.23)
+texture = ExtResource("1_kr0tx")
+
+[node name="LampCone" type="PointLight2D" parent="MidBackground/ExtractorHood" unique_id=901423564]
+position = Vector2(-3.2519372, 99.99999)
+scale = Vector2(2.3189716, 1.5295781)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 3
+texture = ExtResource("14_2l700")
+offset = Vector2(0, 238.615)
+texture_scale = 1.86
+
+[node name="PotShelf" type="Sprite2D" parent="MidBackground" unique_id=980657405]
+position = Vector2(685, 771)
+texture = ExtResource("6_32235")
+
+[node name="Lamps" type="Parallax2D" parent="." unique_id=1511516677]
+scroll_scale = Vector2(0.95, 0.95)
+
+[node name="KitchentableLamp01" type="Sprite2D" parent="Lamps" unique_id=730995563]
+position = Vector2(2874, 201)
+texture = ExtResource("15_5ukof")
+
+[node name="PointLight2D" type="PointLight2D" parent="Lamps/KitchentableLamp01" unique_id=868276412]
+position = Vector2(-178, 132)
+scale = Vector2(6.4375, 6.4375)
+color = Color(1, 0.8222656, 0.6875, 1)
+texture = SubResource("GradientTexture2D_i6vcq")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lamps/KitchentableLamp01" unique_id=1234402696]
+position = Vector2(2, 136)
+scale = Vector2(6.4375, 6.4375)
+color = Color(1, 0.768125, 0.65, 1)
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lamps/KitchentableLamp01" unique_id=1335804169]
+position = Vector2(195, 143)
+scale = Vector2(6.4375, 6.4375)
+color = Color(1, 0.93960786, 0.39607847, 1)
+energy = 0.96
+texture = SubResource("GradientTexture2D_bgcuo")
 
 [node name="PlayerController" type="Node" parent="." unique_id=332197841 node_paths=PackedStringArray("player")]
 script = ExtResource("8_2cl3g")
 player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
-[node name="Cactus" type="Sprite2D" parent="." unique_id=243731054]
-position = Vector2(2180, 195)
-scale = Vector2(1.145, 1.145)
-texture = ExtResource("9_iw6an")
-
-[node name="Toaster" parent="." unique_id=1275732488 instance=ExtResource("11_4clir")]
-position = Vector2(1695, 536)
-
-[node name="OperationalCostsLabel" parent="Toaster" index="5" unique_id=2107821977]
-visible = false
-
-[node name="PopUp" parent="Toaster" index="6" unique_id=1171018397]
-visible = false
-
-[node name="Toast" parent="." unique_id=1911039205 instance=ExtResource("12_t5hpn")]
-position = Vector2(2809, 629)
-
-[node name="Dishwasher" parent="." unique_id=884403816 instance=ExtResource("10_t5hpn")]
-position = Vector2(1245, 717)
-
-[node name="PopUp" parent="Dishwasher" index="5" unique_id=1171018397]
-visible = false
-
-[node name="OperationalCostsLabel" parent="Dishwasher" index="6" unique_id=2107821977]
-visible = false
-
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("8_5ukof")]
-position = Vector2(516, 1021)
+position = Vector2(2085, 990)
 
-[node name="DishesDirty" parent="." unique_id=348170608 instance=ExtResource("12_lkloo")]
-position = Vector2(1147, 612)
+[node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
+limit_left = -390
+limit_right = 3504
 
-[editable path="Door"]
-[editable path="Toaster"]
-[editable path="Dishwasher"]
+[node name="CeilingLamp" type="PointLight2D" parent="." unique_id=362308282]
+position = Vector2(1173, -152)
+scale = Vector2(1.585, 1.585)
+color = Color(1, 0.888105, 0.5375, 1)
+energy = 0.67
+range_item_cull_mask = 59
+shadow_enabled = true
+shadow_color = Color(0.14, 0.10565334, 0.0756, 1)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_2cl3g")
+offset = Vector2(0, 1500)
+texture_scale = 50.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=33251667]
+color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[node name="SunLight" type="PointLight2D" parent="." unique_id=341411184]
+position = Vector2(-654.00006, 352.00003)
+rotation = 0.7659456
+scale = Vector2(16.675928, 7.6869626)
+energy = 0.67
+range_item_cull_mask = 19
+shadow_enabled = true
+shadow_item_cull_mask = 67
+texture = SubResource("GradientTexture2D_m1yx5")
+offset = Vector2(32.49, 0)
+
+[node name="PointLight2D" type="PointLight2D" parent="SunLight" unique_id=2090100642]
+position = Vector2(0, -0.6616835)
+scale = Vector2(1, 0.88889354)
+energy = 0.77
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_item_cull_mask = 67
+texture = SubResource("GradientTexture2D_hc3lq")
+offset = Vector2(32.4, 0)
+
+[node name="PointLight2D2" type="PointLight2D" parent="SunLight" unique_id=461793576]
+position = Vector2(0, -0.6202804)
+scale = Vector2(1, 0.84602654)
+energy = 0.4
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_item_cull_mask = 67
+texture = SubResource("GradientTexture2D_1i8y3")
+offset = Vector2(32.4, 0)
+
+[node name="WindowFrameShadow" type="LightOccluder2D" parent="SunLight" unique_id=1654737897]
+position = Vector2(60.950874, -62.199234)
+rotation = -0.06922443
+scale = Vector2(0.06007997, 0.13003811)
+skew = 0.054492712
+occluder = SubResource("OccluderPolygon2D_hqj0s")
+occluder_light_mask = 64
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=801764870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1707373853]
+position = Vector2(3464, 536.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=571365680]
+position = Vector2(-354, 536.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[editable path="Background/Kitchen"]
+[editable path="Objects/Toaster"]
+[editable path="MidBackground/Dishwasher"]
+[editable path="Player"]

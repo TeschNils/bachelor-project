@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r102s")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -27,10 +27,11 @@ script = ExtResource("1_va4mc")
 interactable = NodePath("PickUpObject")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
+light_mask = 2
 sprite_frames = SubResource("SpriteFrames_sildg")
 offset = Vector2(0, -105.865)
 
-[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003]
+[node name="PickUpObject" type="Area2D" parent="." unique_id=522200003 groups=["Pickup"]]
 script = ExtResource("3_7fw6y")
 object_name = "Dirty Dishes"
 is_interactable = true

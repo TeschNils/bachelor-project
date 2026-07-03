@@ -38,7 +38,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_elyiw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -46,7 +46,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y6uxc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }, {
@@ -54,7 +54,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2o24t")
 }],
-"loop": true,
+"loop": 1,
 "name": &"2",
 "speed": 5.0
 }, {
@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qw6hg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"2.1",
 "speed": 5.0
 }, {
@@ -70,7 +70,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gxp0k")
 }],
-"loop": true,
+"loop": 1,
 "name": &"3",
 "speed": 5.0
 }]
@@ -92,7 +92,7 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"2.1"
 
-[node name="InteractableToaster" type="Area2D" parent="." unique_id=704569391 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+[node name="InteractableToaster" type="Area2D" parent="." unique_id=704569391 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
 script = ExtResource("7_gxp0k")
 required_pickup = "Toast"
 remove_pickup_on_interaction = true
