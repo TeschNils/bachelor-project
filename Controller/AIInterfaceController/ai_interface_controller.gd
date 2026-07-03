@@ -18,9 +18,9 @@ class_name AIInterfaceController extends Node
 var tasklist_with_prompts: Dictionary[String, String] = {}
 var instruction_images: Dictionary = {
 	"Shower": {
-		"text": preload("res://Assets/UI/Icons/instructions_text.svg"),
-		"image": preload("res://Assets/UI/Icons/instructions_image.svg"),
-		"video": preload("res://Assets/UI/Icons/instructions_video.svg")
+		"text": preload("res://Assets/UI/Icons/Preview_Text.png"),
+		"image": preload("res://Assets/UI/Icons/Preview_Image.png"),
+		"video": preload("res://Assets/UI/Icons/Preview_Video.png")
 	}
 }
 var current_task: int = 0
