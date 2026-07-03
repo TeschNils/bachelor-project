@@ -60,29 +60,29 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_ukudm"]
+[sub_resource type="Gradient" id="Gradient_cyjoc"]
 offsets = PackedFloat32Array(0.5491803, 0.912178, 0.95433253)
 colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_sdyff"]
-gradient = SubResource("Gradient_ukudm")
+gradient = SubResource("Gradient_cyjoc")
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_44fth"]
+[sub_resource type="Gradient" id="Gradient_j1367"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_yf5fn"]
-gradient = SubResource("Gradient_44fth")
+gradient = SubResource("Gradient_j1367")
 
-[sub_resource type="Gradient" id="Gradient_g5pop"]
+[sub_resource type="Gradient" id="Gradient_r4c1v"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_57qmd"]
-gradient = SubResource("Gradient_g5pop")
+gradient = SubResource("Gradient_r4c1v")
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_cyjoc"]
-gradient = SubResource("Gradient_g5pop")
+gradient = SubResource("Gradient_r4c1v")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
 polygon = PackedVector2Array(-844.8988, 444.37274, -826.611, 446.72968, -826, 453, -845.4075, 454.25916)
