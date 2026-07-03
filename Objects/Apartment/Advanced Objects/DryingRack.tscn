@@ -20,7 +20,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p3xjg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -28,7 +28,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fxkaa")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }]
@@ -51,12 +51,11 @@ sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"0"
 offset = Vector2(0, -195.24)
 
-[node name="InteractableDryingRack" type="Area2D" parent="." unique_id=869684758 node_paths=PackedStringArray("animation_controller", "popup_controller")]
+[node name="InteractableDryingRack" type="Area2D" parent="." unique_id=869684758 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("7_jm3tg")
 required_pickup = "WetLaundry"
 remove_pickup_on_interaction = true
 animation_controller = NodePath("../AnimationController")
-popup_controller = NodePath("")
 object_name = "Drying Rack"
 is_interactable = true
 metadata/_custom_type_script = "uid://oduev385e4ia"

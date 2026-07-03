@@ -55,7 +55,7 @@ sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"1"
 offset = Vector2(0, -195.24)
 
-[node name="InteractablePlant" type="Area2D" parent="." unique_id=852102647 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+[node name="InteractablePlant" type="Area2D" parent="." unique_id=852102647 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
 script = ExtResource("5_isi0l")
 required_pickup = "WateringCan"
 remove_pickup_on_interaction = true
