@@ -19,6 +19,9 @@ func stop_movement():
 	velocity = Vector2.ZERO
 	_play_animation("idle")
 
+func get_current_direction():
+	return current_direction_name
+
 func _on_player_change_cloth_requested():
 	if self.get_parent().process_mode != PROCESS_MODE_DISABLED and self.get_parent().name == "Childsroom":
 		InteractionManager.freeze_player_requested.emit()

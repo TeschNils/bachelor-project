@@ -255,3 +255,9 @@ offset_bottom = -372.0
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1989012890]
 occluder = SubResource("OccluderPolygon2D_g4v7s")
+
+[node name="MarkerPutDownLeft" type="Marker2D" parent="." unique_id=102298884]
+position = Vector2(-210, 0)
+
+[node name="MarkerPutDownRight" type="Marker2D" parent="." unique_id=1123422494]
+position = Vector2(210, 0)
