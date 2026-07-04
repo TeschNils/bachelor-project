@@ -19,44 +19,44 @@
 [ext_resource type="Texture2D" uid="uid://bgb0xoqiism88" path="res://Assets/Objects/Serverroom/GradientTextures/ConeGradientTexture00.png" id="14_2l700"]
 [ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_5ukof"]
 
-[sub_resource type="Gradient" id="Gradient_32235"]
+[sub_resource type="Gradient" id="Gradient_2l700"]
 offsets = PackedFloat32Array(0, 0.0011820331, 0.21867612, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.13437498, 0.13437498, 0.13437498, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5ukof"]
-gradient = SubResource("Gradient_32235")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_iw6an"]
-offsets = PackedFloat32Array(0, 0.0011820331, 0.21867612, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.13437498, 0.13437498, 0.13437498, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2l700"]
-gradient = SubResource("Gradient_iw6an")
+gradient = SubResource("Gradient_2l700")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="Gradient" id="Gradient_r0dk1"]
+offsets = PackedFloat32Array(0, 0.0011820331, 0.21867612, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.13437498, 0.13437498, 0.13437498, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2l700"]
+gradient = SubResource("Gradient_r0dk1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_i6vcq"]
 offsets = PackedFloat32Array(0, 0.0011820331, 0.38652483, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.09687501, 0.09687501, 0.09687501, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_i6vcq"]
-gradient = SubResource("Gradient_r0dk1")
+gradient = SubResource("Gradient_i6vcq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
-gradient = SubResource("Gradient_r0dk1")
+gradient = SubResource("Gradient_i6vcq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bgcuo"]
-gradient = SubResource("Gradient_r0dk1")
+gradient = SubResource("Gradient_i6vcq")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
