@@ -1,56 +1,202 @@
 [gd_scene format=3 uid="uid://dkp62nl30xelo"]
 
-[ext_resource type="Texture2D" uid="uid://bwhbco382skls" path="res://Assets/Objects/Bathroom/Drying_Rack00.png" id="1_b357n"]
+[ext_resource type="Texture2D" uid="uid://bwb16scfynwc5" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper.png" id="1_21tks"]
 [ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
-[ext_resource type="Texture2D" uid="uid://cnffupkkecf7c" path="res://Assets/Objects/Bathroom/Sink_Cabinet.png" id="3_we2ai"]
+[ext_resource type="Texture2D" uid="uid://b6cdtqomjup6j" path="res://Assets/Objects/Bathroom/Towel_Radiator.png" id="2_etkwd"]
+[ext_resource type="Texture2D" uid="uid://doec4pq10jyiv" path="res://Assets/Objects/Bathroom/Mirror.png" id="3_0vil6"]
 [ext_resource type="Texture2D" uid="uid://drrt0foic4vsq" path="res://Assets/Objects/Bathroom/Sink.png" id="4_nr781"]
+[ext_resource type="Texture2D" uid="uid://dyorj88wjtu66" path="res://Assets/Objects/Bathroom/Soap_Shelf.png" id="5_kn6ml"]
 [ext_resource type="Texture2D" uid="uid://decao72hnr680" path="res://Assets/Objects/Bathroom/Toilet.png" id="5_lgcu1"]
-[ext_resource type="Texture2D" uid="uid://dislpprfseb6o" path="res://Assets/Objects/Bathroom/Toilet_Brush.png" id="6_hk7t8"]
+[ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="6_0vil6"]
+[ext_resource type="Texture2D" uid="uid://dtwh4ykuacdlm" path="res://Assets/Objects/Bathroom/Shower_Fittings.png" id="6_gdmik"]
 [ext_resource type="Texture2D" uid="uid://cuhf82pwsfxq6" path="res://Assets/Objects/Bathroom/Towel_Rail.png" id="7_eihew"]
-[ext_resource type="Texture2D" uid="uid://ctc5gvyunvh7a" path="res://Assets/Objects/Bathroom/Washingmachine00.png" id="8_etkwd"]
 [ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="9_0vil6"]
+[ext_resource type="PackedScene" uid="uid://bmx0nomxn831a" path="res://Objects/Apartment/PickUps/DryingRack.tscn" id="11_etkwd"]
+[ext_resource type="Texture2D" uid="uid://nlkomhi3v8f8" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp00.png" id="11_rq8e3"]
+[ext_resource type="Texture2D" uid="uid://d2xj83e0np4d1" path="res://Assets/Objects/Bathroom/Bathroom_Plant.png" id="12_q8b0s"]
+[ext_resource type="Texture2D" uid="uid://cc0230bb21qd2" path="res://Assets/Objects/Bathroom/Bathroom_Plant01.png" id="13_id21g"]
+[ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_j27k3"]
+[ext_resource type="PackedScene" uid="uid://dydqdbf1iw8eq" path="res://Objects/Apartment/Advanced Objects/Washingmachine.tscn" id="16_fdsbg"]
+
+[sub_resource type="Gradient" id="Gradient_32235"]
+offsets = PackedFloat32Array(0, 0.0011820331, 0.7789598, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.16874999, 0.15767577, 0.15767577, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_352tm"]
+gradient = SubResource("Gradient_32235")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ukudm"]
+offsets = PackedFloat32Array(0.5491803, 0.912178, 0.95433253)
+colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_we2ai"]
+gradient = SubResource("Gradient_ukudm")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_r0dk1"]
+offsets = PackedFloat32Array(0, 0.043735225, 0.77186763, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.965721, 0.965721, 0.965721, 1, 0.20625001, 0.20625001, 0.20625001, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jqa36"]
+gradient = SubResource("Gradient_r0dk1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Bathroom" type="Node2D" unique_id=642529462]
 
-[node name="DryingRack01" type="Sprite2D" parent="." unique_id=1790606321]
-position = Vector2(2484, 706)
-scale = Vector2(1.7578125, 1.7578125)
-texture = ExtResource("1_b357n")
+[node name="Repeating Background" type="Parallax2D" parent="." unique_id=695902368]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1020, 0)
+repeat_times = 3
 
-[node name="Shower" type="Sprite2D" parent="." unique_id=1623255592]
-position = Vector2(-819, 626.99994)
-scale = Vector2(1.8144531, 1.8144531)
-texture = ExtResource("2_21tks")
+[node name="BathroomWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=1078674507]
+position = Vector2(480, 0)
+texture = ExtResource("1_21tks")
+offset = Vector2(512, 540)
 
-[node name="SinkCabinet" type="Sprite2D" parent="." unique_id=1870076764]
-position = Vector2(902.375, 798.06256)
-scale = Vector2(1.2905272, 1.1994631)
-texture = ExtResource("3_we2ai")
+[node name="Background" type="Parallax2D" parent="." unique_id=14790891]
+scroll_scale = Vector2(0.9, 0.9)
 
-[node name="Sink" type="Sprite2D" parent="." unique_id=759214106]
-position = Vector2(903.375, 492)
+[node name="Mirror" type="Sprite2D" parent="Background" unique_id=1175835599]
+light_mask = 2
+position = Vector2(1379.28, 295.00003)
+scale = Vector2(1.55, 1.55)
+texture = ExtResource("3_0vil6")
+
+[node name="TowelRail" type="Sprite2D" parent="Background" unique_id=1029755225]
+light_mask = 2
+position = Vector2(1772.28, 536)
+texture = ExtResource("7_eihew")
+
+[node name="ShowerFittings2" type="Sprite2D" parent="Background" unique_id=2099050791]
+light_mask = 2
+position = Vector2(140, 567)
+texture = ExtResource("6_gdmik")
+region_enabled = true
+region_rect = Rect2(0.7999878, 315.19998, 256, 197.6)
+
+[node name="TowelRadiator" type="Sprite2D" parent="Background" unique_id=1056186053]
+light_mask = 2
+position = Vector2(-443.99994, 372.99994)
+scale = Vector2(1.2349999, 1.2349999)
+texture = ExtResource("2_etkwd")
+
+[node name="Bathroom" parent="Background" unique_id=562266125 instance=ExtResource("6_0vil6")]
+position = Vector2(520, 846)
+
+[node name="InteractableDoor" parent="Background/Bathroom" index="1" unique_id=730381601]
+from_room = "Bathroom"
+to_room = "Hallway"
+
+[node name="BackMidground" type="Parallax2D" parent="." unique_id=1561452987]
+scale = Vector2(0.99999994, 0.99999994)
+scroll_scale = Vector2(0.92, 0.92)
+
+[node name="BathroomPlant" type="Sprite2D" parent="BackMidground" unique_id=643936128]
+light_mask = 16
+position = Vector2(889.28, 591.00006)
+scale = Vector2(1.385, 1.385)
+texture = ExtResource("12_q8b0s")
+
+[node name="Toilet" type="Sprite2D" parent="BackMidground" unique_id=2030305257]
+light_mask = 16
+position = Vector2(2058.28, 660)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_lgcu1")
+
+[node name="SoapShelf" type="Sprite2D" parent="BackMidground" unique_id=1282325791]
+light_mask = 2
+position = Vector2(-73, 565)
+texture = ExtResource("5_kn6ml")
+
+[node name="MidBackground" type="Parallax2D" parent="." unique_id=1359912894]
+scroll_scale = Vector2(0.93, 0.93)
+
+[node name="Sink" type="Sprite2D" parent="MidBackground" unique_id=759214106]
+light_mask = 16
+position = Vector2(1354.655, 622)
 scale = Vector2(1.241211, 1.241211)
 texture = ExtResource("4_nr781")
 
-[node name="Toilet" type="Sprite2D" parent="." unique_id=2030305257]
-position = Vector2(313, 672)
-scale = Vector2(1.6572264, 1.6572264)
-texture = ExtResource("5_lgcu1")
+[node name="Shower" type="Sprite2D" parent="MidBackground" unique_id=1623255592]
+light_mask = 16
+position = Vector2(-85.00009, 614.00006)
+scale = Vector2(1.565, 1.565)
+texture = ExtResource("2_21tks")
 
-[node name="ToiletBrush" type="Sprite2D" parent="." unique_id=1507659428]
-position = Vector2(-17.000004, 916.00006)
-scale = Vector2(1.2617188, 1.2617188)
-texture = ExtResource("6_hk7t8")
+[node name="DryingRack" parent="MidBackground" unique_id=1911039205 instance=ExtResource("11_etkwd")]
+position = Vector2(2775.28, 816)
 
-[node name="TowelRail" type="Sprite2D" parent="." unique_id=1029755225]
-position = Vector2(1348, 617)
-scale = Vector2(1.5175781, 1.5175781)
-texture = ExtResource("7_eihew")
+[node name="BathroomLamp00" type="Sprite2D" parent="MidBackground" unique_id=1058391215]
+position = Vector2(1129.28, 195)
+texture = ExtResource("11_rq8e3")
+region_enabled = true
+region_rect = Rect2(92.8, 0, 161.6, 512)
 
-[node name="Washingmachine00" type="Sprite2D" parent="." unique_id=1722153540]
-position = Vector2(1862.0001, 741)
-scale = Vector2(1.2949219, 1.2949219)
-texture = ExtResource("8_etkwd")
+[node name="PointLight2D" type="PointLight2D" parent="MidBackground/BathroomLamp00" unique_id=1131088172]
+position = Vector2(-5, 117)
+scale = Vector2(9.374999, 9.374999)
+color = Color(1, 0.8222656, 0.6875, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_item_cull_mask = 19
+texture = SubResource("GradientTexture2D_352tm")
+
+[node name="BathroomPlant01" type="Sprite2D" parent="MidBackground" unique_id=2119633958]
+light_mask = 16
+position = Vector2(2397.28, 443)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("13_id21g")
+
+[node name="ShowerFittings" type="Sprite2D" parent="MidBackground" unique_id=1066446313]
+light_mask = 2
+position = Vector2(-74, 195)
+texture = ExtResource("6_gdmik")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 217.59996)
+
+[node name="Washingmachine" parent="MidBackground" unique_id=1275732488 instance=ExtResource("16_fdsbg")]
+position = Vector2(2396.28, 736)
+
+[node name="CeilingLamp" type="PointLight2D" parent="." unique_id=1761372042]
+position = Vector2(1223, -157)
+scale = Vector2(1.585, 1.585)
+color = Color(1, 0.888105, 0.5375, 1)
+energy = 0.67
+range_item_cull_mask = 59
+shadow_enabled = true
+shadow_color = Color(0.14, 0.10565334, 0.0756, 1)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_we2ai")
+offset = Vector2(0, 1500)
+texture_scale = 50.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=723225880]
+color = Color(0.74375, 0.72156423, 0.64613277, 1)
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("9_0vil6")]
-position = Vector2(1434, 1037)
+position = Vector2(869, 990)
+
+[node name="BathroomLamp01" type="Sprite2D" parent="." unique_id=391852274]
+position = Vector2(2385.28, 85)
+texture = ExtResource("15_j27k3")
+region_enabled = true
+region_rect = Rect2(0, 0, 154.40001, 512)
+
+[node name="PointLight2D" type="PointLight2D" parent="BathroomLamp01" unique_id=1896791034]
+position = Vector2(-2.999999, 141)
+scale = Vector2(9.687499, 9.687499)
+color = Color(1, 0.8222656, 0.6875, 1)
+energy = 0.55
+range_item_cull_mask = 19
+shadow_enabled = true
+shadow_item_cull_mask = 19
+texture = SubResource("GradientTexture2D_jqa36")
+
+[editable path="Background/Bathroom"]

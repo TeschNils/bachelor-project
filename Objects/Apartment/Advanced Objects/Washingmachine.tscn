@@ -127,6 +127,7 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"6"
 
@@ -169,9 +170,9 @@ scale = Vector2(1.645, 1.645)
 
 [node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("13_t2nsc")]
 offset_left = 226.0
-offset_top = -205.0
+offset_top = -431.0
 offset_right = 525.0
-offset_bottom = 137.0
+offset_bottom = -89.0
 scale = Vector2(1.645, 1.645)
 
 [connection signal="body_entered" from="InteractableWashingmachine" to="InteractableWashingmachine" method="_on_body_entered"]
