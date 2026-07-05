@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qa4b3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -22,8 +22,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o2u41"]
 size = Vector2(534, 515.5)
 
-[node name="Door" type="Node2D" unique_id=562266125]
+[node name="Door" type="Node2D" unique_id=562266125 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_tk05h")
+interactable = NodePath("InteractableDoor")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558181198]
 sprite_frames = SubResource("SpriteFrames_tin2x")

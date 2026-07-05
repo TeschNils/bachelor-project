@@ -18,9 +18,9 @@ class_name AIInterfaceController extends Node
 var tasklist_with_prompts: Dictionary[String, String] = {}
 var instruction_images: Dictionary = {
 	"Shower": {
-		"text": preload("res://Assets/UI/Icons/instructions_text.svg"),
-		"image": preload("res://Assets/UI/Icons/instructions_image.svg"),
-		"video": preload("res://Assets/UI/Icons/instructions_video.svg")
+		"text": preload("res://Assets/UI/Icons/Preview_Text.png"),
+		"image": preload("res://Assets/UI/Icons/Preview_Image.png"),
+		"video": preload("res://Assets/UI/Icons/Preview_Video.png")
 	}
 }
 var current_task: int = 0
@@ -111,6 +111,7 @@ func _on_gi_button_pressed():
 	InteractionManager.generated_instruction_costs_requested.emit(AIManager.get_task_key(), AIManager.get_format())
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
 	AIManager.reset_current_server_modules.emit()
+	InteractionManager.disable_crt_shader.emit()
 
 func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():

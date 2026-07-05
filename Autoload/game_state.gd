@@ -1,6 +1,6 @@
 extends Node
 
-enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM}
+enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM, HALLWAY}
 var current_scene = 0
 var is_player_talking: bool = false
 
@@ -19,6 +19,7 @@ func _ready() -> void:
 	#_run_game(Apartment.TUTORIAL)
 	#_run_game(Apartment.SERVERROOM)
 	#_run_game(Apartment.MAIN)
+	_run_game(Apartment.HALLWAY)
 
 func _run_game(scene: int = 0):
 	current_scene = scene
@@ -27,6 +28,8 @@ func _run_game(scene: int = 0):
 			_apartment_alarm_clock()
 		Apartment.TUTORIAL:
 			_apartment_tutorial()
+		Apartment.HALLWAY:
+			_hallway()
 		Apartment.MAIN:
 			_main()
 		Apartment.SERVERROOM:
@@ -127,3 +130,7 @@ func _serverroom():
 func _main():
 	SceneManager.instantiate_scene_requested.emit("Apartment")
 	SceneManager.swap_scene_requested.emit("Childsroom", "Office")
+
+func _hallway():
+	SceneManager.instantiate_scene_requested.emit("Apartment")
+	SceneManager.swap_scene_requested.emit("Childsroom", "Hallway")

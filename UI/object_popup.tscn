@@ -4,19 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://b05f4ql13jq7j" path="res://Assets/UI/Panels/AIInterface_Image_Background.png" id="1_pshdr"]
 [ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="2_gqclk"]
 [ext_resource type="Theme" uid="uid://c1n7wcglblb6i" path="res://Themes/Rubik Regular/p_rubik_regular.theme" id="3_wtkhs"]
-[ext_resource type="Texture2D" uid="uid://f0pjovusi2oy" path="res://Assets/UI/Lighting 2nd Outline 64px.png" id="4_kx48h"]
-[ext_resource type="Texture2D" uid="uid://bht13j6gncuh6" path="res://Assets/UI/Blue Potion 1st Outline 64px.png" id="5_5wcp5"]
 [ext_resource type="Theme" uid="uid://cqja1w1frovto" path="res://Themes/Rubik Regular/h6_rubik_regular.theme" id="5_gqclk"]
 [ext_resource type="Theme" uid="uid://gp0hpu52g3ee" path="res://Themes/Mono/p_rubik_mono.theme" id="6_svuna"]
 [ext_resource type="Texture2D" uid="uid://cnqsbsjmvgpw7" path="res://Assets/UI/Panels/Popup_Costs_AI.png" id="6_ufy0p"]
 [ext_resource type="Texture2D" uid="uid://cs6iocaxcqqgm" path="res://Assets/UI/Panels/Popup_Costs.png" id="10_svuna"]
+[ext_resource type="Texture2D" uid="uid://dgp8r1xokqxat" path="res://Assets/UI/Icons/Bolt.png" id="11_8nefl"]
+[ext_resource type="Texture2D" uid="uid://yhxu6uqc2w4n" path="res://Assets/UI/Icons/Waterdrop.png" id="12_sh2ys"]
 
 [sub_resource type="Theme" id="Theme_bu38d"]
 default_font = ExtResource("1_3d0l1")
 default_font_size = 29
 
 [node name="PopUp" type="TextureRect" unique_id=1171018397]
-z_index = 1
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(294, 200)
 offset_right = 294.0
 offset_bottom = 200.0
@@ -26,6 +27,8 @@ texture = ExtResource("1_pshdr")
 expand_mode = 1
 
 [node name="ContentMargin" type="MarginContainer" parent="." unique_id=1626988666]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(294, 200)
 layout_mode = 0
 offset_right = 294.0
@@ -38,17 +41,23 @@ theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
 [node name="Content" type="VBoxContainer" parent="ContentMargin" unique_id=1948100435]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 16
 
 [node name="Header" type="VBoxContainer" parent="ContentMargin/Content" unique_id=1627765433]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 0)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 16
 
 [node name="Name" type="RichTextLabel" parent="ContentMargin/Content/Header" unique_id=1991103061]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 0)
 layout_mode = 2
 theme = ExtResource("2_gqclk")
@@ -58,6 +67,8 @@ fit_content = true
 scroll_active = false
 
 [node name="Description" type="RichTextLabel" parent="ContentMargin/Content/Header" unique_id=1532820836]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 0)
 layout_mode = 2
 theme = ExtResource("3_wtkhs")
@@ -66,17 +77,23 @@ text = "Test"
 fit_content = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ContentMargin/Content" unique_id=1334590305]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="AICosts" type="VBoxContainer" parent="ContentMargin/Content/VBoxContainer" unique_id=28357759]
 visible = false
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 62)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 4
 
 [node name="HeadlineOC" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/AICosts" unique_id=1002886518]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 18)
 layout_mode = 2
 theme = ExtResource("5_gqclk")
@@ -85,12 +102,16 @@ text = "Generated Instruction Costs"
 fit_content = true
 
 [node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/VBoxContainer/AICosts" unique_id=368441173]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(230, 40)
 layout_mode = 2
 texture = ExtResource("6_ufy0p")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect" unique_id=2043360498]
+light_mask = 32
+z_index = 2
 layout_mode = 0
 offset_right = 246.0
 offset_bottom = 40.0
@@ -100,28 +121,38 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
 [node name="OCLabels" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer" unique_id=133511998]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 
 [node name="Energy" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels" unique_id=1646521969]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="IconFrame" type="Control" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Energy" unique_id=310101010]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Energy/IconFrame" unique_id=1876934564]
+light_mask = 32
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_kx48h")
+texture = ExtResource("11_8nefl")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="EnergyLabel" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Energy" unique_id=1195421879]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("6_svuna")
@@ -131,25 +162,33 @@ fit_content = true
 vertical_alignment = 1
 
 [node name="Water" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels" unique_id=1051206479]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="IconFrame" type="Control" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Water" unique_id=916464209]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Water/IconFrame" unique_id=379357374]
+light_mask = 32
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_5wcp5")
+texture = ExtResource("12_sh2ys")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="WaterLabel" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/AICosts/TextureRect/MarginContainer/OCLabels/Water" unique_id=1326484268]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("6_svuna")
@@ -159,12 +198,16 @@ fit_content = true
 vertical_alignment = 1
 
 [node name="ObjectCosts" type="TextureRect" parent="ContentMargin/Content/VBoxContainer" unique_id=110316873]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(246, 74)
 layout_mode = 2
 texture = ExtResource("10_svuna")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="ContentMargin/Content/VBoxContainer/ObjectCosts" unique_id=1088579160]
+light_mask = 32
+z_index = 2
 layout_mode = 0
 offset_right = 246.0
 offset_bottom = 64.0
@@ -174,11 +217,15 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
 [node name="OperationalCosts" type="VBoxContainer" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer" unique_id=1124514792]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
 [node name="HeadlineOC" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts" unique_id=416412838]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(230, 18)
 layout_mode = 2
 theme = ExtResource("5_gqclk")
@@ -187,28 +234,38 @@ text = "Object Costs"
 fit_content = true
 
 [node name="OCLabels" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts" unique_id=1072765830]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 
 [node name="Energy" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels" unique_id=1617981176]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="IconFrame" type="Control" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Energy" unique_id=990899481]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Energy/IconFrame" unique_id=1197960862]
+light_mask = 32
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_kx48h")
+texture = ExtResource("11_8nefl")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="EnergyLabel" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Energy" unique_id=756729531]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("6_svuna")
@@ -218,25 +275,33 @@ fit_content = true
 vertical_alignment = 1
 
 [node name="Water" type="HBoxContainer" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels" unique_id=1922466173]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="IconFrame" type="Control" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Water" unique_id=446834155]
+light_mask = 32
+z_index = 2
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Water/IconFrame" unique_id=175764113]
+light_mask = 32
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_5wcp5")
+texture = ExtResource("12_sh2ys")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="WaterLabel" type="RichTextLabel" parent="ContentMargin/Content/VBoxContainer/ObjectCosts/MarginContainer/OperationalCosts/OCLabels/Water" unique_id=1350089619]
+light_mask = 32
+z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("6_svuna")

@@ -52,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1nktn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -60,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6rkdf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }, {
@@ -68,7 +68,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_parxu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"2",
 "speed": 5.0
 }, {
@@ -76,7 +76,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5jw4k")
 }],
-"loop": true,
+"loop": 1,
 "name": &"3",
 "speed": 5.0
 }, {
@@ -84,7 +84,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nw7mw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"4",
 "speed": 5.0
 }, {
@@ -92,7 +92,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y8kvc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"4.1",
 "speed": 5.0
 }, {
@@ -100,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vkxyc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"5",
 "speed": 5.0
 }, {
@@ -108,7 +108,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5q7bt")
 }],
-"loop": true,
+"loop": 1,
 "name": &"6",
 "speed": 5.0
 }]
@@ -127,10 +127,11 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"6"
 
-[node name="InteractableWashingmachine" type="Area2D" parent="." unique_id=1596075427 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller")]
+[node name="InteractableWashingmachine" type="Area2D" parent="." unique_id=1596075427 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
 script = ExtResource("9_db26k")
 required_pickup = "Laundry"
 remove_pickup_on_interaction = true
@@ -169,10 +170,11 @@ scale = Vector2(1.645, 1.645)
 
 [node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("13_t2nsc")]
 offset_left = 226.0
-offset_top = -205.0
+offset_top = -431.0
 offset_right = 525.0
-offset_bottom = 137.0
+offset_bottom = -89.0
 scale = Vector2(1.645, 1.645)
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="InteractableWashingmachine" to="InteractableWashingmachine" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableWashingmachine" to="InteractableWashingmachine" method="_on_body_exited"]

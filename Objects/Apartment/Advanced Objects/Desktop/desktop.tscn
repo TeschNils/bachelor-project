@@ -15,13 +15,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8kbe4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"start",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2pv1g"]
 size = Vector2(444, 259)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-206, 186, -209, 100, 202, 101, 201, 192)
 
 [node name="Desktop" type="Node2D" unique_id=394890852 node_paths=PackedStringArray("interactable")]
 script = ExtResource("1_0mkrr")
@@ -34,6 +37,7 @@ animation_on_ready = "start"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=797867467]
+light_mask = 2
 sprite_frames = SubResource("SpriteFrames_4ipjd")
 animation = &"start"
 
@@ -47,6 +51,9 @@ metadata/_custom_type_script = "uid://dnekyood8q4gs"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDesktop" unique_id=1024565754]
 position = Vector2(-2, 276)
 shape = SubResource("RectangleShape2D_2pv1g")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1890079774]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
 
 [connection signal="body_entered" from="InteractableDesktop" to="InteractableDesktop" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractableDesktop" to="InteractableDesktop" method="_on_body_exited"]

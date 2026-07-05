@@ -1,0 +1,280 @@
+[gd_scene format=3 uid="uid://b3w4qi5det64i"]
+
+[ext_resource type="Texture2D" uid="uid://b7n7msa0xbejv" path="res://Assets/Objects/Hallway/Hallway_Wallpaper.png" id="1_5dfa3"]
+[ext_resource type="PackedScene" uid="uid://dbrut27ausvuk" path="res://Objects/Apartment/Doors/Door.tscn" id="2_cd346"]
+[ext_resource type="Texture2D" uid="uid://baedkyafkanp7" path="res://Assets/Objects/Hallway/Hallway_Lamp02.png" id="3_4c7va"]
+[ext_resource type="PackedScene" uid="uid://sp1jk4ag3sfe" path="res://Player/player.tscn" id="3_i6vy2"]
+[ext_resource type="Texture2D" uid="uid://2iqux2tg52f8" path="res://Assets/Objects/Hallway/Gradient Textures/Hallway_Lamp_Cone.png" id="4_kvw4f"]
+[ext_resource type="Texture2D" uid="uid://b4iqyhv5dhmx2" path="res://Assets/Objects/Hallway/Hallway_Mirror.png" id="5_wlew8"]
+[ext_resource type="Texture2D" uid="uid://dq5lm578icvs0" path="res://Assets/Objects/Hallway/Wardrobe.png" id="6_mp8o8"]
+[ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="6_tu15o"]
+[ext_resource type="Texture2D" uid="uid://c75siykbeotu7" path="res://Assets/Objects/Hallway/Helmet_Shelf.png" id="8_bchde"]
+[ext_resource type="Texture2D" uid="uid://dycxwg4pj3nj6" path="res://Assets/Objects/Hallway/Side_Table.png" id="9_dcmyp"]
+[ext_resource type="Texture2D" uid="uid://y10tpstq8wk3" path="res://Assets/Objects/Hallway/Vase01.png" id="10_olnio"]
+[ext_resource type="Texture2D" uid="uid://wkgbdecn7bl0" path="res://Assets/Objects/Hallway/Vase00.png" id="11_8eqvm"]
+[ext_resource type="Texture2D" uid="uid://biqyafym1mk0b" path="res://Assets/Objects/Hallway/Hallway_Carpet.png" id="13_bvmas"]
+
+[sub_resource type="Gradient" id="Gradient_wtx7u"]
+offsets = PackedFloat32Array(0, 0.213948, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.26, 0.26, 0.26, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_wtx7u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.67, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yf5fn"]
+polygon = PackedVector2Array(53, 40, -54, 38, -35, 99, 31, 101)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_57qmd"]
+polygon = PackedVector2Array(-141, 139, 144, 141, 155, 217, -146, 218)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-51, 31, 49, 30, 49, 84, -50, 84)
+
+[sub_resource type="Gradient" id="Gradient_cc1ma"]
+offsets = PackedFloat32Array(0.44089836, 0.9420804, 0.95862883)
+colors = PackedColorArray(0.28750002, 0.28750002, 0.28750002, 1, 0.53125, 0.53125, 0.53125, 1, 0.30312502, 0.30312502, 0.30312502, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mp8o8"]
+gradient = SubResource("Gradient_cc1ma")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(313, 1125)
+
+[node name="Hallway" type="Node2D" unique_id=1108671051]
+
+[node name="Repeating Background" type="Parallax2D" parent="." unique_id=970872157]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1024, 0)
+repeat_times = 6
+
+[node name="HallwayWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=1306852040]
+texture = ExtResource("1_5dfa3")
+offset = Vector2(512, 540)
+
+[node name="Background" type="Parallax2D" parent="." unique_id=112364642]
+scroll_scale = Vector2(0.9, 0.9)
+
+[node name="Kitchen" parent="Background" unique_id=562266125 instance=ExtResource("2_cd346")]
+position = Vector2(-525, 846)
+
+[node name="InteractableDoor" parent="Background/Kitchen" index="1" unique_id=730381601]
+from_room = "Hallway"
+to_room = "Kitchen"
+is_interactable = true
+hud_interaction_text = "[F] Enter Kitchen"
+
+[node name="Livingroom" parent="Background" unique_id=471183355 instance=ExtResource("2_cd346")]
+position = Vector2(427, 846)
+
+[node name="InteractableDoor" parent="Background/Livingroom" index="1" unique_id=730381601]
+from_room = "Hallway"
+to_room = "Livingroom"
+is_interactable = true
+hud_interaction_text = "[F] Enter Livingroom"
+
+[node name="Office" parent="Background" unique_id=1892359888 instance=ExtResource("2_cd346")]
+position = Vector2(1630, 846)
+
+[node name="InteractableDoor" parent="Background/Office" index="1" unique_id=730381601]
+from_room = "Hallway"
+to_room = "Office"
+is_interactable = true
+hud_interaction_text = "[F] Enter Office"
+
+[node name="Bathroom" parent="Background" unique_id=1975041442 instance=ExtResource("2_cd346")]
+position = Vector2(2437, 846)
+
+[node name="InteractableDoor" parent="Background/Bathroom" index="1" unique_id=730381601]
+from_room = "Hallway"
+to_room = "Bathroom"
+is_interactable = true
+hud_interaction_text = "[F] Enter Bathroom"
+
+[node name="Childsroom" parent="Background" unique_id=1026194551 instance=ExtResource("2_cd346")]
+position = Vector2(-1126, 846)
+
+[node name="InteractableDoor" parent="Background/Childsroom" index="1" unique_id=730381601]
+from_room = "Hallway"
+to_room = "Childsroom"
+is_interactable = true
+hud_interaction_text = "[F] Enter Nursery"
+
+[node name="HallwayLamp" type="Sprite2D" parent="Background" unique_id=1224546131]
+position = Vector2(-34, 308)
+texture = ExtResource("3_4c7va")
+
+[node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp" unique_id=1173832950]
+position = Vector2(0, -54.000015)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="LampCone" type="PointLight2D" parent="Background/HallwayLamp" unique_id=652443089]
+position = Vector2(0, 126)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("4_kvw4f")
+texture_scale = 1.86
+
+[node name="HallwayLamp2" type="Sprite2D" parent="Background" unique_id=1349996450]
+position = Vector2(1259, 308)
+texture = ExtResource("3_4c7va")
+
+[node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp2" unique_id=1428069892]
+position = Vector2(0, -54.000015)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="LampCone" type="PointLight2D" parent="Background/HallwayLamp2" unique_id=793940054]
+position = Vector2(0, 126)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 48
+texture = ExtResource("4_kvw4f")
+texture_scale = 1.86
+
+[node name="HallwayLamp3" type="Sprite2D" parent="Background" unique_id=646407634]
+position = Vector2(2055, 308)
+texture = ExtResource("3_4c7va")
+
+[node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp3" unique_id=1586572584]
+position = Vector2(0, -54.000015)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="LampCone" type="PointLight2D" parent="Background/HallwayLamp3" unique_id=598024340]
+position = Vector2(0, 126)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 48
+texture = ExtResource("4_kvw4f")
+texture_scale = 1.86
+
+[node name="HallwayLamp4" type="Sprite2D" parent="Background" unique_id=1755097862]
+position = Vector2(-1584, 308)
+texture = ExtResource("3_4c7va")
+
+[node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp4" unique_id=1956614743]
+position = Vector2(0, -54.000015)
+scale = Vector2(8.093748, 8.093748)
+color = Color(1, 0.63750005, 0, 1)
+energy = 0.47
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="LampCone" type="PointLight2D" parent="Background/HallwayLamp4" unique_id=1050105812]
+position = Vector2(0, 126)
+color = Color(1, 0.69000006, 0.22500002, 1)
+energy = 0.57
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 1
+shadow_item_cull_mask = 48
+texture = ExtResource("4_kvw4f")
+texture_scale = 1.86
+
+[node name="HallwayMirror" type="Sprite2D" parent="Background" unique_id=1360869293]
+position = Vector2(963, 463)
+scale = Vector2(1.1157554, 1.1157554)
+texture = ExtResource("5_wlew8")
+
+[node name="Wardrobe" type="Sprite2D" parent="Background" unique_id=853452011]
+position = Vector2(3058, 451)
+texture = ExtResource("6_mp8o8")
+
+[node name="HallwayCarpet" type="Sprite2D" parent="Background" unique_id=563316778]
+position = Vector2(2988, 965)
+texture = ExtResource("13_bvmas")
+
+[node name="Vase01" type="Sprite2D" parent="Background" unique_id=1980861028]
+light_mask = 2
+position = Vector2(1163, 782)
+texture = ExtResource("10_olnio")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Background/Vase01" unique_id=1668115690]
+occluder = SubResource("OccluderPolygon2D_yf5fn")
+
+[node name="HelmetShelf" type="Sprite2D" parent="Background" unique_id=1582858973]
+position = Vector2(3057, 419)
+texture = ExtResource("8_bchde")
+
+[node name="BackMidGround" type="Parallax2D" parent="." unique_id=1924453207]
+scroll_scale = Vector2(0.93, 0.93)
+
+[node name="HangingPlant01" type="Sprite2D" parent="BackMidGround" unique_id=1895336192]
+position = Vector2(1052, 269)
+texture = ExtResource("6_tu15o")
+
+[node name="SideTable" type="Sprite2D" parent="BackMidGround" unique_id=320833335]
+light_mask = 2
+position = Vector2(-65, 659)
+texture = ExtResource("9_dcmyp")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/SideTable" unique_id=368497575]
+occluder = SubResource("OccluderPolygon2D_57qmd")
+
+[node name="Vase00" type="Sprite2D" parent="BackMidGround" unique_id=1066164457]
+light_mask = 2
+position = Vector2(1239, 837)
+texture = ExtResource("11_8eqvm")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/Vase00" unique_id=1191189635]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+
+[node name="Player" parent="." unique_id=408542324 instance=ExtResource("3_i6vy2")]
+position = Vector2(-1149, 990)
+
+[node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
+limit_left = -2240
+limit_right = 3530
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=725257674]
+color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[node name="CeilingLamp" type="PointLight2D" parent="." unique_id=879142526]
+position = Vector2(713, -72)
+scale = Vector2(1.93, 1.93)
+color = Color(1, 0.9266634, 0.696875, 1)
+energy = 0.63
+range_item_cull_mask = 59
+shadow_enabled = true
+shadow_color = Color(0.17, 0.12829334, 0.0918, 1)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_mp8o8")
+offset = Vector2(0, 1500)
+texture_scale = 50.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1027850526]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=124963313]
+position = Vector2(3555.5, 541.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=403695098]
+position = Vector2(-2266, 541.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[editable path="Background/Kitchen"]
+[editable path="Background/Livingroom"]
+[editable path="Background/Office"]
+[editable path="Background/Bathroom"]
+[editable path="Background/Childsroom"]
+[editable path="Player"]

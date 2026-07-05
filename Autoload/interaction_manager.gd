@@ -39,6 +39,7 @@ signal hide_global_consumption_container_requested
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested
+signal disable_crt_shader
 #PopUp
 signal popup_labels_sent(target: PopupController, object_name: String, object_description: String, object_energy: String, object_water: String)
 #SpeechBubble

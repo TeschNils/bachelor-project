@@ -1,7 +1,7 @@
 class_name TasklistController extends Node
 
 @onready var task_item = preload("res://UI/task_item.tscn")
-@onready var checkbox_checked = preload("res://Assets/UI/Icons/checkbox_checked.svg")
+@onready var checkbox_checked = preload("res://Assets/UI/Icons/Checkbox_Checked.png")
 @export var task_list: PanelContainer
 var list_with_taskitems
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bu4cfavbru6jn" path="res://Scenes/office.tscn" id="2_5t8db"]
 [ext_resource type="PackedScene" uid="uid://dh2ssl7wn4aor" path="res://Scenes/childrens_room.tscn" id="2_tjxvj"]
 [ext_resource type="PackedScene" uid="uid://dphlhlre1voxb" path="res://Scenes/living_room.tscn" id="3_3l5v7"]
+[ext_resource type="PackedScene" uid="uid://b3w4qi5det64i" path="res://Scenes/hallway.tscn" id="6_tjxvj"]
 
 [node name="Apartment" type="Node2D" unique_id=1347597544]
 
@@ -23,5 +24,9 @@ process_mode = 4
 visible = false
 
 [node name="Office" parent="." unique_id=680913284 instance=ExtResource("2_5t8db")]
+process_mode = 4
+visible = false
+
+[node name="Hallway" parent="." unique_id=1108671051 instance=ExtResource("6_tjxvj")]
 process_mode = 4
 visible = false

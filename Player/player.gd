@@ -12,11 +12,15 @@ func _ready() -> void:
 		$AnimatedSprite2D.play("idle_pajamas")
 	InteractionManager.player_direction_changed.connect(_on_direction_changed)
 	InteractionManager.player_change_cloth_requested.connect(_on_player_change_cloth_requested)
+	SceneManager.scene_switched.connect(_on_scene_switched)
 
 func stop_movement():
 	input_axis = Vector2.ZERO
 	velocity = Vector2.ZERO
 	_play_animation("idle")
+
+func get_current_direction():
+	return current_direction_name
 
 func _on_player_change_cloth_requested():
 	if self.get_parent().process_mode != PROCESS_MODE_DISABLED and self.get_parent().name == "Childsroom":
@@ -64,3 +68,23 @@ func _play_animation(state: String) -> void:
 		elif state == "walk":
 			var anim_name = "walk_" + current_direction_name + "_pajamas"
 			$AnimatedSprite2D.play(anim_name)
+
+func _on_scene_switched(from_scene, to_scene):
+	if self.get_parent().process_mode != PROCESS_MODE_DISABLED:
+		var doors = self.get_parent().get_node("Background")
+		if self.get_parent().name == "Hallway" and to_scene == "Hallway" and self.get_parent().process_mode != PROCESS_MODE_DISABLED:
+			match from_scene:
+				"Childsroom":
+					self.global_position.x = doors.get_node("Childsroom").global_position.x
+				"Kitchen":
+					self.global_position.x = doors.get_node("Kitchen").global_position.x
+				"Livingroom":
+					self.global_position.x = doors.get_node("Livingroom").global_position.x
+				"Office":
+					self.global_position.x = doors.get_node("Office").global_position.x
+				"Bathroom":
+					self.global_position.x = doors.get_node("Bathroom").global_position.x
+		elif from_scene == "Serverroom" and to_scene == "Office":
+			return
+		else:
+			self.global_position.x = doors.get_node(to_scene).global_position.x
