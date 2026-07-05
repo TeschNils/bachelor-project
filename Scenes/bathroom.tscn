@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkp62nl30xelo"]
 
-[ext_resource type="Texture2D" uid="uid://bwb16scfynwc5" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper.png" id="1_21tks"]
+[ext_resource type="Texture2D" uid="uid://bimx8gkxdw8ue" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper01.png" id="1_0vil6"]
 [ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
 [ext_resource type="Texture2D" uid="uid://b6cdtqomjup6j" path="res://Assets/Objects/Bathroom/Towel_Radiator.png" id="2_etkwd"]
 [ext_resource type="Texture2D" uid="uid://doec4pq10jyiv" path="res://Assets/Objects/Bathroom/Mirror.png" id="3_0vil6"]
@@ -47,6 +47,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(238, 1145)
+
 [node name="Bathroom" type="Node2D" unique_id=642529462]
 
 [node name="Repeating Background" type="Parallax2D" parent="." unique_id=695902368]
@@ -56,7 +59,7 @@ repeat_times = 3
 
 [node name="BathroomWallpaper" type="Sprite2D" parent="Repeating Background" unique_id=1078674507]
 position = Vector2(480, 0)
-texture = ExtResource("1_21tks")
+texture = ExtResource("1_0vil6")
 offset = Vector2(512, 540)
 
 [node name="Background" type="Parallax2D" parent="." unique_id=14790891]
@@ -92,6 +95,16 @@ position = Vector2(520, 846)
 [node name="InteractableDoor" parent="Background/Bathroom" index="1" unique_id=730381601]
 from_room = "Bathroom"
 to_room = "Hallway"
+is_interactable = true
+hud_interaction_text = "[F] Enter Hallway"
+
+[node name="ToiletFlush" type="Sprite2D" parent="Background" unique_id=1873441796]
+light_mask = 16
+position = Vector2(2059, 489.00003)
+scale = Vector2(1.1999999, 1.1999999)
+texture = ExtResource("5_lgcu1")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 226.94635)
 
 [node name="BackMidground" type="Parallax2D" parent="." unique_id=1561452987]
 scale = Vector2(0.99999994, 0.99999994)
@@ -105,9 +118,11 @@ texture = ExtResource("12_q8b0s")
 
 [node name="Toilet" type="Sprite2D" parent="BackMidground" unique_id=2030305257]
 light_mask = 16
-position = Vector2(2058.28, 660)
+position = Vector2(2058.28, 793.00006)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("5_lgcu1")
+region_enabled = true
+region_rect = Rect2(0, 221.36409, 512, 290.63593)
 
 [node name="SoapShelf" type="Sprite2D" parent="BackMidground" unique_id=1282325791]
 light_mask = 2
@@ -181,7 +196,14 @@ texture_scale = 50.0
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("9_0vil6")]
-position = Vector2(869, 990)
+position = Vector2(520, 990)
+
+[node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
+limit_left = -690
+limit_right = 3207
+
+[node name="LightOccluder2D" parent="Player" index="6" unique_id=1989012890]
+visible = false
 
 [node name="BathroomLamp01" type="Sprite2D" parent="." unique_id=391852274]
 position = Vector2(2385.28, 85)
@@ -199,4 +221,15 @@ shadow_enabled = true
 shadow_item_cull_mask = 19
 texture = SubResource("GradientTexture2D_jqa36")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=529459725]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1986644796]
+position = Vector2(-684, 562.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=616036485]
+position = Vector2(3205, 562.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
 [editable path="Background/Bathroom"]
+[editable path="Player"]
