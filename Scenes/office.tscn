@@ -49,9 +49,6 @@ gradient = SubResource("Gradient_ukudm")
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
-polygon = PackedVector2Array(-142, 187, -140, 142, 116, 147, 123, 200)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(186, 1161)
 
@@ -79,6 +76,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Hallway"
 
 [node name="OfficeBookshelf" type="Sprite2D" parent="Background" unique_id=2124220665]
+light_mask = 2
 position = Vector2(-143, 654)
 texture = ExtResource("9_kn5q7")
 
@@ -135,10 +133,12 @@ position = Vector2(25, 687.00006)
 scale = Vector2(1.27, 1.27)
 
 [node name="Vase02" type="Sprite2D" parent="MidBackground" unique_id=1509224598]
+light_mask = 2
 position = Vector2(-743, 856)
 texture = ExtResource("11_ari0y")
 
 [node name="ReadingChair01" type="Sprite2D" parent="MidBackground" unique_id=1726137213]
+light_mask = 2
 position = Vector2(1654, 765)
 texture = ExtResource("13_2uc8b")
 
@@ -171,7 +171,7 @@ energy = 0.57
 range_item_cull_mask = 19
 shadow_enabled = true
 shadow_filter = 1
-shadow_item_cull_mask = 17
+shadow_item_cull_mask = 21
 texture = ExtResource("18_vjyg3")
 texture_scale = 1.86
 
@@ -198,6 +198,9 @@ animation = &"walk_right_pajamas"
 limit_left = -672
 limit_right = 2730
 
+[node name="LightOccluder2D" parent="Player" index="6" unique_id=1989012890]
+visible = false
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=571124967]
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
 
@@ -208,9 +211,6 @@ scroll_scale = Vector2(1.05, 1.05)
 light_mask = 2
 position = Vector2(275, 847)
 texture = ExtResource("10_lsk72")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Foreground/OfficeChair" unique_id=1277102545]
-occluder = SubResource("OccluderPolygon2D_g4v7s")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1298550748]
 

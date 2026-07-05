@@ -251,11 +251,14 @@ position = Vector2(1011, 876)
 texture = ExtResource("12_lnpfk")
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("5_wfv14")]
-position = Vector2(759, 990)
+position = Vector2(-155, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -1012
 limit_right = 3080
+
+[node name="LightOccluder2D" parent="Player" index="6" unique_id=1989012890]
+visible = false
 
 [node name="CeilingLamp" type="PointLight2D" parent="." unique_id=537361643]
 position = Vector2(659, -65)

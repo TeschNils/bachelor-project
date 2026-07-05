@@ -251,7 +251,7 @@ limit_left = -390
 limit_right = 3504
 
 [node name="CeilingLamp" type="PointLight2D" parent="." unique_id=362308282]
-position = Vector2(1173, -152)
+position = Vector2(1197, -198)
 scale = Vector2(1.585, 1.585)
 color = Color(1, 0.888105, 0.5375, 1)
 energy = 0.67

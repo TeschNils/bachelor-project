@@ -240,7 +240,7 @@ texture = ExtResource("11_8eqvm")
 occluder = SubResource("OccluderPolygon2D_g4v7s")
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("3_i6vy2")]
-position = Vector2(-1149, 988)
+position = Vector2(-1149, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -2240
