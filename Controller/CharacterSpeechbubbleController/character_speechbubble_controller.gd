@@ -6,9 +6,12 @@ class_name CharacterSpeechbubbleController extends Node
 @onready var text_label = character_speechbubble.get_node("TextureMarginContainer/TextLabel")
 @onready var texture_margin_container = character_speechbubble.get_node("TextureMarginContainer")
 
-@onready var texture_speechbubble_small: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Small.png")
-@onready var texture_speechbubble_middle: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Middle.png")
-@onready var texture_speechbubble_big: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble_Big.png")
+@onready var texture_speechbubble00: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble00.png")
+@onready var texture_speechbubble01: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble01.png")
+@onready var texture_speechbubble02: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble02.png")
+@onready var texture_speechbubble03: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble03.png")
+@onready var texture_speechbubble04: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble04.png")
+@onready var texture_speechbubble05: CompressedTexture2D = preload("res://Assets/UI/Panels/Speechbubble05.png")
 
 var textlines: Dictionary[int, String] = {
 	0: "[shake rate=20.0 level=5 connected=1]*yawn*[/shake] [bounce]...[/bounce] Mum? Dad?",
@@ -96,15 +99,18 @@ func _set_textline(textline: String):
 	text_label.text = textline
 	var clean_text = text_label.get_parsed_text()
 	var duration = clean_text.length() * text_speed
-	var speechbubble_breakpoint_small: int = 110
-	var speechbubble_breakpoint_big: int = 138
-	text_label.update_minimum_size() 
-	if texture_margin_container.get_combined_minimum_size().y < speechbubble_breakpoint_small:
-		texture_margin_container.texture = texture_speechbubble_small
-	elif texture_margin_container.get_combined_minimum_size().y >= speechbubble_breakpoint_small and texture_margin_container.size.y < speechbubble_breakpoint_big:
-		texture_margin_container.texture = texture_speechbubble_middle
-	elif texture_margin_container.get_combined_minimum_size().y >= speechbubble_breakpoint_big:
-		texture_margin_container.texture = texture_speechbubble_big
+	if texture_margin_container.get_combined_minimum_size().y < 110:
+		texture_margin_container.texture = texture_speechbubble00
+	elif texture_margin_container.get_combined_minimum_size().y >= 110 and texture_margin_container.get_combined_minimum_size().y < 138:
+		texture_margin_container.texture = texture_speechbubble01
+	elif texture_margin_container.get_combined_minimum_size().y >= 138 and texture_margin_container.get_combined_minimum_size().y < 208:
+		texture_margin_container.texture = texture_speechbubble02
+	elif texture_margin_container.get_combined_minimum_size().y >= 208 and texture_margin_container.get_combined_minimum_size().y < 250:
+		texture_margin_container.texture = texture_speechbubble03
+	elif texture_margin_container.get_combined_minimum_size().y >= 250 and texture_margin_container.get_combined_minimum_size().y < 292:
+		texture_margin_container.texture = texture_speechbubble04
+	elif texture_margin_container.get_combined_minimum_size().y >= 292:
+		texture_margin_container.texture = texture_speechbubble05
 	show_speechbubble()
 	tween = get_tree().create_tween()
 	tween.tween_property(text_label, "visible_ratio", 1.0, duration)
