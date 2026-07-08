@@ -36,6 +36,8 @@ signal show_game_hud_requested
 signal hide_game_hud_requested
 signal show_global_consumption_container_requested
 signal hide_global_consumption_container_requested
+signal skip_button_requested(context: String)
+signal skip_button_pressed(context: String)
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested

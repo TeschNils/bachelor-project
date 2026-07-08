@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://n6025h34on2g" path="res://Assets/UI/Keys/Q/Q_Key_Pressed_Mobile.png" id="16_52g3h"]
 [ext_resource type="Texture2D" uid="uid://cy7kd15fbgob6" path="res://Assets/UI/Keys/E/E_Key_Mobile.png" id="17_3fdat"]
 [ext_resource type="Texture2D" uid="uid://dhneam26o24ih" path="res://Assets/UI/Keys/E/E_Key_Pressed_Mobile.png" id="18_toyjw"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="19_7rw2f"]
+[ext_resource type="Script" uid="uid://nuhxdobm17io" path="res://Controller/SkipButtonController/skip_button_controller.gd" id="19_ulmbs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5keml"]
 shader = ExtResource("8_hjttc")
@@ -67,6 +69,30 @@ tasklist_interface = NodePath("TaskListInterface")
 metadata/_custom_type_script = "uid://b6sarcpx8nyae"
 
 [node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
+
+[node name="SkipButton" type="CanvasLayer" parent="." unique_id=776242477 node_paths=PackedStringArray("skip_button")]
+script = ExtResource("19_ulmbs")
+skip_button = NodePath("MarginContainer/TextureButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="SkipButton" unique_id=966504932]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -64.0
+offset_bottom = 64.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_right = 128
+
+[node name="TextureButton" type="TextureButton" parent="SkipButton/MarginContainer" unique_id=987837841]
+custom_minimum_size = Vector2(320, 128)
+layout_mode = 2
+texture_normal = ExtResource("19_7rw2f")
+ignore_texture_size = true
+stretch_mode = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1391415299]
 script = ExtResource("8_5keml")
@@ -160,6 +186,7 @@ texture_pressed = ExtResource("18_toyjw")
 texture_hover = ExtResource("18_toyjw")
 stretch_mode = 4
 
+[connection signal="pressed" from="SkipButton/MarginContainer/TextureButton" to="SkipButton" method="_on_texture_button_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/F_Key" to="TouchControls" method="_on_f_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/Q_Key" to="TouchControls" method="_on_q_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/E_Key" to="TouchControls" method="_on_e_key_pressed"]
