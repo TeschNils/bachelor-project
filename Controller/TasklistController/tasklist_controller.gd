@@ -3,7 +3,7 @@ class_name TasklistController extends Node
 @onready var task_item = preload("res://UI/task_item.tscn")
 @onready var checkbox_checked = preload("res://Assets/UI/Icons/Checkbox_Checked.png")
 @export var task_list: PanelContainer
-var list_with_taskitems
+var list_with_taskitems: VBoxContainer
 
 func _ready() -> void:
 	InteractionManager.instantiate_task_requested.connect(_instantiate_task)
@@ -27,6 +27,8 @@ var tutorial_dict: Dictionary[String, Array] = {
 }
 
 func _on_fill_tasklist_requested(tasklist: String):
+	if list_with_taskitems.get_children().size() != 0:
+		_remove_all_tasks()
 	match tasklist:
 		"Tutorial":
 			for key in tutorial_dict:
@@ -54,16 +56,20 @@ func _cross_out_task(key: String):
 	InteractionManager.show_tasklist_interface_requested.emit()
 	await get_tree().create_timer(1).timeout
 	var instance = list_with_taskitems.get_node(key.replace(" ", ""))
-if instance != null:
-	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
-	var instance_icon = instance.get_node("MarginContainer/HBoxContainer/AspectRatioContainer/CheckBox")
-	var current_text = instance_label.text
-	var new_text = "[s]" + current_text + "[/s]"
-	instance_label.text = new_text
-	instance_icon.texture = checkbox_checked
-	InteractionManager.task_crossed_out.emit(key.replace(" ", ""))
-InteractionManager.interaction_ended.emit(key.replace(" ", ""))
+	if instance != null:
+		var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
+		var instance_icon = instance.get_node("MarginContainer/HBoxContainer/AspectRatioContainer/CheckBox")
+		var current_text = instance_label.text
+		var new_text = "[s]" + current_text + "[/s]"
+		instance_label.text = new_text
+		instance_icon.texture = checkbox_checked
+		InteractionManager.task_crossed_out.emit(key.replace(" ", ""))
+		InteractionManager.interaction_ended.emit(key.replace(" ", ""))
 
 func _remove_task(key: String):
 	var instance = list_with_taskitems.get_node(key.replace(" ", ""))
 	instance.queue_free()
+
+func _remove_all_tasks():
+	for task in list_with_taskitems.get_children():
+		task.queue_free()

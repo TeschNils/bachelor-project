@@ -82,6 +82,10 @@ func _skip_tutorial():
 	_dialog()
 	await self.talking_ended
 	
+	InteractionManager.fill_tasklist_requested.emit("Main")
+	InteractionManager.show_tasklist_interface_requested.emit()
+	await InteractionManager.hide_tasklist_interface_requested
+	
 	_dialog()
 	await self.talking_ended	
 	InteractionManager.unfreeze_player_requested.emit()
@@ -161,10 +165,15 @@ func _apartment_tutorial():
 	await self.talking_ended
 	InteractionManager.unfreeze_player_requested.emit()
 	
+	InteractionManager.fill_tasklist_requested.emit("Main")
+	InteractionManager.show_tasklist_interface_requested.emit()
+	await InteractionManager.hide_tasklist_interface_requested
+	
 	_dialog()
 	await self.talking_ended
 	
 	InteractionManager.enable_interactable_requested.emit("ChildsDoor")
+	InteractionManager.show_global_consumption_container_requested.emit()
 
 func _serverroom():
 	SceneManager.instantiate_scene_requested.emit("Serverroom")
