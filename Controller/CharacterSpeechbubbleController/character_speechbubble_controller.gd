@@ -69,6 +69,7 @@ var is_processing_dialog: bool = false
 func _ready() -> void:
 	InteractionManager.player_talking_enabled.connect(_start_speech)
 	GameState.next_line_requested.connect(_start_speech)
+	GameState.dialog_jump_requested.connect(_jump_to_line)
 	hide_speechbubble()
 
 func _start_speech(line: int = current_line):
@@ -120,3 +121,10 @@ func show_speechbubble():
 
 func hide_speechbubble():
 	character_speechbubble.hide()
+
+func _jump_to_line(line: int):
+	if tween and tween.is_valid():
+		tween.kill()
+	hide_speechbubble()
+	GameState.is_player_talking = false
+	current_line = line

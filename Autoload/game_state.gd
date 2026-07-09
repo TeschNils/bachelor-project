@@ -3,15 +3,18 @@ extends Node
 enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM, HALLWAY}
 var current_scene = 0
 var is_player_talking: bool = false
+var tutorial_skipped: bool = false
 
 signal next_scene_requested
 signal talking_ended
 signal next_line_requested
 signal start_dialog_requested
+signal dialog_jump_requested(line: int)
 
 func _ready() -> void:
 	self.next_scene_requested.connect(_play_next_scene)
 	self.start_dialog_requested.connect(_dialog)
+	InteractionManager.skip_button_pressed.connect(_on_skip_button_pressed)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
@@ -42,6 +45,8 @@ func _await_task_completion(task: String):
 	var task_from_signal = ""
 	while task_from_signal.replace(" ", "") != task:
 		task_from_signal = await InteractionManager.interaction_ended
+if tutorial_skipped:
+			return
 	if task_from_signal.replace(" ", "") == task:
 		InteractionManager.cross_out_task_requested.emit(task)
 		return
@@ -54,6 +59,35 @@ func _play_next_scene():
 func _dialog():
 	is_player_talking = true
 	InteractionManager.player_talking_enabled.emit()
+
+func _on_skip_button_pressed(context: String):
+	if context == "tutorial":
+		tutorial_skipped = true
+		_skip_tutorial()
+
+func _skip_tutorial():
+	for i in ["Dresser", "ToyBox", "Bookshelf", "DrawingTable"]:
+		InteractionManager.disable_interactable_requested.emit(i)
+	
+	for p in ["FirefighterTruck", "Wand", "Castle", "WoodenSword", "Dragon", "Books"]:
+		InteractionManager.remove_pickup_from_floor_requested.emit(p)
+	
+	for t in ["Dresser", "ToyBox", "Bookshelf", "DrawingTable"]:
+		InteractionManager.cross_out_task_requested.emit(t)
+
+	GameState.dialog_jump_requested.emit(27)
+	await InteractionManager.hide_tasklist_interface_requested
+
+	InteractionManager.freeze_player_requested.emit()
+	_dialog()
+	await self.talking_ended
+	
+	_dialog()
+	await self.talking_ended	
+	InteractionManager.unfreeze_player_requested.emit()
+
+	InteractionManager.enable_interactable_requested.emit("ChildsDoor")
+	InteractionManager.show_global_consumption_container_requested.emit()
 
 # Apartment Scenes
 func _apartment_alarm_clock():
@@ -89,6 +123,8 @@ func _apartment_tutorial():
 	await self.talking_ended
 	InteractionManager.unfreeze_player_requested.emit()
 	
+	InteractionManager.skip_button_requested.emit("tutorial")
+	
 	InteractionManager.enable_interactable_requested.emit("ToyBox")
 	InteractionManager.enable_interactable_requested.emit("FirefighterTruck")
 	InteractionManager.enable_interactable_requested.emit("Wand")
@@ -96,24 +132,30 @@ func _apartment_tutorial():
 	InteractionManager.enable_interactable_requested.emit("WoodenSword")
 	InteractionManager.enable_interactable_requested.emit("Dragon")
 	await _await_task_completion("ToyBox")
+	if tutorial_skipped: return
 	await InteractionManager.hide_tasklist_interface_requested
 	InteractionManager.freeze_player_requested.emit()
 	_dialog()
 	await self.talking_ended
 	InteractionManager.unfreeze_player_requested.emit()
+	if tutorial_skipped: return
 	
 	InteractionManager.enable_interactable_requested.emit("Bookshelf")
 	InteractionManager.enable_interactable_requested.emit("Books")
 	await _await_task_completion("Bookshelf")
+	if tutorial_skipped: return
 	await InteractionManager.hide_tasklist_interface_requested
 	InteractionManager.freeze_player_requested.emit()
 	_dialog()
 	await self.talking_ended
 	InteractionManager.unfreeze_player_requested.emit()
+	if tutorial_skipped: return
 	
 	InteractionManager.enable_interactable_requested.emit("DrawingTable")
 	await _await_task_completion("DrawingTable")
+	if tutorial_skipped: return
 	await InteractionManager.hide_tasklist_interface_requested
+	InteractionManager.hide_skip_button_requested.emit()
 	InteractionManager.freeze_player_requested.emit()
 	_dialog()
 	await self.talking_ended

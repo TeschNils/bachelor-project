@@ -37,6 +37,7 @@ signal hide_game_hud_requested
 signal show_global_consumption_container_requested
 signal hide_global_consumption_container_requested
 signal skip_button_requested(context: String)
+signal hide_skip_button_requested
 signal skip_button_pressed(context: String)
 #AIInterface
 signal show_ai_interface_requested(interface: String)
@@ -61,6 +62,7 @@ signal object_put_down(object: Node)
 signal instantiate_interactable_requested(current_object: Node, to_instantiate: String)
 signal update_hud
 signal remove_pickup_requested
+signal remove_pickup_from_floor_requested(interactable: String)
 signal give_player_pickup_requested(pickup: String)
 
 func register(interactable: Interactable):

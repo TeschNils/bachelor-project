@@ -54,6 +54,7 @@ func _cross_out_task(key: String):
 	InteractionManager.show_tasklist_interface_requested.emit()
 	await get_tree().create_timer(1).timeout
 	var instance = list_with_taskitems.get_node(key.replace(" ", ""))
+if instance != null:
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
 	var instance_icon = instance.get_node("MarginContainer/HBoxContainer/AspectRatioContainer/CheckBox")
 	var current_text = instance_label.text
@@ -61,6 +62,7 @@ func _cross_out_task(key: String):
 	instance_label.text = new_text
 	instance_icon.texture = checkbox_checked
 	InteractionManager.task_crossed_out.emit(key.replace(" ", ""))
+InteractionManager.interaction_ended.emit(key.replace(" ", ""))
 
 func _remove_task(key: String):
 	var instance = list_with_taskitems.get_node(key.replace(" ", ""))
