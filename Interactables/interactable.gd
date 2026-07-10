@@ -82,6 +82,12 @@ func _disable_interaction_check():
 		is_interactable = false
 		InteractionManager.hide_interaction_container_requested.emit("all")
 
+func _check_for_pickup():
+	for i in InteractionManager.current_interactable_list:
+		if i is InteractablePickUpObject and i.is_interactable:
+			return true
+	return false
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)

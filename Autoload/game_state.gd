@@ -3,6 +3,7 @@ extends Node
 enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM, HALLWAY}
 var current_scene = 0
 var is_player_talking: bool = false
+var is_serverroom: bool = false
 var tutorial_skipped: bool = false
 
 signal next_scene_requested
@@ -176,6 +177,7 @@ func _apartment_tutorial():
 	InteractionManager.show_global_consumption_container_requested.emit()
 
 func _serverroom():
+	GameState.is_serverroom = true
 	SceneManager.instantiate_scene_requested.emit("Serverroom")
 
 func _main():

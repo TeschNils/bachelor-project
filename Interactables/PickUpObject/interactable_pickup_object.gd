@@ -18,11 +18,22 @@ func _on_remove_pickup_from_floor_requested(interactable: String):
 
 func _update_hud_container(_argument = null):
 	if InteractionManager.current_held_object == null:
-		InteractionManager.show_interaction_container_requested.emit("[F] Pick Up " + object_name, "main")
-		InteractionManager.hide_interaction_container_requested.emit("second")
+		InteractionManager.show_interaction_container_requested.emit("[X] Pick Up " + object_name, "second")
+		if not _check_for_io():
+			InteractionManager.hide_interaction_container_requested.emit("main")
 	elif InteractionManager.current_held_object != null and InteractionManager.current_held_object.name == self.get_parent().name:
-		InteractionManager.show_interaction_container_requested.emit("[F] Put Down " + object_name, "main")
-		InteractionManager.hide_interaction_container_requested.emit("second")
+		InteractionManager.show_interaction_container_requested.emit("[X] Put Down " + object_name, "second")
+		if not _check_for_io():
+			InteractionManager.hide_interaction_container_requested.emit("main")
+	else:
+		if not _check_for_io():
+			InteractionManager.hide_interaction_container_requested.emit("main")
+
+func _check_for_io():
+	for i in InteractionManager.current_interactable_list:
+		if i is InteractableAnimation and i.is_interactable:
+			return true
+	return false
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

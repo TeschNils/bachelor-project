@@ -64,9 +64,35 @@ signal update_hud
 signal remove_pickup_requested
 signal remove_pickup_from_floor_requested(interactable: String)
 signal give_player_pickup_requested(pickup: String)
+signal pickup_interaction_requested(target: Interactable)
 
 func register(interactable: Interactable):
-	current_interactable_list.append(interactable)
+	if current_held_object != null:
+		var first_pickup := _find_first_pickup_index()
+		if first_pickup != -1:
+			if first_pickup == 0:
+				current_interactable_list.insert(0, interactable)
+			else:
+				current_interactable_list.insert(first_pickup - 1, interactable)
+		else:
+			current_interactable_list.append(interactable)
+	elif AIManager.current_held_module != null:
+		var first_pickup := _find_first_pickup_index()
+		if first_pickup != -1:
+			if first_pickup == 0:
+				current_interactable_list.insert(0, interactable)
+			else:
+				current_interactable_list.insert(first_pickup - 1, interactable)
+		else:
+			current_interactable_list.append(interactable)
+	else:
+		current_interactable_list.append(interactable)
+
+func _find_first_pickup_index() -> int:
+	for i in current_interactable_list.size():
+		if current_interactable_list[i] is InteractablePickUpObject:
+			return i
+	return -1
 
 func unregister(interactable: Interactable):
 	current_interactable_list.erase(interactable)
@@ -97,6 +123,12 @@ func remove_module():
 			if interactable is InteractableServer and interactable.is_interactable:
 				self.remove_module_requested.emit(interactable)
 
+func interact_with_pickup():
+	if not current_interactable_list.is_empty():
+		for interactable in current_interactable_list:
+			if interactable is InteractablePickUpObject and interactable.is_interactable:
+				self.pickup_interaction_requested.emit(interactable)
+
 func evaluate_highest_priority_interaction():
 	if current_interactable_list.is_empty():
 		hide_interaction_container_requested.emit("all")
@@ -109,12 +141,15 @@ func evaluate_highest_priority_interaction():
 		if interactable.is_in_group("AdvancedObject"):
 			if interactable.is_interactable:
 				best_io = interactable
-				break
 		elif interactable.is_in_group("Pickup"):
 			if interactable.is_interactable:
 				best_pickup = interactable
+				break
 
-	if best_io:
+	if best_io and best_pickup:
+		_show_hud_for(best_io)
+		_show_hud_for(best_pickup)
+	elif best_io:
 		_show_hud_for(best_io)
 	elif best_pickup:
 		_show_hud_for(best_pickup)
@@ -127,5 +162,9 @@ func _show_hud_for(interactable):
 	else:
 		if interactable.hud_interaction_text.strip_edges().is_empty():
 			InteractionManager.show_interaction_container_requested.emit("[F] Interact", "main")
+			if InteractionManager.current_interactable_list.size() == 1:
+				InteractionManager.hide_interaction_container_requested.emit("second")
 		else:
 			InteractionManager.show_interaction_container_requested.emit(interactable.hud_interaction_text, "main")
+			if InteractionManager.current_interactable_list.size() == 1:
+				InteractionManager.hide_interaction_container_requested.emit("second")

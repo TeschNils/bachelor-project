@@ -8,13 +8,16 @@ func _input(event):
 	if not GameState.is_player_talking:
 		if event.is_action_pressed("interact"):
 			InteractionManager.interact()
-		elif event.is_action_pressed("add"):
-			InteractionManager.add_module()
-		elif event.is_action_pressed("remove"):
-			InteractionManager.remove_module()
 	elif GameState.is_player_talking:
 		if event.is_action_pressed("interact"):
 			GameState.next_line_requested.emit()
+
+	if event.is_action_pressed("pickup"):
+		InteractionManager.interact_with_pickup()
+	elif event.is_action_pressed("add"):
+		InteractionManager.add_module()
+	elif event.is_action_pressed("remove"):
+		InteractionManager.remove_module()
 
 func disable_all_processing():
 	self.set_process(false)
