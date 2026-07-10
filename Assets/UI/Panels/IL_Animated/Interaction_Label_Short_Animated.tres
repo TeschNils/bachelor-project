@@ -1,11 +1,17 @@
 [gd_resource type="AnimatedTexture" format=3 uid="uid://c5ayjyutfcmal"]
 
-[ext_resource type="Texture2D" uid="uid://d0txdoclf1m82" path="res://Assets/UI/Panels/Interaction_Label_Short.png" id="1_f0e8i"]
-[ext_resource type="Texture2D" uid="uid://beehvcmelqfre" path="res://Assets/UI/Panels/Interaction_Label_Short_Flipped.png" id="2_abme0"]
+[ext_resource type="Texture2D" uid="uid://5bvmglceu6nn" path="res://Assets/UI/Panels/InteractionLabel/Interaction_Label_Short00.png" id="1_36r10"]
+[ext_resource type="Texture2D" uid="uid://dm3gvbnw7v467" path="res://Assets/UI/Panels/InteractionLabel/Interaction_Label_Short01.png" id="2_nscnx"]
+[ext_resource type="Texture2D" uid="uid://binp4j2a8fdjs" path="res://Assets/UI/Panels/InteractionLabel/Interaction_Label_Short02.png" id="3_gsy26"]
+[ext_resource type="Texture2D" uid="uid://dactvp7s0abc3" path="res://Assets/UI/Panels/InteractionLabel/Interaction_Label_Short03.png" id="4_i4gnw"]
 
 [resource]
-frames = 2
-frame_0/texture = ExtResource("1_f0e8i")
-frame_0/duration = 0.35
-frame_1/texture = ExtResource("2_abme0")
-frame_1/duration = 0.35
+frames = 4
+frame_0/texture = ExtResource("1_36r10")
+frame_0/duration = 0.25
+frame_1/texture = ExtResource("2_nscnx")
+frame_1/duration = 0.25
+frame_2/texture = ExtResource("3_gsy26")
+frame_2/duration = 0.25
+frame_3/texture = ExtResource("4_i4gnw")
+frame_3/duration = 0.25
