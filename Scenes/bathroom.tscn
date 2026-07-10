@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkp62nl30xelo"]
 
-[ext_resource type="Texture2D" uid="uid://bimx8gkxdw8ue" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper01.png" id="1_0vil6"]
+[ext_resource type="Texture2D" uid="uid://bimx8gkxdw8ue" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper.png" id="1_0vil6"]
 [ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
 [ext_resource type="Texture2D" uid="uid://b6cdtqomjup6j" path="res://Assets/Objects/Bathroom/Towel_Radiator.png" id="2_etkwd"]
 [ext_resource type="Texture2D" uid="uid://doec4pq10jyiv" path="res://Assets/Objects/Bathroom/Mirror.png" id="3_0vil6"]
