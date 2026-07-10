@@ -60,8 +60,9 @@ func _on_enable_interactable_requested(interactable: String):
 func _on_disable_interactable_requested(interactable: String):
 	if object_name.replace(" ", "") == interactable:
 		is_interactable = false
-		var animation_array = animation_controller.sprite.sprite_frames.get_animation_names()
-		animation_controller.play(animation_array[animation_array.size() - 1])
+		if not GameState.is_serverroom:
+			var animation_array = animation_controller.sprite.sprite_frames.get_animation_names()
+			animation_controller.play(animation_array[animation_array.size() - 1])
 
 func _on_generated_instruction_costs_requested(interactable: String, format: String):
 	if object_name == interactable:
