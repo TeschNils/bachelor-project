@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cc0230bb21qd2" path="res://Assets/Objects/Bathroom/Bathroom_Plant01.png" id="13_id21g"]
 [ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_j27k3"]
 [ext_resource type="PackedScene" uid="uid://dydqdbf1iw8eq" path="res://Objects/Apartment/Advanced Objects/Washingmachine.tscn" id="16_fdsbg"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="16_kn6ml"]
 
 [sub_resource type="Gradient" id="Gradient_32235"]
 offsets = PackedFloat32Array(0, 0.0011820331, 0.7789598, 1)
@@ -194,6 +195,11 @@ texture_scale = 50.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=723225880]
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
+
+[node name="PlayerController" type="Node" parent="." unique_id=804420567 node_paths=PackedStringArray("player")]
+script = ExtResource("16_kn6ml")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("9_0vil6")]
 position = Vector2(520, 990)

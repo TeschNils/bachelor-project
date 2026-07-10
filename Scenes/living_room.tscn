@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bcpgckfwyolr7" path="res://Assets/Objects/Living Room/Cupboard.png" id="13_01uwp"]
 [ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="14_bppkp"]
 [ext_resource type="Texture2D" uid="uid://cp7ja2culygbg" path="res://Assets/Objects/Living Room/Chair.png" id="17_cyjoc"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="19_j1367"]
 
 [sub_resource type="Gradient" id="Gradient_sdpas"]
 offsets = PackedFloat32Array(0.3676123, 0.83806145, 1)
@@ -249,6 +250,11 @@ texture = ExtResource("8_cyjoc")
 light_mask = 16
 position = Vector2(1011, 876)
 texture = ExtResource("12_lnpfk")
+
+[node name="PlayerController" type="Node" parent="." unique_id=1566201312 node_paths=PackedStringArray("player")]
+script = ExtResource("19_j1367")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("5_wfv14")]
 position = Vector2(-155, 990)

@@ -146,11 +146,6 @@ texture = ExtResource("13_2uc8b")
 position = Vector2(1652, 431)
 texture = ExtResource("14_2btma")
 
-[node name="PlayerController" type="Node" parent="." unique_id=152548821 node_paths=PackedStringArray("player")]
-script = ExtResource("2_7xo7e")
-player = NodePath("../Player")
-metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
-
 [node name="FloorLamp" type="Sprite2D" parent="." unique_id=537706585]
 position = Vector2(2378, 709)
 scale = Vector2(1.19, 1.19)
@@ -187,6 +182,11 @@ shadow_filter = 1
 texture = SubResource("GradientTexture2D_ite3u")
 offset = Vector2(0, 1500)
 texture_scale = 50.0
+
+[node name="PlayerController" type="Node" parent="." unique_id=152548821 node_paths=PackedStringArray("player")]
+script = ExtResource("2_7xo7e")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("2_2jlrf")]
 position = Vector2(1177, 990)

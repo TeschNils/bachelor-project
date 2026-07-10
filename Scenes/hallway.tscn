@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dycxwg4pj3nj6" path="res://Assets/Objects/Hallway/Side_Table.png" id="9_dcmyp"]
 [ext_resource type="Texture2D" uid="uid://y10tpstq8wk3" path="res://Assets/Objects/Hallway/Vase01.png" id="10_olnio"]
 [ext_resource type="Texture2D" uid="uid://wkgbdecn7bl0" path="res://Assets/Objects/Hallway/Vase00.png" id="11_8eqvm"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="13_bchde"]
 [ext_resource type="Texture2D" uid="uid://biqyafym1mk0b" path="res://Assets/Objects/Hallway/Hallway_Carpet.png" id="13_bvmas"]
 
 [sub_resource type="Gradient" id="Gradient_wtx7u"]
@@ -238,6 +239,11 @@ texture = ExtResource("11_8eqvm")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/Vase00" unique_id=1191189635]
 occluder = SubResource("OccluderPolygon2D_g4v7s")
+
+[node name="PlayerController" type="Node" parent="." unique_id=992756146 node_paths=PackedStringArray("player")]
+script = ExtResource("13_bchde")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("3_i6vy2")]
 position = Vector2(-1149, 990)
