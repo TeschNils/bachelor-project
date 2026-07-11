@@ -58,6 +58,7 @@ remove_pickup_on_interaction = true
 animation_controller = NodePath("../AnimationController")
 object_name = "Drying Rack"
 is_interactable = true
+crossout_task = true
 metadata/_custom_type_script = "uid://oduev385e4ia"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableDryingRack" unique_id=1605010346]

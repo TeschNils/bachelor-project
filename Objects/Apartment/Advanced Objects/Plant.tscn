@@ -67,6 +67,7 @@ object_name = "Plant"
 object_description = "A slow-growing, highly independent indoor tree that stores water in its swollen, bulbous trunk. It thrives in bright sun and can easily survive being forgotten for weeks, but it will instantly rot if drowned in water."
 is_interactable = true
 show_popup = true
+crossout_task = true
 object_water = 300
 metadata/_custom_type_script = "uid://l4pnh1bxn2vo"
 
