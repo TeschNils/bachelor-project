@@ -27,8 +27,9 @@ script = ExtResource("1_tc23f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551404348]
 light_mask = 16
+scale = Vector2(1.465, 1.465)
 sprite_frames = SubResource("SpriteFrames_sildg")
-offset = Vector2(0, -105.865)
+offset = Vector2(0, -73.165)
 
 [node name="PickUpObject" type="Area2D" parent="." unique_id=293525522]
 script = ExtResource("3_1jyeb")
