@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://bj3e2gqtgaj8a"]
 
 [ext_resource type="Script" uid="uid://bthby7rhswsqa" path="res://Objects/Blueprint Objects/Pick Up/pick_up_object.gd" id="1_tc23f"]
-[ext_resource type="Texture2D" uid="uid://cetq378rgxwbi" path="res://Assets/UI/Icons/Tasklist_Icon.png" id="2_tc23f"]
+[ext_resource type="Texture2D" uid="uid://bfygcvw651gf0" path="res://Assets/UI/Icons/Tasklist_Icon_Normal.png" id="2_tc23f"]
 [ext_resource type="Script" uid="uid://giwwboss0oub" path="res://Interactables/ToDoList/interactable_to_do_list.gd" id="3_1jyeb"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rb0pp"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jyeb"]
 atlas = ExtResource("2_tc23f")
-region = Rect2(0, 0, 256, 256)
+region = Rect2(0, 0, 144, 144)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sildg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rb0pp")
+"texture": SubResource("AtlasTexture_1jyeb")
 }],
 "loop": 1,
 "name": &"default",
