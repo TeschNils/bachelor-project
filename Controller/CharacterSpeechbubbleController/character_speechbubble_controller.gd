@@ -100,11 +100,11 @@ func _set_textline(textline: String):
 	text_label.text = textline
 	var clean_text = text_label.get_parsed_text()
 	var duration = clean_text.length() * text_speed
-	if texture_margin_container.get_combined_minimum_size().y < 110:
+	if texture_margin_container.get_combined_minimum_size().y >= 82 and texture_margin_container.get_combined_minimum_size().y < 124:
 		texture_margin_container.texture = texture_speechbubble00
-	elif texture_margin_container.get_combined_minimum_size().y >= 110 and texture_margin_container.get_combined_minimum_size().y < 138:
+	elif texture_margin_container.get_combined_minimum_size().y >= 124 and texture_margin_container.get_combined_minimum_size().y < 166:
 		texture_margin_container.texture = texture_speechbubble01
-	elif texture_margin_container.get_combined_minimum_size().y >= 138 and texture_margin_container.get_combined_minimum_size().y < 208:
+	elif texture_margin_container.get_combined_minimum_size().y >= 166 and texture_margin_container.get_combined_minimum_size().y < 208:
 		texture_margin_container.texture = texture_speechbubble02
 	elif texture_margin_container.get_combined_minimum_size().y >= 208 and texture_margin_container.get_combined_minimum_size().y < 250:
 		texture_margin_container.texture = texture_speechbubble03
