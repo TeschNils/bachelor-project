@@ -40,6 +40,7 @@ func _on_fill_tasklist_requested(tasklist: String):
 func _instantiate_task(key: String, list: String, index: int = -1):
 	var instance = task_item.instantiate()
 	var instance_label = instance.get_node("MarginContainer/HBoxContainer/Control/TaskLabel")
+	var instance_texture_container: TextureMarginContainer = instance.get_node("MarginContainer")
 	var text
 	match list:
 		"Tutorial":
@@ -48,9 +49,17 @@ func _instantiate_task(key: String, list: String, index: int = -1):
 			text = main_dict[key.replace(" ", "")]
 	instance.name = key.replace(" ", "")
 	instance_label.text = text[0]
+
 	list_with_taskitems.add_child(instance)
 	var instantiated_task = list_with_taskitems.get_node(key.replace(" ",""))
 	list_with_taskitems.move_child(instantiated_task, index)
+	
+	await get_tree().process_frame
+	
+	if instance_texture_container.get_combined_minimum_size().y >= 96 and instance_texture_container.get_combined_minimum_size().y < 132:
+		instance_texture_container.texture = load("res://Assets/UI/Panels/Task_Item_Panel00.png")
+	elif instance_texture_container.get_combined_minimum_size().y >= 132:
+		instance_texture_container.texture = load("res://Assets/UI/Panels/Task_Item_Panel01.png")
 
 func _cross_out_task(key: String):
 	InteractionManager.show_tasklist_interface_requested.emit()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pibfxjtk35rx"
-path="res://.godot/imported/Task_Item_Panel.png-90a9d8bc8a78a1278b22ca43b66c7cec.ctex"
+uid="uid://gu7787bibr41"
+path="res://.godot/imported/Task_Item_Panel00.png-8a53b16e5c8c16affc4005987297dda2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Panels/Task_Item_Panel.png"
-dest_files=["res://.godot/imported/Task_Item_Panel.png-90a9d8bc8a78a1278b22ca43b66c7cec.ctex"]
+source_file="res://Assets/UI/Panels/Task_Item_Panel00.png"
+dest_files=["res://.godot/imported/Task_Item_Panel00.png-8a53b16e5c8c16affc4005987297dda2.ctex"]
 
 [params]
 
