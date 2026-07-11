@@ -116,7 +116,7 @@ theme_override_constants/margin_right = 32
 
 [node name="TaskRichText" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/PanelContainer/MarginContainer" unique_id=1559024683]
 layout_mode = 2
-theme = ExtResource("3_rw1yp")
+theme = ExtResource("4_w3qii")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 text = "How To Water The Plants"
 fit_content = true
