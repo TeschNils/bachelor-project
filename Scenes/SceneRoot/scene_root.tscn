@@ -463,7 +463,7 @@ texture_hover = ExtResource("23_8nwwd")
 visible = false
 script = ExtResource("8_5keml")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1950857215]
+[node name="ColorRect" type="ColorRect" parent="CRTShader" unique_id=1950857215]
 material = SubResource("ShaderMaterial_5keml")
 anchors_preset = 15
 anchor_right = 1.0
