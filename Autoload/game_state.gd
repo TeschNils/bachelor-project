@@ -6,6 +6,7 @@ var is_player_talking: bool = false
 var is_serverroom: bool = false
 var is_first_time_serverroom: bool = true
 var tutorial_skipped: bool = false
+var show_hints: bool = false
 
 signal next_scene_requested
 signal talking_ended
