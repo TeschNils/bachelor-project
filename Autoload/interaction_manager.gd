@@ -39,6 +39,7 @@ signal hide_global_consumption_container_requested
 signal skip_button_requested(context: String)
 signal hide_skip_button_requested
 signal skip_button_pressed(context: String)
+signal show_hints_requested
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested

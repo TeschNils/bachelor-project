@@ -43,6 +43,9 @@ func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
 	if to_scene == "Serverroom":
 		GameState.is_serverroom = true
+		if GameState.is_first_time_serverroom:
+			GameState.is_first_time_serverroom = false
+			InteractionManager.show_hints_requested.emit()
 		AIManager.current_held_module = ""
 		_instantiate_scene(to_scene)
 		apartment.get_node(from_scene).hide()

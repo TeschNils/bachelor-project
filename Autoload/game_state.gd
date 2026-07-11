@@ -4,6 +4,7 @@ enum Apartment {MAIN_MENU, ALARMCLOCK, TUTORIAL, MAIN, SERVERROOM, HALLWAY}
 var current_scene = 0
 var is_player_talking: bool = false
 var is_serverroom: bool = false
+var is_first_time_serverroom: bool = true
 var tutorial_skipped: bool = false
 
 signal next_scene_requested
@@ -106,6 +107,7 @@ func _apartment_tutorial():
 	InteractionManager.hide_global_consumption_container_requested.emit()
 	InteractionManager.hide_tasklist_button_requested.emit()
 	InteractionManager.show_game_hud_requested.emit()
+	InteractionManager.show_hints_requested.emit()
 	
 	InteractionManager.freeze_player_requested.emit()
 	await get_tree().create_timer(1).timeout #await blinzel animation finished 

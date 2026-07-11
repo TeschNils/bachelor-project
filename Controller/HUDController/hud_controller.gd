@@ -16,6 +16,7 @@ class_name HUDController extends Node
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 @onready var global_consumption_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer")
 
+@onready var controls_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ControlsButton")
 @onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
 
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
@@ -53,6 +54,7 @@ func _ready():
 	InteractionManager.hide_tasklist_interface_requested.connect(_reset_tasklist_button_texture_normal)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
+	controls_button.pressed.connect(_on_controls_button_pressed)
 	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
 	_hide_interaction_container("all")
 	energy_hbox.hide()
@@ -267,12 +269,15 @@ func _cycle_water_button():
 	current_water_button_index = (current_water_button_index + 1) % 4
 	_update_water()
 
+func _on_controls_button_pressed():
+	InteractionManager.show_hints_requested.emit()
+
 func _on_tasklist_button_pressed():
-	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Pressed.png")
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Activated.png")
 	InteractionManager.show_tasklist_interface_requested.emit()
 
 func _reset_tasklist_button_texture_normal():
-	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon.png")
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Normal.png")
 
 func _on_timer_timeout() -> void:
 	_start_clock()

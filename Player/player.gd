@@ -38,12 +38,13 @@ func _on_direction_changed(direction: Vector2) -> void:
 	input_axis = direction
 
 func _physics_process(_delta: float) -> void:
-	velocity = input_axis * speed
-	if input_axis.length() > 0:
-		current_direction_name = _get_direction_name(input_axis)
-		_play_animation("walk")
-	else:
-		_play_animation("idle")
+	if not GameState.show_hints:
+		velocity = input_axis * speed
+		if input_axis.length() > 0:
+			current_direction_name = _get_direction_name(input_axis)
+			_play_animation("walk")
+		else:
+			_play_animation("idle")
 	move_and_slide()
 
 func _get_direction_name(vector: Vector2) -> String:
