@@ -117,3 +117,5 @@ func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():
 		if key == task:
 			tasklist_with_prompts.erase(key)
+	if tasklist_with_prompts.size() == 0:
+		InteractionManager.disable_interactable_requested.emit("Desktop")
