@@ -70,13 +70,13 @@ func _on_generated_instruction_costs_requested(interactable: String, format: Str
 		match format:
 			"text":
 				ai_energy = 1
-				ai_water = 0
+				ai_water = 5
 			"image":
-				ai_energy = 60
-				ai_water = 0
+				ai_energy = 3
+				ai_water = 15
 			"video":
-				ai_energy = 19400
-				ai_water = 0
+				ai_energy = 400
+				ai_water = 1500
 
 func _disable_interaction_check():
 	if is_oneshot_interaction:
