@@ -14,9 +14,12 @@ func _ready() -> void:
 	list_with_taskitems = task_list.get_node("MarginContainer/VBoxContainer/TaskListItems")
 
 var main_dict: Dictionary[String, Array] = {
-	"Shower": ["Take a shower", "take a shower"],
-	"Dishwasher": ["Turn on the dishwasher", "turn on the dishwasher"],
-	"Kettle": ["Boil some water", "boil some water"]
+	"Toaster": ["Toast bread for breakfast", "toast bread for breakfast"],
+	"Washingmachine": ["Wash the dirty laundry", "wash dirty laundry"],
+	"DryingRack": ["Hang up the wet laundry to dry", "hang up wet laundry to dry"],
+	"Dishwasher": ["Load the dirty dishes and turn on the dishwasher", "load and turn on a dishwasher"],
+	"Cupboard": ["Empty the dishwasher and put the clean dishes into the cupboard", "put dishes into a cupboard"],
+	"Plant": ["Water the ponytail palm in the living room", "water a ponytail palm"]
 }
 
 var tutorial_dict: Dictionary[String, Array] = {
