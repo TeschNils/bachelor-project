@@ -65,6 +65,7 @@ func _instantiate_task(key: String, list: String, index: int = -1):
 		instance_texture_container.texture = load("res://Assets/UI/Panels/Task_Item_Panel01.png")
 
 func _cross_out_task(key: String):
+	await get_tree().create_timer(0.6).timeout
 	InteractionManager.show_tasklist_interface_requested.emit()
 	await get_tree().create_timer(1).timeout
 	var instance = list_with_taskitems.get_node(key.replace(" ", ""))
