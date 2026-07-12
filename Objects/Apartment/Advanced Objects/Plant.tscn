@@ -51,15 +51,17 @@ animation_on_ready = "0"
 metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 32
+scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_sjncj")
 animation = &"1"
-offset = Vector2(0, -195.24)
+offset = Vector2(0, -340.115)
 
 [node name="InteractablePlant" type="Area2D" parent="." unique_id=852102647 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
 script = ExtResource("5_isi0l")
 required_pickup = "WateringCan"
 remove_pickup_on_interaction = true
-timer = 1.0
+timer = 3.0
 animation_controller = NodePath("../AnimationController")
 popup_controller = NodePath("../PopupController")
 operational_costs_controller = NodePath("../OperationalCostsController")
@@ -81,10 +83,10 @@ popup = NodePath("../PopUp")
 metadata/_custom_type_script = "uid://cs1cwx0q8q24i"
 
 [node name="PopUp" parent="." unique_id=1171018397 instance=ExtResource("7_ik5si")]
-offset_left = 260.0
-offset_top = -463.0
-offset_right = 554.0
-offset_bottom = -263.0
+offset_left = 210.0
+offset_top = -733.00006
+offset_right = 504.0
+offset_bottom = -533.00006
 scale = Vector2(1.645, 1.645)
 
 [node name="OperationalCostsController" type="Node" parent="." unique_id=1463135971 node_paths=PackedStringArray("oc_label")]
@@ -93,10 +95,10 @@ oc_label = NodePath("../OperationalCostsCounter")
 metadata/_custom_type_script = "uid://b0rk8e7l8g8eb"
 
 [node name="OperationalCostsCounter" parent="." unique_id=2107821977 instance=ExtResource("9_7iwvh")]
-offset_left = -74.0
-offset_top = -689.0
-offset_right = 22.0
-offset_bottom = -629.0
+offset_left = -96.00001
+offset_top = -648.0
+offset_right = 27.999992
+offset_bottom = -588.0
 scale = Vector2(1.645, 1.645)
 
 [connection signal="body_entered" from="InteractablePlant" to="InteractablePlant" method="_on_body_entered"]

@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="14_bppkp"]
 [ext_resource type="Texture2D" uid="uid://cp7ja2culygbg" path="res://Assets/Objects/Living Room/Chair.png" id="17_cyjoc"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="19_j1367"]
+[ext_resource type="PackedScene" uid="uid://8lapwfq7pkqv" path="res://Objects/Apartment/Advanced Objects/Plant.tscn" id="21_r4c1v"]
 
 [sub_resource type="Gradient" id="Gradient_sdpas"]
 offsets = PackedFloat32Array(0.3676123, 0.83806145, 1)
@@ -90,6 +91,9 @@ polygon = PackedVector2Array(-844.8988, 444.37274, -826.611, 446.72968, -826, 45
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(234, 1100)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yf5fn"]
+polygon = PackedVector2Array(-70, -7, 42, -3, 50, -32, -74, -30)
 
 [node name="Livingroom" type="Node2D" unique_id=1190733353]
 
@@ -330,6 +334,13 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1625301013]
 position = Vector2(3073, 538)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Plant" parent="." unique_id=485165719 instance=ExtResource("21_r4c1v")]
+position = Vector2(-795, 1025)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Plant" unique_id=716119765]
+occluder = SubResource("OccluderPolygon2D_yf5fn")
+occluder_light_mask = 2
 
 [editable path="Background/Livingroom"]
 [editable path="Player"]
