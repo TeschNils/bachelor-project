@@ -25,14 +25,14 @@ func hide_popup():
 func set_generated_instruction_costs(format: String):
 	match format:
 		"text":
-			ai_energy.text = "1 wH"
-			ai_water.text = "text ml"
+			ai_energy.text = "1 Wh"
+			ai_water.text = "5 ml"
 		"image":
-			ai_energy.text = "60 wH"
-			ai_water.text = "image ml"
+			ai_energy.text = "3 Wh"
+			ai_water.text = "15 ml"
 		"video":
-			ai_energy.text = "19400 wH"
-			ai_water.text = "video ml"
+			ai_energy.text = "400 Wh"
+			ai_water.text = "1500 ml"
 	_show_ai_costs_container()
 	_calculate_popup_size()
 
