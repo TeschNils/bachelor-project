@@ -141,7 +141,6 @@ popup_controller = NodePath("../PopupController")
 operational_costs_controller = NodePath("../OperationalCostsController")
 object_name = "Washingmachine"
 object_description = "Washes and spins your clothes clean with an average runtime of 90 minutes. It is a heavy resource consumer that demands large amounts of both water and electricity per cycle."
-is_interactable = true
 show_popup = true
 crossout_task = true
 object_energy = 850

@@ -82,7 +82,6 @@ required_pickup = "DishesClean"
 remove_pickup_on_interaction = true
 animation_controller = NodePath("../AnimationController")
 object_name = "Cupboard"
-is_interactable = true
 crossout_task = true
 metadata/_custom_type_script = "uid://dv0drhjjc3jq3"
 

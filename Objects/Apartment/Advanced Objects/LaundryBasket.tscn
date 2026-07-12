@@ -49,15 +49,13 @@ metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
 light_mask = 16
 sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"0"
 offset = Vector2(0, -227.465)
 
-[node name="InteractableLaundryBasket" type="Area2D" parent="." unique_id=601036702 node_paths=PackedStringArray("animation_controller", "popup_controller", "operational_costs_controller") groups=["AdvancedObject"]]
+[node name="InteractableLaundryBasket" type="Area2D" parent="." unique_id=601036702 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
 script = ExtResource("9_qibai")
 animation_controller = NodePath("../AnimationController")
-popup_controller = NodePath("")
-operational_costs_controller = NodePath("")
 object_name = "Laundry Basket"
-is_interactable = true
 metadata/_custom_type_script = "uid://xohkfd16eps0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableLaundryBasket" unique_id=1605010346]

@@ -190,3 +190,12 @@ func _main():
 func _hallway():
 	SceneManager.instantiate_scene_requested.emit("Apartment")
 	SceneManager.swap_scene_requested.emit("Childsroom", "Hallway")
+	InteractionManager.fill_tasklist_requested.emit("Main")
+	
+	InteractionManager.enable_interactable_requested.emit("Cupboard")
+	InteractionManager.enable_interactable_requested.emit("Dishwasher")
+	InteractionManager.enable_interactable_requested.emit("DryingRack")
+	InteractionManager.enable_interactable_requested.emit("LaundryBasket")
+	InteractionManager.enable_interactable_requested.emit("Plant")
+	InteractionManager.enable_interactable_requested.emit("Toaster")
+	InteractionManager.enable_interactable_requested.emit("Washingmachine")

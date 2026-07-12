@@ -67,7 +67,6 @@ popup_controller = NodePath("../PopupController")
 operational_costs_controller = NodePath("../OperationalCostsController")
 object_name = "Plant"
 object_description = "A slow-growing, highly independent indoor tree that stores water in its swollen, bulbous trunk. It thrives in bright sun and can easily survive being forgotten for weeks, but it will instantly rot if drowned in water."
-is_interactable = true
 show_popup = true
 crossout_task = true
 object_water = 300

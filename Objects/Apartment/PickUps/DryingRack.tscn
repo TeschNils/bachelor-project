@@ -33,7 +33,6 @@ offset = Vector2(0, -105.865)
 [node name="PickUpObject" type="Area2D" parent="." unique_id=724093430 groups=["Pickup"]]
 script = ExtResource("3_7ryiy")
 object_name = "Drying Rack"
-is_interactable = true
 metadata/_custom_type_script = "uid://ba8kqa2bpcasf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpObject" unique_id=399754585]
