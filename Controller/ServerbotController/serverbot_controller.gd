@@ -75,6 +75,8 @@ func _on_object_put_down(object: Node):
 				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 			"left":
 				object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+			"":
+				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 		InteractionManager.module_placed.emit()
 
 func _on_remove_pickup_requested():

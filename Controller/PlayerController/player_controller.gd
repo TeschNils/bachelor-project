@@ -98,6 +98,8 @@ func _on_object_put_down(object: Node):
 				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 			"left":
 				object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+			"":
+				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 
 func _on_remove_pickup_requested():
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
