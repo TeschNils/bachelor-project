@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://c74ubkddra2i5" path="res://Assets/Objects/Living Room/Sofa_Table.png" id="12_lnpfk"]
 [ext_resource type="Texture2D" uid="uid://bcpgckfwyolr7" path="res://Assets/Objects/Living Room/Cupboard.png" id="13_01uwp"]
 [ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="14_bppkp"]
+[ext_resource type="PackedScene" uid="uid://cfje4ylkjw14v" path="res://Objects/Apartment/Advanced Objects/Cupboard.tscn" id="14_r4c1v"]
 [ext_resource type="Texture2D" uid="uid://cp7ja2culygbg" path="res://Assets/Objects/Living Room/Chair.png" id="17_cyjoc"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="19_j1367"]
 [ext_resource type="PackedScene" uid="uid://8lapwfq7pkqv" path="res://Objects/Apartment/Advanced Objects/Plant.tscn" id="21_r4c1v"]
@@ -188,10 +189,8 @@ position = Vector2(159, 826)
 scale = Vector2(1.27, 1.27)
 texture = ExtResource("8_cyjoc")
 
-[node name="Cupboard" type="Sprite2D" parent="MidBackground" unique_id=1408009316]
-light_mask = 2
-position = Vector2(-686, 558)
-texture = ExtResource("13_01uwp")
+[node name="Cupboard" parent="MidBackground" unique_id=1275732488 instance=ExtResource("14_r4c1v")]
+position = Vector2(-458, 558)
 
 [node name="Cactus" type="Sprite2D" parent="." unique_id=685957720]
 light_mask = 16

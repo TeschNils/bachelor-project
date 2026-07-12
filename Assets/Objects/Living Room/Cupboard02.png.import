@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcpgckfwyolr7"
-path="res://.godot/imported/Cupboard.png-97f023477f53422641ad02fe17a5e712.ctex"
+uid="uid://dt3wpgd7gbhju"
+path="res://.godot/imported/Cupboard02.png-a1afa53152591917374958467d8d28c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Objects/Living Room/Cupboard.png"
-dest_files=["res://.godot/imported/Cupboard.png-97f023477f53422641ad02fe17a5e712.ctex"]
+source_file="res://Assets/Objects/Living Room/Cupboard02.png"
+dest_files=["res://.godot/imported/Cupboard02.png-a1afa53152591917374958467d8d28c2.ctex"]
 
 [params]
 
