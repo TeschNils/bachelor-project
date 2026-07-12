@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://wkgbdecn7bl0" path="res://Assets/Objects/Hallway/Vase00.png" id="11_8eqvm"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="13_bchde"]
 [ext_resource type="Texture2D" uid="uid://biqyafym1mk0b" path="res://Assets/Objects/Hallway/Hallway_Carpet.png" id="13_bvmas"]
+[ext_resource type="PackedScene" uid="uid://m2y4yp4n2xpr" path="res://Objects/Apartment/PickUps/WateringCan.tscn" id="13_dcmyp"]
 
 [sub_resource type="Gradient" id="Gradient_wtx7u"]
 offsets = PackedFloat32Array(0, 0.213948, 1)
@@ -239,6 +240,9 @@ texture = ExtResource("11_8eqvm")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/Vase00" unique_id=1191189635]
 occluder = SubResource("OccluderPolygon2D_g4v7s")
+
+[node name="WateringCan" parent="BackMidGround" unique_id=1911039205 instance=ExtResource("13_dcmyp")]
+position = Vector2(35, 581)
 
 [node name="PlayerController" type="Node" parent="." unique_id=992756146 node_paths=PackedStringArray("player")]
 script = ExtResource("13_bchde")
