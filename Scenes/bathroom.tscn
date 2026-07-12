@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_j27k3"]
 [ext_resource type="PackedScene" uid="uid://dydqdbf1iw8eq" path="res://Objects/Apartment/Advanced Objects/Washingmachine.tscn" id="16_fdsbg"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="16_kn6ml"]
+[ext_resource type="PackedScene" uid="uid://c0dafy336s876" path="res://Objects/Apartment/Advanced Objects/LaundryBasket.tscn" id="16_rq8e3"]
 
 [sub_resource type="Gradient" id="Gradient_32235"]
 offsets = PackedFloat32Array(0, 0.0011820331, 0.7789598, 1)
@@ -179,6 +180,10 @@ region_rect = Rect2(0, 0, 256, 217.59996)
 
 [node name="Washingmachine" parent="MidBackground" unique_id=1275732488 instance=ExtResource("16_fdsbg")]
 position = Vector2(2396.28, 736)
+
+[node name="LaundryBasket" parent="MidBackground" unique_id=1429209848 instance=ExtResource("16_rq8e3")]
+position = Vector2(2803, 934)
+scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CeilingLamp" type="PointLight2D" parent="." unique_id=1761372042]
 position = Vector2(1223, -157)
