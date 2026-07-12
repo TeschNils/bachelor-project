@@ -131,6 +131,9 @@ light_mask = 2
 position = Vector2(-73, 565)
 texture = ExtResource("5_kn6ml")
 
+[node name="DryingRack" parent="BackMidground" unique_id=1911039205 instance=ExtResource("11_etkwd")]
+position = Vector2(3140.0002, 810.00006)
+
 [node name="MidBackground" type="Parallax2D" parent="." unique_id=1359912894]
 scroll_scale = Vector2(0.93, 0.93)
 
@@ -145,9 +148,6 @@ light_mask = 16
 position = Vector2(-85.00009, 614.00006)
 scale = Vector2(1.565, 1.565)
 texture = ExtResource("2_21tks")
-
-[node name="DryingRack" parent="MidBackground" unique_id=1911039205 instance=ExtResource("11_etkwd")]
-position = Vector2(2775.28, 816)
 
 [node name="BathroomLamp00" type="Sprite2D" parent="MidBackground" unique_id=1058391215]
 position = Vector2(1129.28, 195)
@@ -186,7 +186,7 @@ position = Vector2(2803, 934)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CeilingLamp" type="PointLight2D" parent="." unique_id=1761372042]
-position = Vector2(1223, -157)
+position = Vector2(1470, -157)
 scale = Vector2(1.585, 1.585)
 color = Color(1, 0.888105, 0.5375, 1)
 energy = 0.67
@@ -211,7 +211,7 @@ position = Vector2(520, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -690
-limit_right = 3207
+limit_right = 3512
 
 [node name="LightOccluder2D" parent="Player" index="6" unique_id=1989012890]
 visible = false
@@ -239,7 +239,7 @@ position = Vector2(-684, 562.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=616036485]
-position = Vector2(3205, 562.5)
+position = Vector2(3500, 562.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [editable path="Background/Bathroom"]
