@@ -33,6 +33,8 @@ func _check_for_io():
 	for i in InteractionManager.current_interactable_list:
 		if i is InteractableAnimation and i.is_interactable:
 			return true
+		elif i is InteractableDoor and i.is_interactable:
+			return true
 	return false
 
 func _on_body_entered(body: Node2D) -> void:
