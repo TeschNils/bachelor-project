@@ -21,6 +21,8 @@ func interact():
 				if show_popup:
 					operational_costs_controller.hide_oc_label()
 					operational_costs_controller.reset_oc_label()
+					if not InteractionManager.current_interactable_list.is_empty() and show_popup:
+						popup_controller.show_popup()
 				if crossout_task:
 					InteractionManager.cross_out_task_requested.emit(object_name)
 			InteractionManager.evaluate_highest_priority_interaction()

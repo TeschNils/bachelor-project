@@ -34,6 +34,8 @@ func interact():
 			animation_controller.play(str(current_state) + ".1")
 			InteractionManager.evaluate_highest_priority_interaction()
 		4:
+			if not InteractionManager.current_interactable_list.is_empty() and show_popup:
+				popup_controller.show_popup()
 			current_state += 1
 			animation_controller.play(str(current_state))
 			InteractionManager.update_operational_costs_requested.emit(object_energy + ai_energy, object_water + ai_water)
