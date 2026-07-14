@@ -17,7 +17,7 @@ class_name HUDController extends Node
 @onready var global_consumption_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer")
 
 @onready var controls_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ControlsButton")
-@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
+@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TasklistButton")
 
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
 @onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
