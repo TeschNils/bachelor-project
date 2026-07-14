@@ -56,6 +56,7 @@ offset = Vector2(0, -227.465)
 script = ExtResource("9_qibai")
 animation_controller = NodePath("../AnimationController")
 object_name = "Laundry Basket"
+is_interactable = true
 metadata/_custom_type_script = "uid://xohkfd16eps0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableLaundryBasket" unique_id=1605010346]
