@@ -369,6 +369,7 @@ stretch_mode = 5
 
 [node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1608119913]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(101, 34)
 layout_mode = 2
 size_flags_horizontal = 4
