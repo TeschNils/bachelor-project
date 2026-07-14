@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dgp8r1xokqxat" path="res://Assets/UI/Icons/Bolt.png" id="1_1rc8h"]
 [ext_resource type="Theme" uid="uid://b6e1wevjj2f4s" path="res://Themes/Mono/h0_rubik_mono.theme" id="2_qod3x"]
+[ext_resource type="Texture2D" uid="uid://2so1ra80gj2n" path="res://Assets/UI/Icons/Wh_Energy_Icon.png" id="3_a3wh3"]
 [ext_resource type="Texture2D" uid="uid://dao0xd0bctawa" path="res://Assets/UI/Panels/Costs_Panel_Energy_Main.png" id="3_nc7xe"]
 [ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="4_1rc8h"]
 [ext_resource type="Texture2D" uid="uid://yhxu6uqc2w4n" path="res://Assets/UI/Icons/Waterdrop.png" id="5_qod3x"]
+[ext_resource type="Texture2D" uid="uid://sdlh7be35lwg" path="res://Assets/UI/Icons/Ml_Water_Icon.png" id="6_a3wh3"]
+[ext_resource type="Texture2D" uid="uid://cx8poidque2jn" path="res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png" id="6_jsyee"]
 [ext_resource type="Texture2D" uid="uid://byfwc6qdsmur5" path="res://Assets/UI/Panels/Unit_Panel_Secondary.png" id="6_nc7xe"]
 [ext_resource type="Texture2D" uid="uid://b23uwvjmhu8ku" path="res://Assets/UI/Icons/Tasklist_Icon_Pressed.png" id="7_1rc8h"]
 [ext_resource type="Texture2D" uid="uid://bfygcvw651gf0" path="res://Assets/UI/Icons/Tasklist_Icon_Normal.png" id="7_a3wh3"]
@@ -13,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="8_a3wh3"]
 [ext_resource type="Texture2D" uid="uid://ccusgh66cby8t" path="res://Assets/UI/Icons/Controls_Icon_Pressed.png" id="8_lqvkh"]
 [ext_resource type="Texture2D" uid="uid://dpx37mee0digu" path="res://Assets/UI/Panels/Costs_Panel_Water_Main.png" id="10_26xv8"]
+[ext_resource type="Texture2D" uid="uid://b60nm4w2lf0vb" path="res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png" id="13_x5lyi"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
 device = -1
@@ -128,7 +132,10 @@ size_flags_vertical = 4
 [node name="EnergyButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control" unique_id=870630478]
 unique_name_in_owner = true
 layout_mode = 2
-texture_normal = ExtResource("3_5bqoq")
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_a3wh3")
+texture_pressed = ExtResource("6_jsyee")
+texture_hover = ExtResource("6_jsyee")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -261,7 +268,10 @@ size_flags_vertical = 4
 [node name="WaterButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control" unique_id=218181619]
 unique_name_in_owner = true
 layout_mode = 2
-texture_normal = ExtResource("3_5bqoq")
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_a3wh3")
+texture_pressed = ExtResource("13_x5lyi")
+texture_hover = ExtResource("13_x5lyi")
 ignore_texture_size = true
 stretch_mode = 0
 
