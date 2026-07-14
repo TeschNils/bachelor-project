@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://db0wiepk3uig8" path="res://Assets/Objects/Hallway/Hanging_Plant01.png" id="6_tu15o"]
 [ext_resource type="Texture2D" uid="uid://c75siykbeotu7" path="res://Assets/Objects/Hallway/Helmet_Shelf.png" id="8_bchde"]
 [ext_resource type="Texture2D" uid="uid://dycxwg4pj3nj6" path="res://Assets/Objects/Hallway/Side_Table.png" id="9_dcmyp"]
+[ext_resource type="PackedScene" uid="uid://bwx8iqfxoo43t" path="res://Objects/Apartment/Advanced Objects/Intercom.tscn" id="10_8eqvm"]
 [ext_resource type="Texture2D" uid="uid://y10tpstq8wk3" path="res://Assets/Objects/Hallway/Vase01.png" id="10_olnio"]
 [ext_resource type="Texture2D" uid="uid://wkgbdecn7bl0" path="res://Assets/Objects/Hallway/Vase00.png" id="11_8eqvm"]
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="13_bchde"]
@@ -199,11 +200,11 @@ scale = Vector2(1.1157554, 1.1157554)
 texture = ExtResource("5_wlew8")
 
 [node name="Wardrobe" type="Sprite2D" parent="Background" unique_id=853452011]
-position = Vector2(3058, 451)
+position = Vector2(3267, 451)
 texture = ExtResource("6_mp8o8")
 
 [node name="HallwayCarpet" type="Sprite2D" parent="Background" unique_id=563316778]
-position = Vector2(2988, 965)
+position = Vector2(3134, 965)
 texture = ExtResource("13_bvmas")
 
 [node name="Vase01" type="Sprite2D" parent="Background" unique_id=1980861028]
@@ -215,8 +216,11 @@ texture = ExtResource("10_olnio")
 occluder = SubResource("OccluderPolygon2D_yf5fn")
 
 [node name="HelmetShelf" type="Sprite2D" parent="Background" unique_id=1582858973]
-position = Vector2(3057, 419)
+position = Vector2(3266, 419)
 texture = ExtResource("8_bchde")
+
+[node name="Intercom" parent="Background" unique_id=1275732488 instance=ExtResource("10_8eqvm")]
+position = Vector2(2869, 426)
 
 [node name="BackMidGround" type="Parallax2D" parent="." unique_id=1924453207]
 scroll_scale = Vector2(0.93, 0.93)
@@ -250,11 +254,11 @@ player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("3_i6vy2")]
-position = Vector2(-1149, 990)
+position = Vector2(-1126, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -2240
-limit_right = 3530
+limit_right = 3736
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=725257674]
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
@@ -275,7 +279,7 @@ texture_scale = 50.0
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1027850526]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=124963313]
-position = Vector2(3555.5, 541.5)
+position = Vector2(3760, 541.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=403695098]

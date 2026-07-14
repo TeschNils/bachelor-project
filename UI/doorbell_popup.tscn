@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bpd1p8kmhpicb"]
+
+[ext_resource type="Texture2D" uid="uid://slo07brxmrnn" path="res://Assets/UI/Panels/Doorbell_Panel.png" id="1_3lgip"]
+[ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_3lgip"]
+
+[node name="DoorbellPopUp" type="CanvasLayer" unique_id=737125543]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1705289890]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -83.0
+offset_bottom = 83.00006
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=165325563]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("1_3lgip")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/TextureRect" unique_id=400208959]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/TextureRect/MarginContainer" unique_id=949767294]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_3lgip")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
+text = "Rrrrring..."
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

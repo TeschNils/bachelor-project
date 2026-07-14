@@ -8,7 +8,9 @@
 [ext_resource type="Script" uid="uid://b6sarcpx8nyae" path="res://Controller/TaskListInterfaceController/tasklist_interface_controller.gd" id="6_boddp"]
 [ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
 [ext_resource type="Script" uid="uid://lsgadml4nlh5" path="res://Controller/crt_shader_controller.gd" id="8_5keml"]
+[ext_resource type="Script" uid="uid://drhijoqpjty2s" path="res://Controller/DoorbellPopUpController/doorbell_pop_up_controller.gd" id="8_538x7"]
 [ext_resource type="Shader" uid="uid://b7ywwkdwjh8a1" path="res://server_room.gdshader" id="8_hjttc"]
+[ext_resource type="PackedScene" uid="uid://bpd1p8kmhpicb" path="res://UI/doorbell_popup.tscn" id="9_j4icv"]
 [ext_resource type="Texture2D" uid="uid://cw3yqjsum564r" path="res://Assets/UI/Panels/Hint_Panel.png" id="10_7hdbo"]
 [ext_resource type="Script" uid="uid://bl1dj1udjwo2c" path="res://Controller/HintController/hint_controller.gd" id="10_61e3u"]
 [ext_resource type="Script" uid="uid://cwajj4tepbh2p" path="res://touch_controls.gd" id="10_w7jjp"]
@@ -85,6 +87,14 @@ tasklist_interface = NodePath("TaskListInterface")
 metadata/_custom_type_script = "uid://b6sarcpx8nyae"
 
 [node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
+
+[node name="DoorbellPopUpController" type="Node" parent="." unique_id=827040588 node_paths=PackedStringArray("doorbell_canvaslayer")]
+script = ExtResource("8_538x7")
+doorbell_canvaslayer = NodePath("DoorbellPopUp")
+play_ring = true
+metadata/_custom_type_script = "uid://drhijoqpjty2s"
+
+[node name="DoorbellPopUp" parent="DoorbellPopUpController" unique_id=737125543 instance=ExtResource("9_j4icv")]
 
 [node name="SkipButton" type="CanvasLayer" parent="." unique_id=776242477 node_paths=PackedStringArray("skip_button")]
 script = ExtResource("19_ulmbs")

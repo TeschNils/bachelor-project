@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bwx8iqfxoo43t"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_chcfk"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_0pajh"]
+[ext_resource type="Texture2D" uid="uid://hq07kfp8cpk3" path="res://Assets/Objects/Hallway/Intercom.png" id="3_xs87x"]
+[ext_resource type="Script" uid="uid://ccwo4lh3qgaen" path="res://Interactables/Intercom/interactable_intercom.gd" id="5_chcfk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chcfk"]
+atlas = ExtResource("3_xs87x")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chcfk")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(128, 943)
+
+[node name="Intercom" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_chcfk")
+interactable = NodePath("InteractableIntercom")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_0pajh")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
+scale = Vector2(0.72, 0.72)
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"0"
+
+[node name="InteractableIntercom" type="Area2D" parent="." unique_id=1134023099 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
+script = ExtResource("5_chcfk")
+animation_controller = NodePath("../AnimationController")
+object_name = "Intercom"
+metadata/_custom_type_script = "uid://ccwo4lh3qgaen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableIntercom" unique_id=1605010346]
+position = Vector2(1, 469)
+shape = SubResource("RectangleShape2D_parxu")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1873654369]
+position = Vector2(-628, -9)
+
+[node name="DoorBellFullyVisible" type="VisibleOnScreenNotifier2D" parent="." unique_id=1084950259]
+position = Vector2(326, -272)
+rect = Rect2(0, 0, 46, 54)
+
+[connection signal="body_entered" from="InteractableIntercom" to="InteractableIntercom" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableIntercom" to="InteractableIntercom" method="_on_body_exited"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="InteractableIntercom" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="InteractableIntercom" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="screen_entered" from="DoorBellFullyVisible" to="InteractableIntercom" method="_on_door_bell_fully_visible_screen_entered"]
+[connection signal="screen_exited" from="DoorBellFullyVisible" to="InteractableIntercom" method="_on_door_bell_fully_visible_screen_exited"]

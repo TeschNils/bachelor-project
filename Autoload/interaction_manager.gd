@@ -10,6 +10,11 @@ signal interaction_ended(object: String)
 signal enable_interactable_requested(target: String)
 signal disable_interactable_requested(target: String)
 signal generated_instruction_costs_requested(target: String, type: String)
+signal intercom_answered
+signal intercom_registered(object: Node2D)
+signal intercom_unregistered
+signal doorbell_popup_anchored
+signal doorbell_popup_released
 #Server
 signal add_module_requested(target: Interactable)
 signal remove_module_requested(target: Interactable)
@@ -40,6 +45,7 @@ signal skip_button_requested(context: String)
 signal hide_skip_button_requested
 signal skip_button_pressed(context: String)
 signal show_hints_requested
+signal show_doorbell_popup_requested
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested

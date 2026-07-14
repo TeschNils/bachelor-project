@@ -7,6 +7,7 @@ var is_serverroom: bool = false
 var is_first_time_serverroom: bool = true
 var tutorial_skipped: bool = false
 var show_hints: bool = false
+var tasks: Array = ["Toaster", "Washingmachine", "DryingRack", "Dishwasher", "Cupboard", "Plant"]
 
 signal next_scene_requested
 signal talking_ended
@@ -18,6 +19,7 @@ func _ready() -> void:
 	self.next_scene_requested.connect(_play_next_scene)
 	self.start_dialog_requested.connect(_dialog)
 	InteractionManager.skip_button_pressed.connect(_on_skip_button_pressed)
+InteractionManager.task_crossed_out.connect(_on_task_crossed_out)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
@@ -40,6 +42,12 @@ func _run_game(scene: int = 0):
 			_main()
 		Apartment.SERVERROOM:
 			_serverroom()
+
+func _on_task_crossed_out(task: String):
+	tasks.erase(task)
+	if tasks.is_empty():
+		InteractionManager.show_doorbell_popup_requested.emit()
+		InteractionManager.enable_interactable_requested.emit("Intercom")
 
 func _activate_task(task: String):
 	InteractionManager.instantiate_task_requested.emit(task)
