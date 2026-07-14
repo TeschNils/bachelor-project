@@ -344,11 +344,12 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
+[node name="TasklistButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_4tpbx")
 texture_normal = ExtResource("7_a3wh3")
 texture_pressed = ExtResource("7_1rc8h")
@@ -361,6 +362,7 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_gb73w")
 texture_pressed = ExtResource("8_lqvkh")
 texture_hover = ExtResource("8_lqvkh")

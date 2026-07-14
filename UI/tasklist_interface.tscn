@@ -70,6 +70,7 @@ alignment = 2
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_127qo")
 texture_normal = ExtResource("3_aurow")
 texture_pressed = ExtResource("4_127qo")

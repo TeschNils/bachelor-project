@@ -94,6 +94,7 @@ layout_mode = 2
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/QButton" unique_id=1322907488]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_w3qii")
 texture_normal = ExtResource("2_creof")
 texture_pressed = ExtResource("3_82v6x")
@@ -131,6 +132,7 @@ layout_mode = 2
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/RButton" unique_id=1351848]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_30p0r")
 texture_normal = ExtResource("5_psn42")
 texture_pressed = ExtResource("7_o87h5")
@@ -147,6 +149,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -194,6 +197,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -241,6 +245,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -320,6 +325,7 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("3_rw1yp")
 texture_normal = ExtResource("16_fhmo3")
 texture_pressed = ExtResource("17_u3mic")
