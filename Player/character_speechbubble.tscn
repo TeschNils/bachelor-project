@@ -31,6 +31,7 @@ texture = ExtResource("2_vqgl2")
 metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="TextLabel" type="RichTextLabel" parent="TextureMarginContainer" unique_id=1782678619]
+light_mask = 16
 z_index = 3
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
