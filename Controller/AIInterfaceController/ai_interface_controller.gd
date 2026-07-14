@@ -100,9 +100,16 @@ func _set_selection_instruction():
 
 func _set_generated_instruction():
 	gi_headline.text = "Generated Instruction: How To " + AIManager.get_task_value()
-	for key in instruction_images:
-		if key == AIManager.get_task_key():
-			gi_image.texture = instruction_images[key][AIManager.get_format()]
+	#for key in instruction_images:
+		#if key == AIManager.get_task_key():
+			#gi_image.texture = instruction_images[key][AIManager.get_format()]
+	match AIManager.get_format():
+		"text":
+			gi_image.texture = load("res://Assets/UI/Icons/Preview_Text.png")
+		"image":
+			gi_image.texture = load("res://Assets/UI/Icons/Preview_Image.png")
+		"video":
+			gi_image.texture = load("res://Assets/UI/Icons/Preview_Video.png")
 
 func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
