@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="13_bchde"]
 [ext_resource type="Texture2D" uid="uid://biqyafym1mk0b" path="res://Assets/Objects/Hallway/Hallway_Carpet.png" id="13_bvmas"]
 [ext_resource type="PackedScene" uid="uid://m2y4yp4n2xpr" path="res://Objects/Apartment/PickUps/WateringCan.tscn" id="13_dcmyp"]
+[ext_resource type="PackedScene" uid="uid://dg65sqg2m75g6" path="res://Player/dad.tscn" id="17_bvmas"]
+[ext_resource type="PackedScene" uid="uid://demr8rimki0ru" path="res://Player/mum.tscn" id="18_1nf50"]
 
 [sub_resource type="Gradient" id="Gradient_wtx7u"]
 offsets = PackedFloat32Array(0, 0.213948, 1)
@@ -63,7 +65,7 @@ offset = Vector2(512, 540)
 scroll_scale = Vector2(0.9, 0.9)
 
 [node name="Kitchen" parent="Background" unique_id=562266125 instance=ExtResource("2_cd346")]
-position = Vector2(-525, 846)
+position = Vector2(-850, 846)
 
 [node name="InteractableDoor" parent="Background/Kitchen" index="1" unique_id=730381601]
 from_room = "Hallway"
@@ -72,7 +74,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Kitchen"
 
 [node name="Livingroom" parent="Background" unique_id=471183355 instance=ExtResource("2_cd346")]
-position = Vector2(427, 846)
+position = Vector2(102, 846)
 
 [node name="InteractableDoor" parent="Background/Livingroom" index="1" unique_id=730381601]
 from_room = "Hallway"
@@ -81,7 +83,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Livingroom"
 
 [node name="Office" parent="Background" unique_id=1892359888 instance=ExtResource("2_cd346")]
-position = Vector2(1630, 846)
+position = Vector2(1305, 846)
 
 [node name="InteractableDoor" parent="Background/Office" index="1" unique_id=730381601]
 from_room = "Hallway"
@@ -90,7 +92,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Office"
 
 [node name="Bathroom" parent="Background" unique_id=1975041442 instance=ExtResource("2_cd346")]
-position = Vector2(2437, 846)
+position = Vector2(2112, 846)
 
 [node name="InteractableDoor" parent="Background/Bathroom" index="1" unique_id=730381601]
 from_room = "Hallway"
@@ -99,7 +101,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Bathroom"
 
 [node name="Childsroom" parent="Background" unique_id=1026194551 instance=ExtResource("2_cd346")]
-position = Vector2(-1126, 846)
+position = Vector2(-1451, 846)
 
 [node name="InteractableDoor" parent="Background/Childsroom" index="1" unique_id=730381601]
 from_room = "Hallway"
@@ -108,7 +110,7 @@ is_interactable = true
 hud_interaction_text = "[F] Enter Nursery"
 
 [node name="HallwayLamp" type="Sprite2D" parent="Background" unique_id=1224546131]
-position = Vector2(-34, 308)
+position = Vector2(-359, 308)
 texture = ExtResource("3_4c7va")
 
 [node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp" unique_id=1173832950]
@@ -129,7 +131,7 @@ texture = ExtResource("4_kvw4f")
 texture_scale = 1.86
 
 [node name="HallwayLamp2" type="Sprite2D" parent="Background" unique_id=1349996450]
-position = Vector2(1259, 308)
+position = Vector2(934, 308)
 texture = ExtResource("3_4c7va")
 
 [node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp2" unique_id=1428069892]
@@ -151,7 +153,7 @@ texture = ExtResource("4_kvw4f")
 texture_scale = 1.86
 
 [node name="HallwayLamp3" type="Sprite2D" parent="Background" unique_id=646407634]
-position = Vector2(2055, 308)
+position = Vector2(1730, 308)
 texture = ExtResource("3_4c7va")
 
 [node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp3" unique_id=1586572584]
@@ -173,7 +175,7 @@ texture = ExtResource("4_kvw4f")
 texture_scale = 1.86
 
 [node name="HallwayLamp4" type="Sprite2D" parent="Background" unique_id=1755097862]
-position = Vector2(-1584, 308)
+position = Vector2(-1909, 308)
 texture = ExtResource("3_4c7va")
 
 [node name="LampGlare" type="PointLight2D" parent="Background/HallwayLamp4" unique_id=1956614743]
@@ -195,12 +197,12 @@ texture = ExtResource("4_kvw4f")
 texture_scale = 1.86
 
 [node name="HallwayMirror" type="Sprite2D" parent="Background" unique_id=1360869293]
-position = Vector2(963, 463)
+position = Vector2(638, 463)
 scale = Vector2(1.1157554, 1.1157554)
 texture = ExtResource("5_wlew8")
 
 [node name="Wardrobe" type="Sprite2D" parent="Background" unique_id=853452011]
-position = Vector2(3267, 451)
+position = Vector2(3013, 451)
 texture = ExtResource("6_mp8o8")
 
 [node name="HallwayCarpet" type="Sprite2D" parent="Background" unique_id=563316778]
@@ -209,29 +211,29 @@ texture = ExtResource("13_bvmas")
 
 [node name="Vase01" type="Sprite2D" parent="Background" unique_id=1980861028]
 light_mask = 2
-position = Vector2(1163, 782)
+position = Vector2(838, 782)
 texture = ExtResource("10_olnio")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Background/Vase01" unique_id=1668115690]
 occluder = SubResource("OccluderPolygon2D_yf5fn")
 
 [node name="HelmetShelf" type="Sprite2D" parent="Background" unique_id=1582858973]
-position = Vector2(3266, 419)
+position = Vector2(3012, 419)
 texture = ExtResource("8_bchde")
 
 [node name="Intercom" parent="Background" unique_id=1275732488 instance=ExtResource("10_8eqvm")]
-position = Vector2(2869, 426)
+position = Vector2(2503, 426)
 
 [node name="BackMidGround" type="Parallax2D" parent="." unique_id=1924453207]
 scroll_scale = Vector2(0.93, 0.93)
 
 [node name="HangingPlant01" type="Sprite2D" parent="BackMidGround" unique_id=1895336192]
-position = Vector2(1052, 269)
+position = Vector2(727, 269)
 texture = ExtResource("6_tu15o")
 
 [node name="SideTable" type="Sprite2D" parent="BackMidGround" unique_id=320833335]
 light_mask = 2
-position = Vector2(-65, 659)
+position = Vector2(-390, 659)
 texture = ExtResource("9_dcmyp")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/SideTable" unique_id=368497575]
@@ -239,14 +241,14 @@ occluder = SubResource("OccluderPolygon2D_57qmd")
 
 [node name="Vase00" type="Sprite2D" parent="BackMidGround" unique_id=1066164457]
 light_mask = 2
-position = Vector2(1239, 837)
+position = Vector2(914, 837)
 texture = ExtResource("11_8eqvm")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BackMidGround/Vase00" unique_id=1191189635]
 occluder = SubResource("OccluderPolygon2D_g4v7s")
 
 [node name="WateringCan" parent="BackMidGround" unique_id=1911039205 instance=ExtResource("13_dcmyp")]
-position = Vector2(35, 581)
+position = Vector2(-290, 581)
 
 [node name="PlayerController" type="Node" parent="." unique_id=992756146 node_paths=PackedStringArray("player")]
 script = ExtResource("13_bchde")
@@ -254,7 +256,7 @@ player = NodePath("../Player")
 metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("3_i6vy2")]
-position = Vector2(-1126, 990)
+position = Vector2(-1451, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -2240
@@ -285,6 +287,13 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=403695098]
 position = Vector2(-2266, 541.5)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Dad" parent="." unique_id=1206491169 instance=ExtResource("17_bvmas")]
+position = Vector2(2988, 984)
+frame_progress = 0.0
+
+[node name="Mum" parent="." unique_id=140282501 instance=ExtResource("18_1nf50")]
+position = Vector2(3130, 990)
 
 [editable path="Background/Kitchen"]
 [editable path="Background/Livingroom"]

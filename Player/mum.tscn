@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://demr8rimki0ru"]
+
+[ext_resource type="Texture2D" uid="uid://cfvxmnxphawgm" path="res://Assets/Character/Parents/Mum_Idle00.png" id="1_iyxbh"]
+[ext_resource type="Texture2D" uid="uid://df5yyyovo8clm" path="res://Assets/Character/Parents/Mum_Idle01.png" id="2_dfqap"]
+[ext_resource type="Script" uid="uid://btfrp5xkowxjo" path="res://Player/mum.gd" id="3_iyxbh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8dv5"]
+atlas = ExtResource("1_iyxbh")
+region = Rect2(0, 0, 512, 769)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2led"]
+atlas = ExtResource("2_dfqap")
+region = Rect2(0, 0, 512, 769)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8dv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2led")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Mum" type="AnimatedSprite2D" unique_id=140282501]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.97196215
+offset = Vector2(0, -350)
+script = ExtResource("3_iyxbh")
+
+[node name="Marker" type="Marker2D" parent="." unique_id=613896445]
+position = Vector2(-530, -800)

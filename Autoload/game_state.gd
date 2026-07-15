@@ -8,6 +8,8 @@ var is_first_time_serverroom: bool = true
 var tutorial_skipped: bool = false
 var show_hints: bool = false
 var tasks: Array = ["Toaster", "Washingmachine", "DryingRack", "Dishwasher", "Cupboard", "Plant"]
+var speechbubble_marker_mum: Marker2D = null
+var speechbubble_marker_dad: Marker2D = null
 
 signal next_scene_requested
 signal talking_ended
@@ -20,6 +22,7 @@ func _ready() -> void:
 	self.start_dialog_requested.connect(_dialog)
 	InteractionManager.skip_button_pressed.connect(_on_skip_button_pressed)
 InteractionManager.task_crossed_out.connect(_on_task_crossed_out)
+InteractionManager.intercom_answered.connect(_end)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
@@ -86,7 +89,7 @@ func _skip_tutorial():
 	for t in ["Dresser", "ToyBox", "Bookshelf", "DrawingTable"]:
 		InteractionManager.cross_out_task_requested.emit(t)
 
-	GameState.dialog_jump_requested.emit(27)
+	GameState.dialog_jump_requested.emit(28)
 	await InteractionManager.hide_tasklist_interface_requested
 
 	InteractionManager.freeze_player_requested.emit()
@@ -203,7 +206,59 @@ func _hallway():
 	InteractionManager.enable_interactable_requested.emit("Cupboard")
 	InteractionManager.enable_interactable_requested.emit("Dishwasher")
 	InteractionManager.enable_interactable_requested.emit("DryingRack")
-	InteractionManager.enable_interactable_requested.emit("LaundryBasket")
 	InteractionManager.enable_interactable_requested.emit("Plant")
 	InteractionManager.enable_interactable_requested.emit("Toaster")
 	InteractionManager.enable_interactable_requested.emit("Washingmachine")
+	
+	InteractionManager.cross_out_task_requested.emit("Cupboard")
+	InteractionManager.cross_out_task_requested.emit("Dishwasher")
+	InteractionManager.cross_out_task_requested.emit("DryingRack")
+	InteractionManager.cross_out_task_requested.emit("Plant")
+	InteractionManager.cross_out_task_requested.emit("Toaster")
+	InteractionManager.cross_out_task_requested.emit("Washingmachine")
+	
+	self.dialog_jump_requested.emit(39)
+
+func _end():
+	InteractionManager.freeze_player_requested.emit()
+	InteractionManager.hide_global_consumption_container_requested.emit()
+	InteractionManager.hide_tasklist_button_requested.emit()
+	self.dialog_jump_requested.emit(39)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true, true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true, true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_dad.get_global_position(), true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true, true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_dad.get_global_position(), true)
+	
+	_dialog()
+	await self.talking_ended
+	InteractionManager.change_speechbubble_position_requested.emit(speechbubble_marker_mum.get_global_position(), true, true)
+	
+	_dialog()
+	await self.talking_ended
+
+func _credits():
+	pass

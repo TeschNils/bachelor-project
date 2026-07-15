@@ -58,8 +58,40 @@ var textlines: Dictionary[int, String] = {
 	34: "Hmm[bounce]...[/bounce] Dad always talks about that smart AI helper on his computer.",
 	35: "He uses it to learn complicated computer stuff he doesn't know yet.",
 	36: "Maybe the computer in the office can help me too!",
-	37: "Yes! Let's go to the office and ask the AI how to do the laundry!",
-	38: "break"
+	37: "Yes! Let's go to the office and ask the Computer how to do the laundry!",
+	38: "break",
+	
+	39: "Mum? Dad? Is that you?",
+	40: "break",
+	
+	41: "We're home, sweetheart! We... wait, what is this?",
+	42: "[shake rate=30.0 level=10 connected=1]Has everything... already been taken care of?[/shake] The dishes are put away, the plant is watered...",
+	43: "And the laundry is washed and hanging up to dry! How on earth did you do all of this?",
+	44: "break",
+	
+	45: "[bounce speed=8.0 height=12.0 freq=0.3]Ta-daaa![/bounce] Princess Klara successfully saved the kingdom from the chaos! I finished all my royal chores!",
+	46: "break",
+	
+	47: "But how did you know how to do all of this?",
+	48: "break",
+	
+	49: "I didn't know how everything worked at first, so I asked the smart helper on Dad's computer! Just like you always do.",
+	50: "break",
+	
+	51: "[bounce]Haha[/bounce] That is very clever of you, but next time you should ask us first before talking to the AI.",
+	52: "Generating those smart answers actually consumes a huge amount of energy and water, especially when you ask for videos.",
+	53: "That is why we always need to think carefully if we really need an AI, or if a simple search on the internet is already enough.",
+	54: "break",
+	
+	55: "Oh, Dad... I didn't know that. I'm so sorry! I hope I didn't waste too much water and energy.",
+	56: "break",
+	
+	57: "Don't worry, sweetie, it is not that bad. Next time, I can explain to you exactly how much resources different tasks use.",
+	58: "I believe that anyone who uses AI should also understand the environmental footprint of their usage.",
+	59: "break",
+	
+	60: "Alright! But can we please play royal family now? You can be the brave knight, Mum is the queen, and I am the princess!",
+	61: "break"
 }
 
 var tween: Tween
@@ -68,6 +100,7 @@ var is_processing_dialog: bool = false
 
 func _ready() -> void:
 	InteractionManager.player_talking_enabled.connect(_start_speech)
+	InteractionManager.change_speechbubble_position_requested.connect(_on_change_speechbubble_position_requested)
 	GameState.next_line_requested.connect(_start_speech)
 	GameState.dialog_jump_requested.connect(_jump_to_line)
 	hide_speechbubble()
@@ -128,3 +161,13 @@ func _jump_to_line(line: int):
 	hide_speechbubble()
 	GameState.is_player_talking = false
 	current_line = line
+
+func _on_change_speechbubble_position_requested(position: Vector2, is_flipped_h: bool, reset_position: bool = false):
+	character_speechbubble.set_global_position(position)
+	if is_flipped_h:
+		character_speechbubble.get_node("TextureMarginContainer").flip_h = true
+		character_speechbubble.get_node("TextureRect").flip_h = true
+	if not reset_position:
+		character_speechbubble.set_global_position(position)
+	else:
+		character_speechbubble.position = Vector2(-580.0, -496.0)
