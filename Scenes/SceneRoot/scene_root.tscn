@@ -81,21 +81,6 @@ metadata/_custom_type_script = "uid://cb7s2m736q8fc"
 
 [node name="AIInterface" parent="AIInterfaceController" unique_id=1652991902 instance=ExtResource("5_qwpja")]
 
-[node name="TaskListInterfaceController" type="Node" parent="." unique_id=1753289362 node_paths=PackedStringArray("tasklist_interface")]
-script = ExtResource("6_boddp")
-tasklist_interface = NodePath("TaskListInterface")
-metadata/_custom_type_script = "uid://b6sarcpx8nyae"
-
-[node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
-
-[node name="DoorbellPopUpController" type="Node" parent="." unique_id=827040588 node_paths=PackedStringArray("doorbell_canvaslayer")]
-script = ExtResource("8_538x7")
-doorbell_canvaslayer = NodePath("DoorbellPopUp")
-play_ring = true
-metadata/_custom_type_script = "uid://drhijoqpjty2s"
-
-[node name="DoorbellPopUp" parent="DoorbellPopUpController" unique_id=737125543 instance=ExtResource("9_j4icv")]
-
 [node name="SkipButton" type="CanvasLayer" parent="." unique_id=776242477 node_paths=PackedStringArray("skip_button")]
 script = ExtResource("19_ulmbs")
 skip_button = NodePath("MarginContainer/TextureButton")
@@ -106,9 +91,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -64.0
-offset_bottom = 64.0
+offset_left = -448.0
+offset_top = -223.0
+offset_bottom = -95.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/margin_right = 128
@@ -120,6 +105,22 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("19_7rw2f")
 ignore_texture_size = true
 stretch_mode = 4
+
+[node name="TaskListInterfaceController" type="Node" parent="." unique_id=1753289362 node_paths=PackedStringArray("tasklist_interface")]
+script = ExtResource("6_boddp")
+tasklist_interface = NodePath("TaskListInterface")
+metadata/_custom_type_script = "uid://b6sarcpx8nyae"
+
+[node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
+layer = 2
+
+[node name="DoorbellPopUpController" type="Node" parent="." unique_id=827040588 node_paths=PackedStringArray("doorbell_canvaslayer")]
+script = ExtResource("8_538x7")
+doorbell_canvaslayer = NodePath("DoorbellPopUp")
+play_ring = true
+metadata/_custom_type_script = "uid://drhijoqpjty2s"
+
+[node name="DoorbellPopUp" parent="DoorbellPopUpController" unique_id=737125543 instance=ExtResource("9_j4icv")]
 
 [node name="Hints" type="CanvasLayer" parent="." unique_id=1453722267 node_paths=PackedStringArray("text_label", "move_keys", "skip_keys", "pickup_keys", "add_keys", "remove_keys", "previous_button", "next_button", "close_button")]
 script = ExtResource("10_61e3u")
