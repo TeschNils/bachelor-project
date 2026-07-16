@@ -70,18 +70,21 @@ func _button_r_pressed():
 
 func _button_text_pressed():
 	AIManager.ai_instructions_requested.emit("text", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
+current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()
 
 func _button_image_pressed():
 	AIManager.ai_instructions_requested.emit("image", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
+current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()
 
 func _button_video_pressed():
 	AIManager.ai_instructions_requested.emit("video", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
+current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()
