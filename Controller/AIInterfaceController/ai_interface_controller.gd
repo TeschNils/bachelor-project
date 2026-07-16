@@ -98,9 +98,6 @@ func _set_tasklist_with_prompts(dict: Dictionary[String, Array]):
 func _set_task_text(task_text: String):
 	task_text_label.text = "How to " + task_text
 
-func _set_selection_instruction():
-	pass
-
 func _set_generated_instruction():
 	gi_headline.text = "Generated Instruction: How To " + AIManager.get_task_value()
 	#for key in instruction_images:
