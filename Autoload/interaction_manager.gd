@@ -73,6 +73,11 @@ signal remove_pickup_requested
 signal remove_pickup_from_floor_requested(interactable: String)
 signal give_player_pickup_requested(pickup: String)
 signal pickup_interaction_requested(target: Interactable)
+#Game
+signal reset_game_requested
+
+func _ready() -> void:
+	self.reset_game_requested.connect(_on_reset_game_requested)
 
 func register(interactable: Interactable):
 	if current_held_object != null:
@@ -176,3 +181,7 @@ func _show_hud_for(interactable):
 			InteractionManager.show_interaction_container_requested.emit(interactable.hud_interaction_text, "main")
 			if InteractionManager.current_interactable_list.size() == 1:
 				InteractionManager.hide_interaction_container_requested.emit("second")
+
+func _on_reset_game_requested():
+	current_interactable_list = []
+	current_held_object = null

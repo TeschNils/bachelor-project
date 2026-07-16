@@ -38,6 +38,21 @@ func _ready() -> void:
 	AIManager.remove_task_requested.connect(_on_remove_task_requested)
 	InteractionManager.show_ai_interface_requested.connect(_on_show_ai_interface_requested)
 	InteractionManager.hide_ai_interface_requested.connect(_on_hide_ai_interface_requested)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
+
+func _on_reset_game_requested():
+	tasklist_with_prompts = {}
+	current_task = 0
+	_on_hide_ai_interface_requested()
+	var new_tasklist: Dictionary[String, Array] = {
+		"Toaster": ["Toast bread for breakfast", "toast bread for breakfast"],
+		"Washingmachine": ["Wash the dirty laundry", "wash dirty laundry"],
+		"DryingRack": ["Hang up the wet laundry to dry", "hang up wet laundry to dry"],
+		"Dishwasher": ["Load the dirty dishes and turn on the dishwasher", "load and turn on a dishwasher"],
+		"Cupboard": ["Empty the dishwasher and put the clean dishes into the cupboard", "put dishes into a cupboard"],
+		"Plant": ["Water the ponytail palm in the living room", "water a ponytail palm"]
+	}
+	_set_tasklist_with_prompts(new_tasklist)
 
 func _on_show_ai_interface_requested(interface: String = "default"):
 	match interface:
@@ -70,21 +85,21 @@ func _button_r_pressed():
 
 func _button_text_pressed():
 	AIManager.ai_instructions_requested.emit("text", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-current_task = 0
+	current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()
 
 func _button_image_pressed():
 	AIManager.ai_instructions_requested.emit("image", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-current_task = 0
+	current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()
 
 func _button_video_pressed():
 	AIManager.ai_instructions_requested.emit("video", {tasklist_with_prompts.keys()[current_task]: tasklist_with_prompts.values()[current_task]})
-current_task = 0
+	current_task = 0
 	_on_hide_ai_interface_requested()
 	SceneManager.swap_scene_requested.emit("Office", "Serverroom")
 	InteractionManager.show_game_hud_requested.emit()

@@ -16,11 +16,21 @@ var current_hint: int = 0
 func _ready() -> void:
 	hide()
 	InteractionManager.show_hints_requested.connect(_on_show_hints_requested)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 	move_keys.hide()
 	skip_keys.hide()
 	pickup_keys.hide()
 	add_keys.hide()
 	remove_keys.hide()
+
+func _on_reset_game_requested():
+	current_hint = 0
+	move_keys.hide()
+	skip_keys.hide()
+	pickup_keys.hide()
+	add_keys.hide()
+	remove_keys.hide()
+	hide()
 
 func _on_show_hints_requested():
 	GameState.show_hints = true

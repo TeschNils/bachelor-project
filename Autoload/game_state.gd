@@ -20,9 +20,10 @@ signal dialog_jump_requested(line: int)
 func _ready() -> void:
 	self.next_scene_requested.connect(_play_next_scene)
 	self.start_dialog_requested.connect(_dialog)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 	InteractionManager.skip_button_pressed.connect(_on_skip_button_pressed)
-InteractionManager.task_crossed_out.connect(_on_task_crossed_out)
-InteractionManager.intercom_answered.connect(_end)
+	InteractionManager.task_crossed_out.connect(_on_task_crossed_out)
+	InteractionManager.intercom_answered.connect(_end)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
@@ -30,7 +31,18 @@ InteractionManager.intercom_answered.connect(_end)
 	#_run_game(Apartment.TUTORIAL)
 	#_run_game(Apartment.SERVERROOM)
 	#_run_game(Apartment.MAIN)
-	_run_game(Apartment.HALLWAY)
+	#_run_game(Apartment.HALLWAY)
+
+func _on_reset_game_requested():
+	current_scene = 0
+	is_player_talking = false
+	is_serverroom = false
+	is_first_time_serverroom = true
+	tutorial_skipped = false
+	show_hints = false
+	tasks = ["Toaster", "Washingmachine", "DryingRack", "Dishwasher", "Cupboard", "Plant"]
+	speechbubble_marker_mum = null
+	speechbubble_marker_dad = null
 
 func _run_game(scene: int = 0):
 	current_scene = scene
@@ -59,7 +71,7 @@ func _await_task_completion(task: String):
 	var task_from_signal = ""
 	while task_from_signal.replace(" ", "") != task:
 		task_from_signal = await InteractionManager.interaction_ended
-if tutorial_skipped:
+		if tutorial_skipped:
 			return
 	if task_from_signal.replace(" ", "") == task:
 		InteractionManager.cross_out_task_requested.emit(task)
@@ -265,7 +277,7 @@ func _end():
 func _credits():
 	SceneManager.swap_scene_requested.emit("Hallway", "Credits")
 	await get_tree().create_timer(20).timeout
+	InteractionManager.reset_game_requested.emit()
 	SceneManager.remove_scene_requested.emit("Apartment")
 	SceneManager.remove_scene_requested.emit("Credits")
-	InteractionManager.reset_game_requested.emit()
 	_run_game(Apartment.ALARMCLOCK)

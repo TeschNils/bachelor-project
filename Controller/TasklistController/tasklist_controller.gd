@@ -5,14 +5,6 @@ class_name TasklistController extends Node
 @export var task_list: PanelContainer
 var list_with_taskitems: VBoxContainer
 
-func _ready() -> void:
-	InteractionManager.instantiate_task_requested.connect(_instantiate_task)
-	InteractionManager.cross_out_task_requested.connect(_cross_out_task)
-	InteractionManager.remove_task_requested.connect(_remove_task)
-	InteractionManager.fill_tasklist_requested.connect(_on_fill_tasklist_requested)
-	AIManager.tasklist_with_prompts_requested.emit(main_dict)
-	list_with_taskitems = task_list.get_node("MarginContainer/VBoxContainer/TaskListItems")
-
 var main_dict: Dictionary[String, Array] = {
 	"Toaster": ["Toast bread for breakfast", "toast bread for breakfast"],
 	"Washingmachine": ["Wash the dirty laundry", "wash dirty laundry"],
@@ -28,6 +20,18 @@ var tutorial_dict: Dictionary[String, Array] = {
 	"Bookshelf": ["Put books back on the shelf"],
 	"DrawingTable": ["Put the chair back up"]
 }
+
+func _ready() -> void:
+	InteractionManager.instantiate_task_requested.connect(_instantiate_task)
+	InteractionManager.cross_out_task_requested.connect(_cross_out_task)
+	InteractionManager.remove_task_requested.connect(_remove_task)
+	InteractionManager.fill_tasklist_requested.connect(_on_fill_tasklist_requested)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
+	AIManager.tasklist_with_prompts_requested.emit(main_dict)
+	list_with_taskitems = task_list.get_node("MarginContainer/VBoxContainer/TaskListItems")
+
+func _on_reset_game_requested():
+	AIManager.tasklist_with_prompts_requested.emit(main_dict)
 
 func _on_fill_tasklist_requested(tasklist: String):
 	if list_with_taskitems.get_children().size() != 0:

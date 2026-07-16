@@ -28,10 +28,19 @@ func _ready() -> void:
 	InteractionManager.intercom_unregistered.connect(_on_intercom_unregistered)
 	InteractionManager.doorbell_popup_anchored.connect(_on_doorbell_popup_anchored)
 	InteractionManager.doorbell_popup_released.connect(_on_doorbell_popup_released)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 
 func _process(delta: float) -> void:
 	_update_ring(delta)
 	_update_position()
+
+func _on_reset_game_requested():
+	time = 0.0
+	current_intercom = null
+	popup_rest_position = Vector2.ZERO
+	is_doorbell_anchored = false
+	doorbell_canvaslayer.hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _update_ring(delta: float) -> void:
 	if not play_ring:

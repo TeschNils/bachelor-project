@@ -14,6 +14,11 @@ func _ready() -> void:
 	InteractionManager.skip_button_requested.connect(_on_skip_button_requested)
 	InteractionManager.module_placed.connect(hide)
 	InteractionManager.hide_skip_button_requested.connect(hide)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
+
+func _on_reset_game_requested():
+	hide()
+	current_scene = ""
 
 func _on_skip_button_requested(context: String):
 	current_scene = context

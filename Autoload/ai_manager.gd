@@ -21,9 +21,23 @@ signal remove_task_requested(key: String)
 signal reset_current_server_modules
 
 func _ready() -> void:
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 	self.ai_instructions_requested.connect(_on_ai_instructions_requested)
 	self.update_module_count_requested.connect(_update_module_count)
 	self.reset_current_server_modules.connect(_on_reset_current_server_modules)
+
+func _on_reset_game_requested():
+	current_instruction = {
+		"task": {},
+		"format": "",
+		"modules": 0
+	}
+	current_server_modules = {
+		"text": 0,
+		"image": 0,
+		"video": 0
+	}
+	current_held_module = ""
 
 func get_task_key():
 	var sub_dict = current_instruction["task"]

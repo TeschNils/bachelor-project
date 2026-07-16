@@ -52,6 +52,7 @@ func _ready():
 	InteractionManager.show_tasklist_button_requested.connect(_on_show_tasklist_button_requested)
 	InteractionManager.hide_tasklist_button_requested.connect(_on_hide_tasklist_button_requested)
 	InteractionManager.hide_tasklist_interface_requested.connect(_reset_tasklist_button_texture_normal)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
 	controls_button.pressed.connect(_on_controls_button_pressed)
@@ -59,6 +60,30 @@ func _ready():
 	_hide_interaction_container("all")
 	energy_hbox.hide()
 	water_hbox.hide()
+
+func _on_reset_game_requested():
+	current_energy = 0
+	current_water = 0
+	current_energy_button_index = 0
+	current_water_button_index = 0
+	last_energy_conversion_value = 0
+	last_water_conversion_value = 0
+
+	clock_hour = 7
+	clock_minute_index = 0
+	clock_minute = 0
+	is_am = true
+	_hide_interaction_container("all")
+	energy_hbox.hide()
+	water_hbox.hide()
+	conversion_energy_label.text = "00000"
+	conversion_water_label.text = "00000"
+	energy_button.texture_normal = load("res://Assets/UI/Icons/Wh_Energy_Icon.png")
+	energy_button.texture_hover = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
+	energy_button.texture_pressed = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
+	water_button.texture_normal = load("res://Assets/UI/Icons/Ml_Water_Icon.png")
+	water_button.texture_hover = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
+	water_button.texture_pressed = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
 
 func _calculate_operational_costs(energy: int, water: int):
 	_update_energy(energy)
