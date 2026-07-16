@@ -129,6 +129,12 @@ func _on_instantiate_interactable_requested(object: Node, to_instantiate: String
 			var current_walking_direction = player.get_current_direction()
 			match current_walking_direction:
 				"right":
+					if abs(player.get_node("Camera2D").limit_right - player.get_node("MarkerPutDownRight").global_position.x) <= 100:
+						instantiated_object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+						return
 					instantiated_object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 				"left":
+					if abs(player.get_node("Camera2D").limit_left - player.get_node("MarkerPutDownLeft").global_position.x) <= 100:
+						instantiated_object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+						return
 					instantiated_object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
