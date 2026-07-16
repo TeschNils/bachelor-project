@@ -259,6 +259,13 @@ func _end():
 	
 	_dialog()
 	await self.talking_ended
+	
+	_credits()
 
 func _credits():
-	pass
+	SceneManager.swap_scene_requested.emit("Hallway", "Credits")
+	await get_tree().create_timer(20).timeout
+	SceneManager.remove_scene_requested.emit("Apartment")
+	SceneManager.remove_scene_requested.emit("Credits")
+	InteractionManager.reset_game_requested.emit()
+	_run_game(Apartment.ALARMCLOCK)

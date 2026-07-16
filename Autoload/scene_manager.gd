@@ -9,7 +9,8 @@ extends Node
 	"Childsroom": preload("res://Scenes/childrens_room.tscn"),
 	"Livingroom": preload("res://Scenes/living_room.tscn"),
 	"Bathroom": preload("res://Scenes/bathroom.tscn"),
-	"Hallway": preload("res://Scenes/hallway.tscn")
+	"Hallway": preload("res://Scenes/hallway.tscn"),
+	"Credits": preload("res://Scenes/credits.tscn")
 }
 
 var scene_root: Node
@@ -58,6 +59,10 @@ func _swap_scene(from_scene: String, to_scene: String):
 				child.queue_free()
 		apartment.get_node("Office").show()
 		apartment.get_node("Office").process_mode = Node.PROCESS_MODE_INHERIT
+	elif to_scene == "Credits":
+		_instantiate_scene(to_scene)
+		apartment.get_node(from_scene).hide()
+		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		apartment.get_node(from_scene).hide()
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
