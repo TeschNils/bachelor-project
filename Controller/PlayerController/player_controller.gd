@@ -95,8 +95,14 @@ func _on_object_put_down(object: Node):
 		object.reparent(self.get_parent())
 		match current_walking_direction:
 			"right":
+				if abs(player.get_node("Camera2D").limit_right - player.get_node("MarkerPutDownRight").global_position.x) <= 100:
+					object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+					return
 				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 			"left":
+				if abs(player.get_node("Camera2D").limit_left - player.get_node("MarkerPutDownLeft").global_position.x) <= 100:
+					object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+					return
 				object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
 			"":
 				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
