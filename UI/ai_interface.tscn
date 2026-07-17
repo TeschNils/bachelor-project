@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://0pshrutdt77a" path="res://Assets/UI/Icons/Preview_Video.png" id="14_tvgd1"]
 [ext_resource type="Texture2D" uid="uid://bl0ex07qtk6i6" path="res://Assets/UI/Panels/Done_Button.png" id="16_fhmo3"]
 [ext_resource type="Texture2D" uid="uid://dtwohtto57a4b" path="res://Assets/UI/Panels/Done_Button_Pressed.png" id="17_u3mic"]
-[ext_resource type="VideoStream" uid="uid://de78gq01pkd2c" path="res://Assets/UI/Icons/Output_Video/Output_Video_Toaster.ogv" id="19_fds8v"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_irja6"]
 keycode = 81
@@ -330,7 +329,6 @@ alignment = 1
 visible = false
 custom_minimum_size = Vector2(549, 549)
 layout_mode = 2
-stream = ExtResource("19_fds8v")
 expand = true
 loop = true
 
