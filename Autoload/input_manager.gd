@@ -5,7 +5,7 @@ func _process(_delta: float) -> void:
 	InteractionManager.player_direction_changed.emit(Vector2(direction, 0) if direction != 0 else Vector2.ZERO)
 
 func _input(event):
-	if not GameState.show_hints:
+	if not GameState.show_hints and not GameState.show_pause_menu:
 		if not GameState.is_player_talking:
 			if event.is_action_pressed("interact"):
 				InteractionManager.interact()

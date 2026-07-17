@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cwls0uxynmxx5"]
+
+[ext_resource type="Texture2D" uid="uid://bvgcoxj2o5fyv" path="res://Assets/UI/Icons/Game_Title.png" id="2_mxjhc"]
+[ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="3_k6dah"]
+[ext_resource type="Texture2D" uid="uid://bl0ex07qtk6i6" path="res://Assets/UI/Panels/Done_Button.png" id="4_mexjk"]
+[ext_resource type="Texture2D" uid="uid://dtwohtto57a4b" path="res://Assets/UI/Panels/Done_Button_Pressed.png" id="5_fu28r"]
+[ext_resource type="Texture2D" uid="uid://bvnesu5q4dsj5" path="res://Assets/UI/Panels/Restart_Button.png" id="6_pwekk"]
+[ext_resource type="Texture2D" uid="uid://dolfqdcgmr1gy" path="res://Assets/UI/Panels/Restart_Button_Pressed.png" id="7_onkq6"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2031701244]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1060098558]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.24, 0.24, 0.7137255)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1548114394]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 298
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1343532477]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="GameTitle" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=19391696]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer2/GameTitle" unique_id=380979110]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer2/GameTitle/MarginContainer" unique_id=1646197998]
+layout_mode = 2
+texture = ExtResource("2_mxjhc")
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=277573195]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="ContinueButton" type="TextureButton" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=861390232]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_k6dah")
+texture_normal = ExtResource("4_mexjk")
+texture_pressed = ExtResource("5_fu28r")
+texture_hover = ExtResource("5_fu28r")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer2/VBoxContainer/ContinueButton" unique_id=1861274949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="TextureButton" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2060543734]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_k6dah")
+texture_normal = ExtResource("6_pwekk")
+texture_pressed = ExtResource("7_onkq6")
+texture_hover = ExtResource("7_onkq6")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer2/VBoxContainer/MainMenuButton" unique_id=918533742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1

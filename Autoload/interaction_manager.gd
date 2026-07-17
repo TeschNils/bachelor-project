@@ -47,6 +47,7 @@ signal hide_skip_button_requested
 signal skip_button_pressed(context: String)
 signal show_hints_requested
 signal show_doorbell_popup_requested
+signal show_pause_menu_requested
 #AIInterface
 signal show_ai_interface_requested(interface: String)
 signal hide_ai_interface_requested
@@ -75,6 +76,7 @@ signal give_player_pickup_requested(pickup: String)
 signal pickup_interaction_requested(target: Interactable)
 #Game
 signal reset_game_requested
+signal main_menu_button_pressed
 
 func _ready() -> void:
 	self.reset_game_requested.connect(_on_reset_game_requested)

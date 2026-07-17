@@ -7,6 +7,7 @@ var is_serverroom: bool = false
 var is_first_time_serverroom: bool = true
 var tutorial_skipped: bool = false
 var show_hints: bool = false
+var show_pause_menu: bool = false
 var tasks: Array = ["Toaster", "Washingmachine", "DryingRack", "Dishwasher", "Cupboard", "Plant"]
 var speechbubble_marker_mum: Marker2D = null
 var speechbubble_marker_dad: Marker2D = null

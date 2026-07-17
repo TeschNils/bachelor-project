@@ -40,6 +40,8 @@
 [ext_resource type="Texture2D" uid="uid://okt3g0paodey" path="res://Assets/UI/Keys/Next/Next_Key_Pressed.png" id="23_8nwwd"]
 [ext_resource type="Texture2D" uid="uid://bog1m1q8g5n3" path="res://Assets/UI/Keys/X/X_Key_Mobile.png" id="33_pn18m"]
 [ext_resource type="Texture2D" uid="uid://b603j72kr6wdr" path="res://Assets/UI/Keys/X/X_Key_Pressed_Mobile.png" id="34_4w3jv"]
+[ext_resource type="Script" uid="uid://4e08qk2p1jad" path="res://Controller/PauseMenuController/pause_menu_controller.gd" id="41_mg547"]
+[ext_resource type="PackedScene" uid="uid://cwls0uxynmxx5" path="res://UI/pause_menu.tscn" id="42_vuhym"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5keml"]
 shader = ExtResource("8_hjttc")
@@ -582,6 +584,13 @@ texture_normal = ExtResource("17_3fdat")
 texture_pressed = ExtResource("18_toyjw")
 texture_hover = ExtResource("18_toyjw")
 stretch_mode = 4
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=2043253928 node_paths=PackedStringArray("pause_menu")]
+script = ExtResource("41_mg547")
+pause_menu = NodePath("PauseMenu")
+metadata/_custom_type_script = "uid://4e08qk2p1jad"
+
+[node name="PauseMenu" parent="PauseMenuController" unique_id=2031701244 instance=ExtResource("42_vuhym")]
 
 [connection signal="pressed" from="SkipButton/MarginContainer/TextureButton" to="SkipButton" method="_on_texture_button_pressed"]
 [connection signal="pressed" from="Hints/TextureMarginContainer/HBoxContainer/CloseButton" to="Hints" method="_on_close_button_pressed"]

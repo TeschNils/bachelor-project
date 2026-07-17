@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://ccusgh66cby8t" path="res://Assets/UI/Icons/Controls_Icon_Pressed.png" id="8_lqvkh"]
 [ext_resource type="Texture2D" uid="uid://dpx37mee0digu" path="res://Assets/UI/Panels/Costs_Panel_Water_Main.png" id="10_26xv8"]
 [ext_resource type="Texture2D" uid="uid://b60nm4w2lf0vb" path="res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png" id="13_x5lyi"]
+[ext_resource type="Texture2D" uid="uid://b5hfxt60q10m5" path="res://Assets/UI/Icons/Settings_Icon.png" id="18_0dd5b"]
+[ext_resource type="Texture2D" uid="uid://bec6h4l1qlgnd" path="res://Assets/UI/Icons/Settings_Icon_Pressed.png" id="19_gw0g4"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
 device = -1
@@ -366,6 +368,18 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_gb73w")
 texture_pressed = ExtResource("8_lqvkh")
 texture_hover = ExtResource("8_lqvkh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=981721846]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_0dd5b")
+texture_pressed = ExtResource("19_gw0g4")
+texture_hover = ExtResource("19_gw0g4")
 ignore_texture_size = true
 stretch_mode = 5
 
