@@ -38,6 +38,8 @@
 [ext_resource type="Texture2D" uid="uid://cmp4d8l1r4uha" path="res://Assets/UI/Keys/Q/Q_Key.png" id="21_l7sk8"]
 [ext_resource type="Texture2D" uid="uid://ufm2rc604hod" path="res://Assets/UI/Keys/Next/Next_Key.png" id="22_exakl"]
 [ext_resource type="Texture2D" uid="uid://okt3g0paodey" path="res://Assets/UI/Keys/Next/Next_Key_Pressed.png" id="23_8nwwd"]
+[ext_resource type="Texture2D" uid="uid://bog1m1q8g5n3" path="res://Assets/UI/Keys/X/X_Key_Mobile.png" id="33_pn18m"]
+[ext_resource type="Texture2D" uid="uid://b603j72kr6wdr" path="res://Assets/UI/Keys/X/X_Key_Pressed_Mobile.png" id="34_4w3jv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5keml"]
 shader = ExtResource("8_hjttc")
@@ -533,6 +535,16 @@ mouse_filter = 2
 theme_override_constants/separation = 64
 alignment = 2
 
+[node name="X_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1319561383]
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("33_pn18m")
+texture_pressed = ExtResource("34_4w3jv")
+texture_hover = ExtResource("34_4w3jv")
+stretch_mode = 4
+
 [node name="F_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1277500743]
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
@@ -575,6 +587,7 @@ stretch_mode = 4
 [connection signal="pressed" from="Hints/TextureMarginContainer/HBoxContainer/CloseButton" to="Hints" method="_on_close_button_pressed"]
 [connection signal="pressed" from="Hints/TextureMarginContainer/Control/HBoxContainer/PreviousButton" to="Hints" method="_on_previous_button_pressed"]
 [connection signal="pressed" from="Hints/TextureMarginContainer/Control/HBoxContainer/NextButton" to="Hints" method="_on_next_button_pressed"]
+[connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/X_Key" to="TouchControls" method="_on_x_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/F_Key" to="TouchControls" method="_on_f_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/Q_Key" to="TouchControls" method="_on_q_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/E_Key" to="TouchControls" method="_on_e_key_pressed"]
