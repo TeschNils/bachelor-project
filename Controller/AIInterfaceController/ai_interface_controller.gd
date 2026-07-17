@@ -13,14 +13,40 @@ class_name AIInterfaceController extends Node
 @onready var gi_container = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer")
 @onready var gi_headline = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/GeneratedInstructionHeadlineContainer/MarginContainer/GeneratedInstructionHeadline")
 @onready var gi_image = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer/GeneratedInstructionImage")
+@onready var gi_video = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer/HBoxContainer/GeneratedInstructionVideo")
 @onready var gi_button = ai_interface.get_node("MarginContainer/GeneratedInstructionContainer/ReadInstructionButton")
 
 var tasklist_with_prompts: Dictionary[String, String] = {}
 var instruction_images: Dictionary = {
-	"Shower": {
-		"text": preload("res://Assets/UI/Icons/Preview_Text.png"),
-		"image": preload("res://Assets/UI/Icons/Preview_Image.png"),
-		"video": preload("res://Assets/UI/Icons/Preview_Video.png")
+	"Toaster": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_Toaster.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_Toaster.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_Toaster.ogv")
+	},
+	"Washingmachine": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_Washingmachine.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_Washingmachine.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_Washingmachine.ogv")
+	},
+	"DryingRack": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_DryingRack.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_DryingRack.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_DryingRack.ogv")
+	},
+	"Dishwasher": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_Dishwasher.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_Dishwasher.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_Dishwasher.ogv")
+	},
+	"Cupboard": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_Cupboard.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_Cupboard.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_Cupboard.ogv")
+	},
+	"Plant": {
+		"text": preload("res://Assets/UI/Icons/Output_Text/Output_Text_PonytailPalm.png"),
+		"image": preload("res://Assets/UI/Icons/Output_Image/Output_Image_PonytailPalm.png"),
+		"video": preload("res://Assets/UI/Icons/Output_Video/Output_Video_PonytailPalm.ogv")
 	}
 }
 var current_task: int = 0
@@ -115,16 +141,16 @@ func _set_task_text(task_text: String):
 
 func _set_generated_instruction():
 	gi_headline.text = "Generated Instruction: How To " + AIManager.get_task_value()
-	#for key in instruction_images:
-		#if key == AIManager.get_task_key():
-			#gi_image.texture = instruction_images[key][AIManager.get_format()]
-	match AIManager.get_format():
-		"text":
-			gi_image.texture = load("res://Assets/UI/Icons/Preview_Text.png")
-		"image":
-			gi_image.texture = load("res://Assets/UI/Icons/Preview_Image.png")
-		"video":
-			gi_image.texture = load("res://Assets/UI/Icons/Preview_Video.png")
+	for key in instruction_images:
+		if key == AIManager.get_task_key():
+			var current_format = AIManager.get_format()
+			if current_format == "video":
+				gi_image.visible = false
+				gi_video.visible = true
+				gi_video.stream = instruction_images[key]["video"]
+				gi_video.play()
+			else:
+				gi_image.texture = instruction_images[key][current_format]
 
 func _on_gi_button_pressed():
 	InteractionManager.enable_interactable_requested.emit(AIManager.get_task_key())
@@ -134,6 +160,9 @@ func _on_gi_button_pressed():
 	AIManager.remove_task_requested.emit(AIManager.get_task_key())
 	AIManager.reset_current_server_modules.emit()
 	InteractionManager.disable_crt_shader.emit()
+	gi_video.stop()
+	gi_video.visible = false
+	gi_image.visible = true
 
 func _on_remove_task_requested(task: String):
 	for key in tasklist_with_prompts.keys():
