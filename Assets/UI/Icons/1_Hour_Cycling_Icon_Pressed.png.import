@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwxyt3kt60uax"
-path="res://.godot/imported/10_Hours_Cycling_Icon_Pressed.png-22455bc61c93408bde898c5d39982f69.ctex"
+uid="uid://cwjbw3xdbsejr"
+path="res://.godot/imported/1_Hour_Cycling_Icon_Pressed.png-96effcdc5dd4b5cd0bda97e79a590057.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Icons/10_Hours_Cycling_Icon_Pressed.png"
-dest_files=["res://.godot/imported/10_Hours_Cycling_Icon_Pressed.png-22455bc61c93408bde898c5d39982f69.ctex"]
+source_file="res://Assets/UI/Icons/1_Hour_Cycling_Icon_Pressed.png"
+dest_files=["res://.godot/imported/1_Hour_Cycling_Icon_Pressed.png-96effcdc5dd4b5cd0bda97e79a590057.ctex"]
 
 [params]
 

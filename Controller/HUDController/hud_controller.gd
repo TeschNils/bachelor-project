@@ -140,9 +140,9 @@ func _update_energy(value: int = 0):
 		last_energy_conversion_value = new_conversion_energy
 		energy_hbox.show()
 	elif current_energy_button_index == 2:
-		energy_button.texture_normal = load("res://Assets/UI/Icons/10_Hours_Cycling_Icon.png")
-		energy_button.texture_hover = load("res://Assets/UI/Icons/10_Hours_Cycling_Icon_Pressed.png")
-		energy_button.texture_pressed = load("res://Assets/UI/Icons/10_Hours_Cycling_Icon_Pressed.png")
+		energy_button.texture_normal = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon.png")
+		energy_button.texture_hover = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon_Pressed.png")
+		energy_button.texture_pressed = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon_Pressed.png")
 		new_conversion_energy = _convert_wh_to_ten_cycling_hours(current_energy)
 		last_energy_conversion_value = new_conversion_energy
 		energy_hbox.show()
