@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cniq14bpvhnpf"]
+
+[ext_resource type="Script" uid="uid://ci8a3e0x5hws4" path="res://Objects/title_screen_object.gd" id="1_fgmlb"]
+[ext_resource type="Texture2D" uid="uid://wm488uhgpvte" path="res://Assets/Objects/Childrens Room/Firefighter_Truck.png" id="1_qnqn4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_n82rj"]
+friction = 0.6
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(198.75, 208)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=222456999]
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_n82rj")
+constant_force = Vector2(10, 10)
+script = ExtResource("1_fgmlb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2059657910]
+texture = ExtResource("1_qnqn4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1465209854]
+position = Vector2(0.375, -7)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1973836380]
+rect = Rect2(-99, -112, 199, 210)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

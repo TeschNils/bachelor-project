@@ -1,6 +1,7 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
+	"MainMenu": preload("res://Scenes/title_screen.tscn"),
 	"AlarmClock": preload("res://Scenes/alarm_clock.tscn"),
 	"Apartment": preload("res://Scenes/apartment.tscn"),
 	"Office": preload("res://Scenes/office.tscn"),
@@ -73,8 +74,10 @@ func _swap_scene(from_scene: String, to_scene: String):
 
 func _on_disable_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")
-	apartment.process_mode = Node.PROCESS_MODE_DISABLED
+	if apartment:
+		apartment.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _on_enabale_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")
-	apartment.process_mode = Node.PROCESS_MODE_INHERIT
+	if apartment:
+		apartment.process_mode = Node.PROCESS_MODE_INHERIT

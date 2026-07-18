@@ -25,10 +25,12 @@ func _ready() -> void:
 	InteractionManager.skip_button_pressed.connect(_on_skip_button_pressed)
 	InteractionManager.task_crossed_out.connect(_on_task_crossed_out)
 	InteractionManager.intercom_answered.connect(_end)
+	InteractionManager.main_menu_button_pressed.connect(_main_menu)
 	await get_tree().process_frame
 	if SceneManager.scene_root == null:
 		await SceneManager.root_registered
-	_run_game(Apartment.ALARMCLOCK)
+	_run_game(Apartment.MAIN_MENU)
+	#_run_game(Apartment.ALARMCLOCK)
 	#_run_game(Apartment.TUTORIAL)
 	#_run_game(Apartment.SERVERROOM)
 	#_run_game(Apartment.MAIN)
@@ -48,6 +50,8 @@ func _on_reset_game_requested():
 func _run_game(scene: int = 0):
 	current_scene = scene
 	match scene:
+		Apartment.MAIN_MENU:
+			_main_menu()
 		Apartment.ALARMCLOCK:
 			_apartment_alarm_clock()
 		Apartment.TUTORIAL:
@@ -121,8 +125,15 @@ func _skip_tutorial():
 	InteractionManager.show_global_consumption_container_requested.emit()
 
 # Apartment Scenes
+func _main_menu():
+	InteractionManager.reset_game_requested.emit()
+	InteractionManager.hide_game_hud_requested.emit()
+	SceneManager.remove_scene_requested.emit("Apartment")
+	SceneManager.instantiate_scene_requested.emit("MainMenu")
+
 func _apartment_alarm_clock():
 	InteractionManager.hide_game_hud_requested.emit()
+	SceneManager.remove_scene_requested.emit("MainMenu")
 	SceneManager.instantiate_scene_requested.emit("AlarmClock")
 
 func _apartment_tutorial():
@@ -281,4 +292,4 @@ func _credits():
 	InteractionManager.reset_game_requested.emit()
 	SceneManager.remove_scene_requested.emit("Apartment")
 	SceneManager.remove_scene_requested.emit("Credits")
-	_run_game(Apartment.ALARMCLOCK)
+	_run_game(Apartment.MAIN_MENU)
