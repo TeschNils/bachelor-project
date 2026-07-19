@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfg1lewygx05w"]
 
-[ext_resource type="Texture2D" uid="uid://bvgcoxj2o5fyv" path="res://Assets/UI/Icons/Game_Title.png" id="1_uah1q"]
+[ext_resource type="Texture2D" uid="uid://7lkq777gt6wq" path="res://Assets/UI/Icons/Game_Title_Outline.png" id="1_uah1q"]
 [ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="2_7emq5"]
 [ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="3_803yc"]
 [ext_resource type="Theme" uid="uid://d4i7o8d2nfufc" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_1wbrc"]

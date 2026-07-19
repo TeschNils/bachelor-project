@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwls0uxynmxx5"]
 
-[ext_resource type="Texture2D" uid="uid://bvgcoxj2o5fyv" path="res://Assets/UI/Icons/Game_Title.png" id="2_mxjhc"]
+[ext_resource type="Texture2D" uid="uid://7lkq777gt6wq" path="res://Assets/UI/Icons/Game_Title_Outline.png" id="1_nben2"]
 [ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="3_k6dah"]
 [ext_resource type="Texture2D" uid="uid://bl0ex07qtk6i6" path="res://Assets/UI/Panels/Done_Button.png" id="4_mexjk"]
 [ext_resource type="Texture2D" uid="uid://dtwohtto57a4b" path="res://Assets/UI/Panels/Done_Button_Pressed.png" id="5_fu28r"]
@@ -41,7 +41,7 @@ size_flags_horizontal = 3
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer2/GameTitle/MarginContainer" unique_id=1646197998]
 layout_mode = 2
-texture = ExtResource("2_mxjhc")
+texture = ExtResource("1_nben2")
 stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=277573195]
