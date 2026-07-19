@@ -1,23 +1,25 @@
 extends Node2D
 
 @onready var base_object_scene: PackedScene = preload("res://Objects/title_screen_object.tscn")
-@export var texture_paths: Array[String] = []
+
+@export var textures: Array[Texture2D] = []
 @export var spawn_timer: Timer
 
 func _ready() -> void:
+	randomize()
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	spawn_timer.start()
 
 func _on_spawn_timer_timeout() -> void:
-	if not base_object_scene or texture_paths.is_empty():
+	if not base_object_scene or textures.is_empty():
 		return
 		
 	var new_object = base_object_scene.instantiate() as RigidBody2D
 	if not new_object:
 		return
-
-	var random_path = texture_paths[randi() % texture_paths.size()]
-	var random_texture = load(random_path)
+		
+	var random_index = randi() % textures.size()
+	var random_texture = textures[random_index]
 	
 	var sprite = new_object.get_node("Sprite2D") as Sprite2D
 	if sprite:
