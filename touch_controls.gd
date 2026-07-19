@@ -22,3 +22,9 @@ func _on_e_key_pressed() -> void:
 	add.action = "add"
 	add.pressed = true
 	Input.parse_input_event(add)
+
+func _on_x_key_pressed() -> void:
+	var pickup = InputEventAction.new()
+	pickup.action = "pickup"
+	pickup.pressed = true
+	Input.parse_input_event(pickup)

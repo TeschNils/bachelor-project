@@ -2,11 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="1_purmi"]
 [ext_resource type="Theme" uid="uid://c7fwru0j23mbn" path="res://Themes/Rubik Regular/h1_rubik_regular.theme" id="2_purmi"]
+[ext_resource type="Texture2D" uid="uid://c26glhd0iq5ih" path="res://Assets/UI/Panels/Speechbubble02.png" id="2_vqgl2"]
 [ext_resource type="Script" uid="uid://y33bej2ujo5f" path="res://RichTextEffects/RichTextBounce.gd" id="3_8y6pu"]
 [ext_resource type="Texture2D" uid="uid://bn0tsqwd6lvtn" path="res://Assets/UI/Panels/Speechbubble_Corner.png" id="3_seqe6"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_seqe6"]
-load_path = "res://.godot/imported/Speechbubble_Big.png-4c6459bff75fcfb83d44d74e7eed01c7.ctex"
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_qemgg"]
 script = ExtResource("3_8y6pu")
@@ -29,10 +27,11 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 20
 script = ExtResource("1_purmi")
-texture = SubResource("CompressedTexture2D_seqe6")
+texture = ExtResource("2_vqgl2")
 metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="TextLabel" type="RichTextLabel" parent="TextureMarginContainer" unique_id=1782678619]
+light_mask = 16
 z_index = 3
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2

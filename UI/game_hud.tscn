@@ -2,12 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://dgp8r1xokqxat" path="res://Assets/UI/Icons/Bolt.png" id="1_1rc8h"]
 [ext_resource type="Theme" uid="uid://b6e1wevjj2f4s" path="res://Themes/Mono/h0_rubik_mono.theme" id="2_qod3x"]
-[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="3_5bqoq"]
+[ext_resource type="Texture2D" uid="uid://2so1ra80gj2n" path="res://Assets/UI/Icons/Wh_Energy_Icon.png" id="3_a3wh3"]
+[ext_resource type="Texture2D" uid="uid://dao0xd0bctawa" path="res://Assets/UI/Panels/Costs_Panel_Energy_Main.png" id="3_nc7xe"]
 [ext_resource type="Theme" uid="uid://33kpfj86kb0w" path="res://Themes/Mono/h2_rubik_mono.theme" id="4_1rc8h"]
 [ext_resource type="Texture2D" uid="uid://yhxu6uqc2w4n" path="res://Assets/UI/Icons/Waterdrop.png" id="5_qod3x"]
-[ext_resource type="Texture2D" uid="uid://cetq378rgxwbi" path="res://Assets/UI/Icons/Tasklist_Icon.png" id="6_4tpbx"]
+[ext_resource type="Texture2D" uid="uid://sdlh7be35lwg" path="res://Assets/UI/Icons/Ml_Water_Icon.png" id="6_a3wh3"]
+[ext_resource type="Texture2D" uid="uid://cx8poidque2jn" path="res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png" id="6_jsyee"]
+[ext_resource type="Texture2D" uid="uid://byfwc6qdsmur5" path="res://Assets/UI/Panels/Unit_Panel_Secondary.png" id="6_nc7xe"]
 [ext_resource type="Texture2D" uid="uid://b23uwvjmhu8ku" path="res://Assets/UI/Icons/Tasklist_Icon_Pressed.png" id="7_1rc8h"]
+[ext_resource type="Texture2D" uid="uid://bfygcvw651gf0" path="res://Assets/UI/Icons/Tasklist_Icon_Normal.png" id="7_a3wh3"]
+[ext_resource type="Texture2D" uid="uid://xmh7cmyrylyw" path="res://Assets/UI/Icons/Controls_Icon_Normal.png" id="7_gb73w"]
+[ext_resource type="Texture2D" uid="uid://idgkjgyts316" path="res://Assets/UI/Panels/Costs_Panel_Secondary.png" id="8_26xv8"]
 [ext_resource type="Script" uid="uid://dabtx5j3nt7yv" path="res://Custom Controls/TextureMarginContainer.gd" id="8_a3wh3"]
+[ext_resource type="Texture2D" uid="uid://ccusgh66cby8t" path="res://Assets/UI/Icons/Controls_Icon_Pressed.png" id="8_lqvkh"]
+[ext_resource type="Texture2D" uid="uid://dpx37mee0digu" path="res://Assets/UI/Panels/Costs_Panel_Water_Main.png" id="10_26xv8"]
+[ext_resource type="Texture2D" uid="uid://b60nm4w2lf0vb" path="res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png" id="13_x5lyi"]
+[ext_resource type="Texture2D" uid="uid://b5hfxt60q10m5" path="res://Assets/UI/Icons/Settings_Icon.png" id="18_0dd5b"]
+[ext_resource type="Texture2D" uid="uid://bec6h4l1qlgnd" path="res://Assets/UI/Icons/Settings_Icon_Pressed.png" id="19_gw0g4"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_qbrru"]
 device = -1
@@ -54,17 +65,18 @@ theme_override_constants/separation = 16
 [node name="GlobalConsumptionContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1908876633]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 16
+theme_override_constants/separation = 48
 
 [node name="EnergyVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer" unique_id=1821165281]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/separation = -3
+theme_override_constants/separation = 0
 
 [node name="ConversionEnergyHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1877434840]
 layout_mode = 2
+theme_override_constants/separation = 21
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox" unique_id=1966221760]
 custom_minimum_size = Vector2(71, 71)
@@ -87,15 +99,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer" unique_id=224526876]
+[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer" unique_id=1527097063]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("3_nc7xe")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="ConversionEnergyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/EnergyPanelContainer/EnergyMarginContainer" unique_id=47497285]
 unique_name_in_owner = true
@@ -103,6 +118,7 @@ custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("2_qod3x")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -118,33 +134,41 @@ size_flags_vertical = 4
 [node name="EnergyButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/ConversionEnergyHBox/Control" unique_id=870630478]
 unique_name_in_owner = true
 layout_mode = 2
-texture_normal = ExtResource("3_5bqoq")
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_a3wh3")
+texture_pressed = ExtResource("6_jsyee")
+texture_hover = ExtResource("6_jsyee")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="EnergyHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox" unique_id=1403050129]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox" unique_id=1518299484]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer" unique_id=1432712392]
+[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer" unique_id=716251044]
 custom_minimum_size = Vector2(71, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("6_nc7xe")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/UnitPanelContainer/UnitMarginContainer" unique_id=1451088077]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_1rc8h")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "Wh"
 fit_content = true
 autowrap_mode = 0
@@ -156,15 +180,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer" unique_id=37213239]
+[node name="EnergyMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer" unique_id=2101823064]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("8_26xv8")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="EnergyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/EnergyVBox/EnergyHBox/EnergyPanelContainer/EnergyMarginContainer" unique_id=360826646]
 unique_name_in_owner = true
@@ -172,6 +199,7 @@ custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_1rc8h")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -182,10 +210,11 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/separation = -3
+theme_override_constants/separation = 0
 
 [node name="ConversionWater" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=607255912]
 layout_mode = 2
+theme_override_constants/separation = 21
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater" unique_id=1538773906]
 custom_minimum_size = Vector2(37, 32)
@@ -208,21 +237,25 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer" unique_id=1340792115]
+[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer" unique_id=613618011]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("10_26xv8")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="ConversionWaterLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/WaterPanelContainer/WaterMarginContainer" unique_id=1555953637]
 custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("2_qod3x")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -237,33 +270,41 @@ size_flags_vertical = 4
 [node name="WaterButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control" unique_id=218181619]
 unique_name_in_owner = true
 layout_mode = 2
-texture_normal = ExtResource("3_5bqoq")
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_a3wh3")
+texture_pressed = ExtResource("13_x5lyi")
+texture_hover = ExtResource("13_x5lyi")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="WaterHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox" unique_id=772420341]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="UnitPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox" unique_id=492601244]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer" unique_id=1166090031]
+[node name="UnitMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer" unique_id=1563898321]
 custom_minimum_size = Vector2(71, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("6_nc7xe")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="UnitLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/UnitPanelContainer/UnitMarginContainer" unique_id=543751298]
 custom_minimum_size = Vector2(21, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_1rc8h")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "ml"
 fit_content = true
 autowrap_mode = 0
@@ -275,15 +316,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer" unique_id=196378660]
+[node name="WaterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer" unique_id=360356335]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_a3wh3")
+texture = ExtResource("8_26xv8")
+metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 
 [node name="WaterLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/WaterHBox/WaterPanelContainer/WaterMarginContainer" unique_id=1824253745]
 unique_name_in_owner = true
@@ -291,6 +335,7 @@ custom_minimum_size = Vector2(41, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_1rc8h")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
 text = "00000"
 fit_content = true
 autowrap_mode = 0
@@ -301,20 +346,46 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
+[node name="TasklistButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1511544754]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_4tpbx")
-texture_normal = ExtResource("6_4tpbx")
+texture_normal = ExtResource("7_a3wh3")
 texture_pressed = ExtResource("7_1rc8h")
 texture_hover = ExtResource("7_1rc8h")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="ControlsButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=338904387]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_gb73w")
+texture_pressed = ExtResource("8_lqvkh")
+texture_hover = ExtResource("8_lqvkh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="MarginContainer/VBoxContainer/TopUI" unique_id=981721846]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_0dd5b")
+texture_pressed = ExtResource("19_gw0g4")
+texture_hover = ExtResource("19_gw0g4")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="ClockContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopUI" unique_id=1608119913]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(101, 34)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -471,10 +542,10 @@ custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
 script = ExtResource("8_a3wh3")
 metadata/_custom_type_script = "uid://dabtx5j3nt7yv"
 

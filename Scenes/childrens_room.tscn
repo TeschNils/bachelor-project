@@ -136,11 +136,6 @@ scale = Vector2(0.75, 0.75)
 [node name="DrawingTable" parent="." unique_id=805619831 instance=ExtResource("9_kqf33")]
 position = Vector2(278, 783)
 
-[node name="PlayerController" type="Node" parent="." unique_id=798132211 node_paths=PackedStringArray("player")]
-script = ExtResource("14_jph4i")
-player = NodePath("../Player")
-metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
-
 [node name="ToyBox" parent="." unique_id=1720043065 instance=ExtResource("21_kqf33")]
 light_mask = 0
 position = Vector2(-758.00006, 977)
@@ -149,6 +144,11 @@ scale = Vector2(1.195, 1.195)
 [node name="Books01" parent="." unique_id=1318753044 instance=ExtResource("17_ls802")]
 position = Vector2(-1607, 1011)
 scale = Vector2(0.75, 0.75)
+
+[node name="PlayerController" type="Node" parent="." unique_id=798132211 node_paths=PackedStringArray("player")]
+script = ExtResource("14_jph4i")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
 
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("14_53udq")]
 position = Vector2(1093, 990)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkp62nl30xelo"]
 
-[ext_resource type="Texture2D" uid="uid://bimx8gkxdw8ue" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper01.png" id="1_0vil6"]
+[ext_resource type="Texture2D" uid="uid://bimx8gkxdw8ue" path="res://Assets/Objects/Bathroom/Bathroom_Wallpaper.png" id="1_0vil6"]
 [ext_resource type="Texture2D" uid="uid://b0taxhh4xugi2" path="res://Assets/Objects/Bathroom/Shower.png" id="2_21tks"]
 [ext_resource type="Texture2D" uid="uid://b6cdtqomjup6j" path="res://Assets/Objects/Bathroom/Towel_Radiator.png" id="2_etkwd"]
 [ext_resource type="Texture2D" uid="uid://doec4pq10jyiv" path="res://Assets/Objects/Bathroom/Mirror.png" id="3_0vil6"]
@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://cc0230bb21qd2" path="res://Assets/Objects/Bathroom/Bathroom_Plant01.png" id="13_id21g"]
 [ext_resource type="Texture2D" uid="uid://c3i0q1hpa3k25" path="res://Assets/Objects/Kitchen/Kitchentable_Lamp01.png" id="15_j27k3"]
 [ext_resource type="PackedScene" uid="uid://dydqdbf1iw8eq" path="res://Objects/Apartment/Advanced Objects/Washingmachine.tscn" id="16_fdsbg"]
+[ext_resource type="Script" uid="uid://ddx1jon6vd2dv" path="res://Controller/PlayerController/player_controller.gd" id="16_kn6ml"]
+[ext_resource type="PackedScene" uid="uid://c0dafy336s876" path="res://Objects/Apartment/Advanced Objects/LaundryBasket.tscn" id="16_rq8e3"]
 
 [sub_resource type="Gradient" id="Gradient_32235"]
 offsets = PackedFloat32Array(0, 0.0011820331, 0.7789598, 1)
@@ -129,6 +131,9 @@ light_mask = 2
 position = Vector2(-73, 565)
 texture = ExtResource("5_kn6ml")
 
+[node name="DryingRack" parent="BackMidground" unique_id=1911039205 instance=ExtResource("11_etkwd")]
+position = Vector2(3140.0002, 810.00006)
+
 [node name="MidBackground" type="Parallax2D" parent="." unique_id=1359912894]
 scroll_scale = Vector2(0.93, 0.93)
 
@@ -143,9 +148,6 @@ light_mask = 16
 position = Vector2(-85.00009, 614.00006)
 scale = Vector2(1.565, 1.565)
 texture = ExtResource("2_21tks")
-
-[node name="DryingRack" parent="MidBackground" unique_id=1911039205 instance=ExtResource("11_etkwd")]
-position = Vector2(2775.28, 816)
 
 [node name="BathroomLamp00" type="Sprite2D" parent="MidBackground" unique_id=1058391215]
 position = Vector2(1129.28, 195)
@@ -179,8 +181,12 @@ region_rect = Rect2(0, 0, 256, 217.59996)
 [node name="Washingmachine" parent="MidBackground" unique_id=1275732488 instance=ExtResource("16_fdsbg")]
 position = Vector2(2396.28, 736)
 
+[node name="LaundryBasket" parent="MidBackground" unique_id=1429209848 instance=ExtResource("16_rq8e3")]
+position = Vector2(2803, 934)
+scale = Vector2(0.99999994, 0.99999994)
+
 [node name="CeilingLamp" type="PointLight2D" parent="." unique_id=1761372042]
-position = Vector2(1223, -157)
+position = Vector2(1470, -157)
 scale = Vector2(1.585, 1.585)
 color = Color(1, 0.888105, 0.5375, 1)
 energy = 0.67
@@ -195,12 +201,17 @@ texture_scale = 50.0
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=723225880]
 color = Color(0.74375, 0.72156423, 0.64613277, 1)
 
+[node name="PlayerController" type="Node" parent="." unique_id=804420567 node_paths=PackedStringArray("player")]
+script = ExtResource("16_kn6ml")
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://ddx1jon6vd2dv"
+
 [node name="Player" parent="." unique_id=408542324 instance=ExtResource("9_0vil6")]
 position = Vector2(520, 990)
 
 [node name="Camera2D" parent="Player" index="3" unique_id=1161398844]
 limit_left = -690
-limit_right = 3207
+limit_right = 3512
 
 [node name="LightOccluder2D" parent="Player" index="6" unique_id=1989012890]
 visible = false
@@ -228,7 +239,7 @@ position = Vector2(-684, 562.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=616036485]
-position = Vector2(3205, 562.5)
+position = Vector2(3500, 562.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [editable path="Background/Bathroom"]

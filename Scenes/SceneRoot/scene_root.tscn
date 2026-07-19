@@ -8,16 +8,40 @@
 [ext_resource type="Script" uid="uid://b6sarcpx8nyae" path="res://Controller/TaskListInterfaceController/tasklist_interface_controller.gd" id="6_boddp"]
 [ext_resource type="PackedScene" uid="uid://cwms4uo6rr7p8" path="res://UI/tasklist_interface.tscn" id="7_hjttc"]
 [ext_resource type="Script" uid="uid://lsgadml4nlh5" path="res://Controller/crt_shader_controller.gd" id="8_5keml"]
+[ext_resource type="Script" uid="uid://drhijoqpjty2s" path="res://Controller/DoorbellPopUpController/doorbell_pop_up_controller.gd" id="8_538x7"]
 [ext_resource type="Shader" uid="uid://b7ywwkdwjh8a1" path="res://server_room.gdshader" id="8_hjttc"]
+[ext_resource type="PackedScene" uid="uid://bpd1p8kmhpicb" path="res://UI/doorbell_popup.tscn" id="9_j4icv"]
+[ext_resource type="Texture2D" uid="uid://cw3yqjsum564r" path="res://Assets/UI/Panels/Hint_Panel.png" id="10_7hdbo"]
+[ext_resource type="Script" uid="uid://bl1dj1udjwo2c" path="res://Controller/HintController/hint_controller.gd" id="10_61e3u"]
 [ext_resource type="Script" uid="uid://cwajj4tepbh2p" path="res://touch_controls.gd" id="10_w7jjp"]
 [ext_resource type="Texture2D" uid="uid://vta5ctge8nqo" path="res://Assets/UI/Keys/JoystickTip/Joystick_Tip.png" id="11_5eyho"]
 [ext_resource type="Texture2D" uid="uid://dgjvdslac10j5" path="res://Assets/UI/Keys/JoystickTip/Joystick_Tip_Pressed.png" id="12_7rw2f"]
+[ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="12_ctxm7"]
+[ext_resource type="Texture2D" uid="uid://c0r2msox7omc2" path="res://Assets/UI/Keys/Empty/Empty_Key.png" id="13_c3ac4"]
 [ext_resource type="Texture2D" uid="uid://bvp11jqd68vec" path="res://Assets/UI/Keys/F/F_Key_Mobile.png" id="13_ulmbs"]
 [ext_resource type="Texture2D" uid="uid://bwuceg4ngr2fc" path="res://Assets/UI/Keys/F/F_Key_Pressed_Mobile.png" id="14_7hdbo"]
+[ext_resource type="Texture2D" uid="uid://du1b3p3c3eg3h" path="res://Assets/UI/Keys/A/A_Key.png" id="14_frskp"]
+[ext_resource type="Texture2D" uid="uid://ctnmfmvawq4h7" path="res://Assets/UI/Keys/D/D_Key.png" id="15_exakl"]
 [ext_resource type="Texture2D" uid="uid://bi3kuh4j32ha1" path="res://Assets/UI/Keys/Q/Q_Key_Mobile.png" id="15_syhty"]
+[ext_resource type="Texture2D" uid="uid://crw8y6evgllef" path="res://Assets/UI/Keys/D/D_Key_Disabled.png" id="16_8nwwd"]
 [ext_resource type="Texture2D" uid="uid://n6025h34on2g" path="res://Assets/UI/Keys/Q/Q_Key_Pressed_Mobile.png" id="16_52g3h"]
 [ext_resource type="Texture2D" uid="uid://cy7kd15fbgob6" path="res://Assets/UI/Keys/E/E_Key_Mobile.png" id="17_3fdat"]
+[ext_resource type="Texture2D" uid="uid://dfp0knsgbr7m" path="res://Assets/UI/Keys/F/F_Key.png" id="17_l7sk8"]
+[ext_resource type="Texture2D" uid="uid://cs8hqyy2fwjd7" path="res://Assets/UI/Keys/A/A_Key_Disabled.png" id="18_82l8q"]
 [ext_resource type="Texture2D" uid="uid://dhneam26o24ih" path="res://Assets/UI/Keys/E/E_Key_Pressed_Mobile.png" id="18_toyjw"]
+[ext_resource type="Texture2D" uid="uid://nv8eci88enom" path="res://icon.svg" id="19_7rw2f"]
+[ext_resource type="Texture2D" uid="uid://dkhtw05c3f8y2" path="res://Assets/UI/Keys/X/X_Key.png" id="19_538x7"]
+[ext_resource type="Script" uid="uid://nuhxdobm17io" path="res://Controller/SkipButtonController/skip_button_controller.gd" id="19_ulmbs"]
+[ext_resource type="Texture2D" uid="uid://vyr8j2224kgy" path="res://Assets/UI/Keys/E/E_Key.png" id="20_8nwwd"]
+[ext_resource type="Texture2D" uid="uid://cbml40mwh3pdj" path="res://Assets/UI/Keys/Close/Close_Icon.png" id="20_c3ac4"]
+[ext_resource type="Texture2D" uid="uid://dx6li0bfycls2" path="res://Assets/UI/Keys/Close/Close_Icon_Pressed.png" id="21_frskp"]
+[ext_resource type="Texture2D" uid="uid://cmp4d8l1r4uha" path="res://Assets/UI/Keys/Q/Q_Key.png" id="21_l7sk8"]
+[ext_resource type="Texture2D" uid="uid://ufm2rc604hod" path="res://Assets/UI/Keys/Next/Next_Key.png" id="22_exakl"]
+[ext_resource type="Texture2D" uid="uid://okt3g0paodey" path="res://Assets/UI/Keys/Next/Next_Key_Pressed.png" id="23_8nwwd"]
+[ext_resource type="Texture2D" uid="uid://bog1m1q8g5n3" path="res://Assets/UI/Keys/X/X_Key_Mobile.png" id="33_pn18m"]
+[ext_resource type="Texture2D" uid="uid://b603j72kr6wdr" path="res://Assets/UI/Keys/X/X_Key_Pressed_Mobile.png" id="34_4w3jv"]
+[ext_resource type="Script" uid="uid://4e08qk2p1jad" path="res://Controller/PauseMenuController/pause_menu_controller.gd" id="41_mg547"]
+[ext_resource type="PackedScene" uid="uid://cwls0uxynmxx5" path="res://UI/pause_menu.tscn" id="42_vuhym"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5keml"]
 shader = ExtResource("8_hjttc")
@@ -61,17 +85,404 @@ metadata/_custom_type_script = "uid://cb7s2m736q8fc"
 
 [node name="AIInterface" parent="AIInterfaceController" unique_id=1652991902 instance=ExtResource("5_qwpja")]
 
+[node name="SkipButton" type="CanvasLayer" parent="." unique_id=776242477 node_paths=PackedStringArray("skip_button")]
+script = ExtResource("19_ulmbs")
+skip_button = NodePath("MarginContainer/TextureButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="SkipButton" unique_id=966504932]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -448.0
+offset_top = -223.0
+offset_bottom = -95.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_right = 128
+
+[node name="TextureButton" type="TextureButton" parent="SkipButton/MarginContainer" unique_id=987837841]
+custom_minimum_size = Vector2(320, 128)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("19_7rw2f")
+ignore_texture_size = true
+stretch_mode = 4
+
 [node name="TaskListInterfaceController" type="Node" parent="." unique_id=1753289362 node_paths=PackedStringArray("tasklist_interface")]
 script = ExtResource("6_boddp")
 tasklist_interface = NodePath("TaskListInterface")
 metadata/_custom_type_script = "uid://b6sarcpx8nyae"
 
 [node name="TaskListInterface" parent="TaskListInterfaceController" unique_id=1029462060 instance=ExtResource("7_hjttc")]
+layer = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1391415299]
+[node name="DoorbellPopUpController" type="Node" parent="." unique_id=827040588 node_paths=PackedStringArray("doorbell_canvaslayer")]
+script = ExtResource("8_538x7")
+doorbell_canvaslayer = NodePath("DoorbellPopUp")
+play_ring = true
+metadata/_custom_type_script = "uid://drhijoqpjty2s"
+
+[node name="DoorbellPopUp" parent="DoorbellPopUpController" unique_id=737125543 instance=ExtResource("9_j4icv")]
+
+[node name="Hints" type="CanvasLayer" parent="." unique_id=1453722267 node_paths=PackedStringArray("text_label", "move_keys", "skip_keys", "pickup_keys", "add_keys", "remove_keys", "previous_button", "next_button", "close_button")]
+script = ExtResource("10_61e3u")
+text_label = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RichTextLabel")
+move_keys = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move")
+skip_keys = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog")
+pickup_keys = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp")
+add_keys = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule")
+remove_keys = NodePath("TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule")
+previous_button = NodePath("TextureMarginContainer/Control/HBoxContainer/PreviousButton")
+next_button = NodePath("TextureMarginContainer/Control/HBoxContainer/NextButton")
+close_button = NodePath("TextureMarginContainer/HBoxContainer/CloseButton")
+
+[node name="TextureMarginContainer" type="MarginContainer" parent="Hints" unique_id=976539950]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 651
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 581
+theme_override_constants/margin_bottom = 600
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer" unique_id=968533351]
+layout_mode = 2
+
+[node name="ColorRect" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer" unique_id=1374902345]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("10_7hdbo")
+
+[node name="MarginContainer" type="MarginContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect" unique_id=426708618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 45
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer" unique_id=1976781962]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -29
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=715868941]
+layout_mode = 2
+theme = ExtResource("12_ctxm7")
+theme_override_colors/default_color = Color(0.29803923, 0.11372549, 0.08235294, 1)
+text = "Move"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Move" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1989834791]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.75, 0.75)
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move" unique_id=100675789]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move/HBoxContainer" unique_id=278104134]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move" unique_id=1870865472]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move/HBoxContainer2" unique_id=1648282195]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_frskp")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move/HBoxContainer2" unique_id=552402995]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/Move/HBoxContainer2" unique_id=209373970]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("15_exakl")
+stretch_mode = 2
+
+[node name="SkipDialog" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=209350657]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.75, 0.75)
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog" unique_id=231168518]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Control" type="Control" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog/HBoxContainer" unique_id=1797629215]
+custom_minimum_size = Vector2(156.865, 0)
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog/HBoxContainer" unique_id=1161514664]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog" unique_id=1235132527]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog/HBoxContainer2" unique_id=1664864382]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog/HBoxContainer2" unique_id=1955406967]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("16_8nwwd")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/SkipDialog/HBoxContainer2" unique_id=305872210]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("17_l7sk8")
+stretch_mode = 2
+
+[node name="PickUp" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=743330748]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.75, 0.75)
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp" unique_id=832559469]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp/HBoxContainer" unique_id=187159189]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_82l8q")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp/HBoxContainer" unique_id=394276166]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp/HBoxContainer" unique_id=2025822708]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("16_8nwwd")
+stretch_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp" unique_id=2079962477]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Control" type="Control" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp/HBoxContainer2" unique_id=1726883118]
+custom_minimum_size = Vector2(89.71, 0)
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/PickUp/HBoxContainer2" unique_id=278722395]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("19_538x7")
+stretch_mode = 2
+
+[node name="AddModule" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=2047316369]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.75, 0.75)
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule" unique_id=364725381]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Control" type="Control" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer" unique_id=904798106]
+custom_minimum_size = Vector2(94.015, 0)
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer" unique_id=1820922365]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer" unique_id=454941189]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("20_8nwwd")
+stretch_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule" unique_id=1199977907]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer2" unique_id=1002182061]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_82l8q")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer2" unique_id=561057104]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/AddModule/HBoxContainer2" unique_id=1391396712]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("16_8nwwd")
+stretch_mode = 2
+
+[node name="RemoveModule" type="VBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1652321496]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.75, 0.75)
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule" unique_id=387209745]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer" unique_id=693425976]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("21_l7sk8")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer" unique_id=1560939860]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="Control" type="Control" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer" unique_id=586059521]
+custom_minimum_size = Vector2(101.275, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule" unique_id=156146540]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer2" unique_id=517796707]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_82l8q")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer2" unique_id=2078663359]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_c3ac4")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Hints/TextureMarginContainer/HBoxContainer/ColorRect/MarginContainer/VBoxContainer/RemoveModule/HBoxContainer2" unique_id=745575664]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("16_8nwwd")
+stretch_mode = 2
+
+[node name="CloseButton" type="TextureButton" parent="Hints/TextureMarginContainer/HBoxContainer" unique_id=1001693793]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("20_c3ac4")
+texture_pressed = ExtResource("21_frskp")
+texture_hover = ExtResource("21_frskp")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Control" type="MarginContainer" parent="Hints/TextureMarginContainer" unique_id=1901184692]
+custom_maximum_size = Vector2(730.445, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = -34
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hints/TextureMarginContainer/Control" unique_id=1071227636]
+layout_mode = 2
+theme_override_constants/separation = 496
+
+[node name="PreviousButton" type="TextureButton" parent="Hints/TextureMarginContainer/Control/HBoxContainer" unique_id=268362637]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("22_exakl")
+texture_pressed = ExtResource("23_8nwwd")
+texture_hover = ExtResource("23_8nwwd")
+flip_h = true
+
+[node name="NextButton" type="TextureButton" parent="Hints/TextureMarginContainer/Control/HBoxContainer" unique_id=854666043]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("22_exakl")
+texture_pressed = ExtResource("23_8nwwd")
+texture_hover = ExtResource("23_8nwwd")
+
+[node name="CRTShader" type="CanvasLayer" parent="." unique_id=1391415299]
+visible = false
 script = ExtResource("8_5keml")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1950857215]
+[node name="ColorRect" type="ColorRect" parent="CRTShader" unique_id=1950857215]
 material = SubResource("ShaderMaterial_5keml")
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,6 +501,7 @@ offset_left = 143.0
 offset_top = 684.0
 offset_right = 388.0
 offset_bottom = 934.305
+mouse_default_cursor_shape = 2
 theme_override_styles/normal_tip = SubResource("StyleBoxTexture_4vwu6")
 theme_override_styles/pressed_tip = SubResource("StyleBoxTexture_lf4es")
 joystick_size = 175.0
@@ -125,10 +537,21 @@ mouse_filter = 2
 theme_override_constants/separation = 64
 alignment = 2
 
+[node name="X_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1319561383]
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("33_pn18m")
+texture_pressed = ExtResource("34_4w3jv")
+texture_hover = ExtResource("34_4w3jv")
+stretch_mode = 4
+
 [node name="F_Key" type="TextureButton" parent="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1277500743]
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("13_ulmbs")
 texture_pressed = ExtResource("14_7hdbo")
 texture_hover = ExtResource("14_7hdbo")
@@ -146,6 +569,7 @@ alignment = 2
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("15_syhty")
 texture_pressed = ExtResource("16_52g3h")
 texture_hover = ExtResource("16_52g3h")
@@ -155,11 +579,24 @@ stretch_mode = 4
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("17_3fdat")
 texture_pressed = ExtResource("18_toyjw")
 texture_hover = ExtResource("18_toyjw")
 stretch_mode = 4
 
+[node name="PauseMenuController" type="Node" parent="." unique_id=2043253928 node_paths=PackedStringArray("pause_menu")]
+script = ExtResource("41_mg547")
+pause_menu = NodePath("PauseMenu")
+metadata/_custom_type_script = "uid://4e08qk2p1jad"
+
+[node name="PauseMenu" parent="PauseMenuController" unique_id=2031701244 instance=ExtResource("42_vuhym")]
+
+[connection signal="pressed" from="SkipButton/MarginContainer/TextureButton" to="SkipButton" method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Hints/TextureMarginContainer/HBoxContainer/CloseButton" to="Hints" method="_on_close_button_pressed"]
+[connection signal="pressed" from="Hints/TextureMarginContainer/Control/HBoxContainer/PreviousButton" to="Hints" method="_on_previous_button_pressed"]
+[connection signal="pressed" from="Hints/TextureMarginContainer/Control/HBoxContainer/NextButton" to="Hints" method="_on_next_button_pressed"]
+[connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/X_Key" to="TouchControls" method="_on_x_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer2/F_Key" to="TouchControls" method="_on_f_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/Q_Key" to="TouchControls" method="_on_q_key_pressed"]
 [connection signal="pressed" from="TouchControls/MarginContainer/VBoxContainer/HBoxContainer/E_Key" to="TouchControls" method="_on_e_key_pressed"]

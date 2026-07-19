@@ -16,7 +16,9 @@ class_name HUDController extends Node
 @onready var water_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer/WaterVBox/ConversionWater/Control/WaterButton")
 @onready var global_consumption_container = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/GlobalConsumptionContainer")
 
-@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TextureButton")
+@onready var controls_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ControlsButton")
+@onready var tasklist_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/TasklistButton")
+@onready var settings_button = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/SettingsButton")
 
 @onready var clock_hour_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/HourPanelContainer/HourMarginContainer/HourLabel")
 @onready var clock_minute_label = current_game_hud.get_node("MarginContainer/VBoxContainer/TopUI/ClockContainer/HBoxContainer/MinutePanelContainer/MinuteMarginContainer/MinuteLabel")
@@ -51,12 +53,39 @@ func _ready():
 	InteractionManager.show_tasklist_button_requested.connect(_on_show_tasklist_button_requested)
 	InteractionManager.hide_tasklist_button_requested.connect(_on_hide_tasklist_button_requested)
 	InteractionManager.hide_tasklist_interface_requested.connect(_reset_tasklist_button_texture_normal)
+	InteractionManager.reset_game_requested.connect(_on_reset_game_requested)
 	energy_button.pressed.connect(_cycle_energy_button)
 	water_button.pressed.connect(_cycle_water_button)
+	controls_button.pressed.connect(_on_controls_button_pressed)
 	tasklist_button.pressed.connect(_on_tasklist_button_pressed)
+	settings_button.pressed.connect(_on_settings_button_pressed)
 	_hide_interaction_container("all")
 	energy_hbox.hide()
 	water_hbox.hide()
+
+func _on_reset_game_requested():
+	current_energy = 0
+	current_water = 0
+	current_energy_button_index = 0
+	current_water_button_index = 0
+	last_energy_conversion_value = 0
+	last_water_conversion_value = 0
+
+	clock_hour = 7
+	clock_minute_index = 0
+	clock_minute = 0
+	is_am = true
+	_hide_interaction_container("all")
+	energy_hbox.hide()
+	water_hbox.hide()
+	conversion_energy_label.text = "00000"
+	conversion_water_label.text = "00000"
+	energy_button.texture_normal = load("res://Assets/UI/Icons/Wh_Energy_Icon.png")
+	energy_button.texture_hover = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
+	energy_button.texture_pressed = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
+	water_button.texture_normal = load("res://Assets/UI/Icons/Ml_Water_Icon.png")
+	water_button.texture_hover = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
+	water_button.texture_pressed = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
 
 func _calculate_operational_costs(energy: int, water: int):
 	_update_energy(energy)
@@ -99,18 +128,23 @@ func _update_energy(value: int = 0):
 	var new_energy = current_energy
 	
 	if current_energy_button_index == 0:
+		energy_button.texture_normal = load("res://Assets/UI/Icons/Wh_Energy_Icon.png")
+		energy_button.texture_hover = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
+		energy_button.texture_pressed = load("res://Assets/UI/Icons/Wh_Energy_Icon_Pressed.png")
 		new_conversion_energy = current_energy
 		last_energy_conversion_value = current_energy
 		energy_hbox.hide()
 	elif current_energy_button_index == 1:
-		new_conversion_energy = _convert_wh_to_kwh(current_energy)
-		last_energy_conversion_value = new_conversion_energy
-		energy_hbox.show()
-	elif current_energy_button_index == 2:
+		energy_button.texture_normal = load("res://Assets/UI/Icons/1x_Charge_Cellphone_Icon.png")
+		energy_button.texture_hover = load("res://Assets/UI/Icons/1x_Charge_Cellphone_Icon_Pressed.png")
+		energy_button.texture_pressed = load("res://Assets/UI/Icons/1x_Charge_Cellphone_Icon_Pressed.png")
 		new_conversion_energy = _convert_wh_to_cellphone_charges(current_energy)
 		last_energy_conversion_value = new_conversion_energy
 		energy_hbox.show()
-	elif current_energy_button_index == 3:
+	elif current_energy_button_index == 2:
+		energy_button.texture_normal = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon.png")
+		energy_button.texture_hover = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon_Pressed.png")
+		energy_button.texture_pressed = load("res://Assets/UI/Icons/1_Hour_Cycling_Icon_Pressed.png")
 		new_conversion_energy = _convert_wh_to_ten_cycling_hours(current_energy)
 		last_energy_conversion_value = new_conversion_energy
 		energy_hbox.show()
@@ -126,19 +160,24 @@ func _update_water(value: int = 0):
 	var new_water = current_water
 	
 	if current_water_button_index == 0:
+		water_button.texture_normal = load("res://Assets/UI/Icons/Ml_Water_Icon.png")
+		water_button.texture_hover = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
+		water_button.texture_pressed = load("res://Assets/UI/Icons/Ml_Water_Icon_Pressed.png")
 		new_conversion_water = current_water
 		last_water_conversion_value = current_water
 		water_hbox.hide()
 	elif current_water_button_index == 1:
-		new_conversion_water = _convert_ml_to_l(current_water)
+		water_button.texture_normal = load("res://Assets/UI/Icons/1_Bottle_Icon.png")
+		water_button.texture_hover = load("res://Assets/UI/Icons/1_Bottle_Icon_Pressed.png")
+		water_button.texture_pressed = load("res://Assets/UI/Icons/1_Bottle_Icon_Pressed.png")
+		new_conversion_water = _convert_ml_to_water_bottle(current_water)
 		last_water_conversion_value = new_conversion_water
 		water_hbox.show()
 	elif current_water_button_index == 2:
-		new_conversion_water = _convert_ml_to_cup_of_tea(current_water)
-		last_water_conversion_value = new_conversion_water
-		water_hbox.show()
-	elif current_water_button_index == 3:
-		new_conversion_water = _convert_ml_to_drinking_water_days(current_water)
+		water_button.texture_normal = load("res://Assets/UI/Icons/1x_Handwash_Icon.png")
+		water_button.texture_hover = load("res://Assets/UI/Icons/1x_Handwash_Icon_Pressed.png")
+		water_button.texture_pressed = load("res://Assets/UI/Icons/1x_Handwash_Icon_Pressed.png")
+		new_conversion_water = _convert_ml_to_handwash(current_water)
 		last_water_conversion_value = new_conversion_water
 		water_hbox.show()
 	
@@ -235,10 +274,6 @@ func _on_show_tasklist_button_requested():
 func _on_hide_tasklist_button_requested():
 	tasklist_button.hide()
 
-func _convert_wh_to_kwh(wh: int):
-	@warning_ignore("integer_division")
-	return wh / 1000
-
 func _convert_wh_to_cellphone_charges(wh: int):
 	@warning_ignore("integer_division")
 	return wh / 20
@@ -247,32 +282,34 @@ func _convert_wh_to_ten_cycling_hours(wh: int):
 	@warning_ignore("integer_division")
 	return wh / 100
 
-func _convert_ml_to_l(ml: int):
+func _convert_ml_to_water_bottle(ml: int):
 	@warning_ignore("integer_division")
-	return ml / 1000
+	return ml / 500
 
-func _convert_ml_to_cup_of_tea(ml: int):
-	@warning_ignore("integer_division")
-	return ml / 250
-
-func _convert_ml_to_drinking_water_days(ml: int):
+func _convert_ml_to_handwash(ml: int):
 	@warning_ignore("integer_division")
 	return ml / 2500
 	
 func _cycle_energy_button():
-	current_energy_button_index = (current_energy_button_index + 1) % 4
+	current_energy_button_index = (current_energy_button_index + 1) % 3
 	_update_energy()
 	
 func _cycle_water_button():
-	current_water_button_index = (current_water_button_index + 1) % 4
+	current_water_button_index = (current_water_button_index + 1) % 3
 	_update_water()
 
+func _on_controls_button_pressed():
+	InteractionManager.show_hints_requested.emit()
+
 func _on_tasklist_button_pressed():
-	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Pressed.png")
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Activated.png")
 	InteractionManager.show_tasklist_interface_requested.emit()
 
+func _on_settings_button_pressed():
+	InteractionManager.show_pause_menu_requested.emit()
+
 func _reset_tasklist_button_texture_normal():
-	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon.png")
+	tasklist_button.texture_normal = load("res://Assets/UI/Icons/Tasklist_Icon_Normal.png")
 
 func _on_timer_timeout() -> void:
 	_start_clock()

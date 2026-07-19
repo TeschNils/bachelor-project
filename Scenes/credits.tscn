@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://dfg1lewygx05w"]
+
+[ext_resource type="Texture2D" uid="uid://bvgcoxj2o5fyv" path="res://Assets/UI/Icons/Game_Title.png" id="1_uah1q"]
+[ext_resource type="Theme" uid="uid://bp0nbketjj6f2" path="res://Themes/Mono/h1_rubik_mono.theme" id="2_7emq5"]
+[ext_resource type="Theme" uid="uid://lkmv30ahujhk" path="res://Themes/Mono/h3_rubik_mono.theme" id="3_803yc"]
+[ext_resource type="Theme" uid="uid://d4i7o8d2nfufc" path="res://Themes/Mono/h6_rubik_mono.theme" id="4_1wbrc"]
+[ext_resource type="Texture2D" uid="uid://b3jslm4q81a54" path="res://Assets/UI/Icons/logo_large_color_dark.png" id="5_j6nef"]
+[ext_resource type="Theme" uid="uid://cljy32nvvj4p2" path="res://Themes/Rubik Regular/h5_rubik_regular.theme" id="6_fdv4u"]
+
+[node name="Credits" type="CanvasLayer" unique_id=322116331]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=877670643]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+color = Color(0.14, 0.054319993, 0.039199997, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=758640597]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=1736587168]
+layout_mode = 2
+
+[node name="Title + Infos" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=307966010]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos" unique_id=917844808]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GameTitle" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/VBoxContainer" unique_id=1126153192]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/VBoxContainer/GameTitle" unique_id=1639327944]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/VBoxContainer/GameTitle/MarginContainer" unique_id=1827268315]
+layout_mode = 2
+texture = ExtResource("1_uah1q")
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/VBoxContainer" unique_id=1685511208]
+layout_mode = 2
+theme = ExtResource("2_7emq5")
+theme_override_colors/default_color = Color(1, 1, 0.5647059, 1)
+text = "A Game by Nils Tesch"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos" unique_id=872620136]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.58
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_right = 96
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer" unique_id=1447436567]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 86
+
+[node name="UsedSoftware" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer" unique_id=1870645766]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Title" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedSoftware" unique_id=1904999808]
+layout_mode = 2
+theme = ExtResource("3_803yc")
+text = "Used Software"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedSoftware" unique_id=1379755506]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Godot" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedSoftware/VBoxContainer" unique_id=2064695547]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "Godot Game Engine"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Procreate" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedSoftware/VBoxContainer" unique_id=2050496298]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "Procreate"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Krita" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedSoftware/VBoxContainer" unique_id=2053208606]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "Krita"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="SpecialThanks" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer" unique_id=254526459]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Title" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/SpecialThanks" unique_id=1779329285]
+layout_mode = 2
+theme = ExtResource("3_803yc")
+text = "Special Thanks"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/SpecialThanks" unique_id=277109299]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Girlfriend" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/SpecialThanks/VBoxContainer" unique_id=672922807]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "Klara – For always being by my side and supporting me through everything"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Prof" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/SpecialThanks/VBoxContainer" unique_id=1895589204]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "Prof. Stephan Rether – For the academic guidance and support"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="GodotCommunity" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/SpecialThanks/VBoxContainer" unique_id=6954996]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "A huge thank you to the amazing Godot community for putting so much love, effort, and passion into this engine"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="UsedAssets" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer" unique_id=939204194]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Title" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedAssets" unique_id=1106319990]
+layout_mode = 2
+theme = ExtResource("3_803yc")
+text = "Used Assets"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedAssets" unique_id=1133378954]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ShaderContributor" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedAssets/VBoxContainer" unique_id=370047679]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "CRT-Shader created by Art-Oria"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="GitHubRepo" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/Title + Infos/MarginContainer/HBoxContainer/UsedAssets/VBoxContainer" unique_id=394265422]
+layout_mode = 2
+theme = ExtResource("4_1wbrc")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "https://github.com/art-oria/Flowerwall-CRT-shader-for-Godot/tree/main"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="GodotLogo" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1020749533]
+layout_mode = 2
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.44
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/GodotLogo" unique_id=1074739965]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/MarginContainer/VBoxContainer/GodotLogo/MarginContainer" unique_id=1846429298]
+custom_minimum_size = Vector2(321, 130)
+layout_mode = 2
+texture = ExtResource("5_j6nef")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/GodotLogo" unique_id=1465321921]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/GodotLogo/MarginContainer2" unique_id=1291223202]
+layout_mode = 2
+theme = ExtResource("6_fdv4u")
+theme_override_colors/default_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+text = "https://godotengine.org/license/"
+fit_content = true
+vertical_alignment = 1

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c0dafy336s876"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_1c3bm"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_hlvod"]
+[ext_resource type="Texture2D" uid="uid://nib10gux54fh" path="res://Assets/Objects/Bathroom/Laundry_Basket00.png" id="3_phr3s"]
+[ext_resource type="Texture2D" uid="uid://qrakwuofvscr" path="res://Assets/Objects/Bathroom/Laundry_Basket01.png" id="4_0e0g7"]
+[ext_resource type="Script" uid="uid://xohkfd16eps0" path="res://Interactables/LaundryBasket/interactable_laundry_basket.gd" id="9_qibai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaxqu"]
+atlas = ExtResource("3_phr3s")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nk71"]
+atlas = ExtResource("4_0e0g7")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gaxqu")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nk71")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(262, 943)
+
+[node name="LaundryBasket" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_1c3bm")
+interactable = NodePath("InteractableLaundryBasket")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_hlvod")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 16
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"0"
+offset = Vector2(0, -227.465)
+
+[node name="InteractableLaundryBasket" type="Area2D" parent="." unique_id=601036702 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
+script = ExtResource("9_qibai")
+animation_controller = NodePath("../AnimationController")
+object_name = "Laundry Basket"
+is_interactable = true
+metadata/_custom_type_script = "uid://xohkfd16eps0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableLaundryBasket" unique_id=1605010346]
+position = Vector2(1, 245.5)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableLaundryBasket" to="InteractableLaundryBasket" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableLaundryBasket" to="InteractableLaundryBasket" method="_on_body_exited"]

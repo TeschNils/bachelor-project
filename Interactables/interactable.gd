@@ -60,6 +60,9 @@ func _on_enable_interactable_requested(interactable: String):
 func _on_disable_interactable_requested(interactable: String):
 	if object_name.replace(" ", "") == interactable:
 		is_interactable = false
+		if not GameState.is_serverroom:
+			var animation_array = animation_controller.sprite.sprite_frames.get_animation_names()
+			animation_controller.play(animation_array[animation_array.size() - 1])
 
 func _on_generated_instruction_costs_requested(interactable: String, format: String):
 	if object_name == interactable:
@@ -67,18 +70,24 @@ func _on_generated_instruction_costs_requested(interactable: String, format: Str
 		match format:
 			"text":
 				ai_energy = 1
-				ai_water = 0
+				ai_water = 5
 			"image":
-				ai_energy = 60
-				ai_water = 0
+				ai_energy = 3
+				ai_water = 15
 			"video":
-				ai_energy = 19400
-				ai_water = 0
+				ai_energy = 400
+				ai_water = 1500
 
 func _disable_interaction_check():
 	if is_oneshot_interaction:
 		is_interactable = false
 		InteractionManager.hide_interaction_container_requested.emit("all")
+
+func _check_for_pickup():
+	for i in InteractionManager.current_interactable_list:
+		if i is InteractablePickUpObject and i.is_interactable:
+			return true
+	return false
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

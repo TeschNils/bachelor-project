@@ -3,14 +3,14 @@ extends Node
 @export var interactable: InteractablePickUpObject
 
 func _ready() -> void:
-	InteractionManager.player_interaction_started.connect(_on_interaction_started_requested)
+	InteractionManager.pickup_interaction_requested.connect(_on_pickup_interaction_requested)
 
-func interact():
+func interact(target: Interactable):
 	if InteractionManager.current_held_object == null:
 		interactable.pick_up(self)
-	elif InteractionManager.current_held_object != null and InteractionManager.current_interactable_list.size() == 1:
+	elif InteractionManager.current_held_object != null and InteractionManager.current_held_object.interactable == target:
 		interactable.put_down(self)
 
-func _on_interaction_started_requested(target: Interactable):
+func _on_pickup_interaction_requested(target: Interactable):
 	if target == interactable:
-		interact()
+		interact(target)

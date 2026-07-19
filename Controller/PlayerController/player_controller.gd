@@ -44,8 +44,12 @@ func _play_idle_animation():
 	var player_animation = player.get_node("AnimatedSprite2D")
 	player_animation.play("idle")
 
-func _on_scene_switched(_argument1 = null, _argument2 = null):
-	if InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED and get_parent().name != "Serverroom":
+func _on_scene_switched(from_scene : String, to_scene : String):
+	if from_scene == "Office" and to_scene == "Serverroom":
+		return
+	elif from_scene == "Serverroom" and to_scene == "Office":
+		return
+	elif InteractionManager.current_held_object != null and get_parent().process_mode != PROCESS_MODE_DISABLED and get_parent().name != "Serverroom":
 		var object_to_be_spawned = InteractionManager.current_held_object.name
 		var format_path = "res://Objects/Apartment/PickUps/%s.tscn"
 		var actual_path = format_path %object_to_be_spawned
@@ -63,7 +67,9 @@ func _on_scene_switched(_argument1 = null, _argument2 = null):
 			child.queue_free()
 
 func _on_give_player_pickup_requested(pickup: String):
-	if InteractionManager.current_held_object == null and get_parent().process_mode != PROCESS_MODE_DISABLED:
+	if get_parent().process_mode != PROCESS_MODE_DISABLED:
+		if InteractionManager.current_held_object != null:
+			_on_object_put_down(InteractionManager.current_held_object)
 		var format_path = "res://Objects/Apartment/PickUps/%s.tscn"
 		var actual_path = format_path %pickup
 		var blueprint_object = load(actual_path)
@@ -84,19 +90,28 @@ func _on_object_picked(object: Node):
 
 func _on_object_put_down(object: Node):
 	if get_parent().process_mode != PROCESS_MODE_DISABLED:
+		InteractionManager.current_held_object = null
 		var current_walking_direction = player.get_current_direction()
 		object.reparent(self.get_parent())
 		match current_walking_direction:
 			"right":
+				if abs(player.get_node("Camera2D").limit_right - player.get_node("MarkerPutDownRight").global_position.x) <= 100:
+					object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+					return
 				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 			"left":
+				if abs(player.get_node("Camera2D").limit_left - player.get_node("MarkerPutDownLeft").global_position.x) <= 100:
+					object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+					return
 				object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
-		InteractionManager.current_held_object = null
+			"":
+				object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
 
 func _on_remove_pickup_requested():
-	for child in marker.get_children():
-		InteractionManager.current_held_object = null
-		child.queue_free()
+	if get_parent().process_mode != PROCESS_MODE_DISABLED:
+		for child in marker.get_children():
+			InteractionManager.current_held_object = null
+			child.queue_free()
 
 func _on_instantiate_interactable_requested(object: Node, to_instantiate: String):
 	if self.get_parent().process_mode != PROCESS_MODE_DISABLED:
@@ -111,5 +126,15 @@ func _on_instantiate_interactable_requested(object: Node, to_instantiate: String
 			if child.name == to_instantiate:
 				instantiated_object = child
 		if instantiated_object:
-			var player_position = player.global_position
-			instantiated_object.global_position = player_position + Vector2(0.0, -200.0)
+			var current_walking_direction = player.get_current_direction()
+			match current_walking_direction:
+				"right":
+					if abs(player.get_node("Camera2D").limit_right - player.get_node("MarkerPutDownRight").global_position.x) <= 100:
+						instantiated_object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)
+						return
+					instantiated_object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+				"left":
+					if abs(player.get_node("Camera2D").limit_left - player.get_node("MarkerPutDownLeft").global_position.x) <= 100:
+						instantiated_object.set_global_position(player.get_node("MarkerPutDownRight").global_position)
+						return
+					instantiated_object.set_global_position(player.get_node("MarkerPutDownLeft").global_position)

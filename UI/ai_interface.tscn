@@ -94,6 +94,7 @@ layout_mode = 2
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/QButton" unique_id=1322907488]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_w3qii")
 texture_normal = ExtResource("2_creof")
 texture_pressed = ExtResource("3_82v6x")
@@ -116,7 +117,7 @@ theme_override_constants/margin_right = 32
 
 [node name="TaskRichText" type="RichTextLabel" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/PanelContainer/MarginContainer" unique_id=1559024683]
 layout_mode = 2
-theme = ExtResource("3_rw1yp")
+theme = ExtResource("4_w3qii")
 theme_override_colors/default_color = Color(0.27450982, 0.1254902, 0.09411765, 1)
 text = "How To Water The Plants"
 fit_content = true
@@ -131,6 +132,7 @@ layout_mode = 2
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/SelectionInstructionContainer/MarginContainer/TaskSelection/HBoxContainer/RButton" unique_id=1351848]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_30p0r")
 texture_normal = ExtResource("5_psn42")
 texture_pressed = ExtResource("7_o87h5")
@@ -147,6 +149,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -194,6 +197,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -241,6 +245,7 @@ custom_minimum_size = Vector2(0, 687)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_7xgic")
 texture_pressed = ExtResource("7_o22v3")
 texture_hover = ExtResource("8_pb3a8")
@@ -316,10 +321,22 @@ texture = ExtResource("2_w3qii")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer" unique_id=1673378308]
+layout_mode = 2
+alignment = 1
+
+[node name="GeneratedInstructionVideo" type="VideoStreamPlayer" parent="MarginContainer/GeneratedInstructionContainer/GeneratedInstructionImageContainer/HBoxContainer" unique_id=1762521771]
+visible = false
+custom_minimum_size = Vector2(549, 549)
+layout_mode = 2
+expand = true
+loop = true
+
 [node name="ReadInstructionButton" type="TextureButton" parent="MarginContainer/GeneratedInstructionContainer" unique_id=1310626562]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("3_rw1yp")
 texture_normal = ExtResource("16_fhmo3")
 texture_pressed = ExtResource("17_u3mic")

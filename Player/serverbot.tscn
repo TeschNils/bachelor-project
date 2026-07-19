@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://m3dl120jjo4c" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightIdleLeft.png" id="25_8i3gt"]
 [ext_resource type="Texture2D" uid="uid://b118ypt8shi4e" path="res://Assets/Objects/Serverroom/GradientTextures/LampLightIdleRight.png" id="26_fhtuu"]
 [ext_resource type="Script" uid="uid://djo2d6kx40sad" path="res://Player/serverbot_occluder_controller.gd" id="27_fhtuu"]
+[ext_resource type="Script" uid="uid://5dy1gdxa4voa" path="res://Controller/RobotSpeechbubbleController/robot_speechbubble_controller.gd" id="28_ffuf5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vffch"]
 atlas = ExtResource("2_a2gqt")
@@ -363,3 +364,8 @@ occluder_light_mask = 32
 [node name="OccluderIdleLeft" type="LightOccluder2D" parent="." unique_id=261335595]
 occluder = SubResource("OccluderPolygon2D_8i3gt")
 occluder_light_mask = 32
+
+[node name="RobotSpeechbubbleController" type="Node" parent="." unique_id=196045193 node_paths=PackedStringArray("character_speechbubble")]
+script = ExtResource("28_ffuf5")
+character_speechbubble = NodePath("../CharacterSpeechbubble")
+metadata/_custom_type_script = "uid://5dy1gdxa4voa"

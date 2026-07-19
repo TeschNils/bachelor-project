@@ -44,6 +44,7 @@ animation = &"start"
 [node name="InteractableDesktop" type="Area2D" parent="." unique_id=1966831310 node_paths=PackedStringArray("animation_controller")]
 script = ExtResource("4_845hu")
 animation_controller = NodePath("../AnimationController")
+object_name = "Desktop"
 is_interactable = true
 hud_interaction_text = "[F] Chat With AI"
 metadata/_custom_type_script = "uid://dnekyood8q4gs"

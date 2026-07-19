@@ -1,6 +1,7 @@
 extends Node
 
 @onready var scenes: Dictionary[String, PackedScene] = {
+	"MainMenu": preload("res://Scenes/title_screen.tscn"),
 	"AlarmClock": preload("res://Scenes/alarm_clock.tscn"),
 	"Apartment": preload("res://Scenes/apartment.tscn"),
 	"Office": preload("res://Scenes/office.tscn"),
@@ -9,7 +10,8 @@ extends Node
 	"Childsroom": preload("res://Scenes/childrens_room.tscn"),
 	"Livingroom": preload("res://Scenes/living_room.tscn"),
 	"Bathroom": preload("res://Scenes/bathroom.tscn"),
-	"Hallway": preload("res://Scenes/hallway.tscn")
+	"Hallway": preload("res://Scenes/hallway.tscn"),
+	"Credits": preload("res://Scenes/credits.tscn")
 }
 
 var scene_root: Node
@@ -42,17 +44,26 @@ func _remove_scene(requested_scene: String):
 func _swap_scene(from_scene: String, to_scene: String):
 	var apartment = scene_root.get_node("Apartment")
 	if to_scene == "Serverroom":
+		GameState.is_serverroom = true
+		if GameState.is_first_time_serverroom:
+			GameState.is_first_time_serverroom = false
+			InteractionManager.show_hints_requested.emit()
 		AIManager.current_held_module = ""
 		_instantiate_scene(to_scene)
 		apartment.get_node(from_scene).hide()
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 	elif to_scene == "Office" and from_scene == "Serverroom":
+		GameState.is_serverroom = false
 		for child in scene_root.get_children():
 			if child.name == "Serverroom":
 				child.process_mode = Node.PROCESS_MODE_DISABLED
 				child.queue_free()
 		apartment.get_node("Office").show()
 		apartment.get_node("Office").process_mode = Node.PROCESS_MODE_INHERIT
+	elif to_scene == "Credits":
+		_instantiate_scene(to_scene)
+		apartment.get_node(from_scene).hide()
+		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		apartment.get_node(from_scene).hide()
 		apartment.get_node(from_scene).process_mode = Node.PROCESS_MODE_DISABLED
@@ -63,8 +74,10 @@ func _swap_scene(from_scene: String, to_scene: String):
 
 func _on_disable_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")
-	apartment.process_mode = Node.PROCESS_MODE_DISABLED
+	if apartment:
+		apartment.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _on_enabale_apartment_process_requested():
 	var apartment = scene_root.get_node("Apartment")
-	apartment.process_mode = Node.PROCESS_MODE_INHERIT
+	if apartment:
+		apartment.process_mode = Node.PROCESS_MODE_INHERIT

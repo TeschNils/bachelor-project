@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cfje4ylkjw14v"]
+
+[ext_resource type="Script" uid="uid://cxfoqpgamq3o5" path="res://Objects/Apartment/Advanced Objects/advanced_object.gd" id="1_mddip"]
+[ext_resource type="Script" uid="uid://bp0gqrc5unaiv" path="res://Controller/AnimationController/animation_controller.gd" id="2_l58oh"]
+[ext_resource type="Texture2D" uid="uid://bcpgckfwyolr7" path="res://Assets/Objects/Living Room/Cupboard00.png" id="3_mddip"]
+[ext_resource type="Texture2D" uid="uid://cytcg6vl1taa5" path="res://Assets/Objects/Living Room/Cupboard01.png" id="4_l58oh"]
+[ext_resource type="Texture2D" uid="uid://dt3wpgd7gbhju" path="res://Assets/Objects/Living Room/Cupboard02.png" id="5_cpmab"]
+[ext_resource type="Script" uid="uid://dv0drhjjc3jq3" path="res://Interactables/Cupboard/interactable_cupboard.gd" id="6_mddip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgvb6"]
+atlas = ExtResource("3_mddip")
+region = Rect2(0, 0, 512, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71io7"]
+atlas = ExtResource("4_l58oh")
+region = Rect2(0, 0, 512, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvy4f"]
+atlas = ExtResource("5_cpmab")
+region = Rect2(0, 0, 512, 768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7xxq"]
+atlas = ExtResource("3_mddip")
+region = Rect2(0, 0, 512, 768)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjncj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgvb6")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71io7")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvy4f")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7xxq")
+}],
+"loop": 1,
+"name": &"2.1",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parxu"]
+size = Vector2(185, 629)
+
+[node name="Cupboard" type="Node2D" unique_id=1275732488 node_paths=PackedStringArray("interactable")]
+script = ExtResource("1_mddip")
+interactable = NodePath("InteractableCupboard")
+
+[node name="AnimationController" type="Node" parent="." unique_id=2024006338 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_l58oh")
+sprite = NodePath("../Sprite2D")
+animation_on_ready = "0"
+metadata/_custom_type_script = "uid://bp0gqrc5unaiv"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=263713182]
+light_mask = 2
+sprite_frames = SubResource("SpriteFrames_sjncj")
+animation = &"2.1"
+
+[node name="InteractableCupboard" type="Area2D" parent="." unique_id=1420155197 node_paths=PackedStringArray("animation_controller") groups=["AdvancedObject"]]
+script = ExtResource("6_mddip")
+required_pickup = "DishesClean"
+remove_pickup_on_interaction = true
+animation_controller = NodePath("../AnimationController")
+object_name = "Cupboard"
+crossout_task = true
+metadata/_custom_type_script = "uid://dv0drhjjc3jq3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableCupboard" unique_id=1605010346]
+position = Vector2(92.5, 302.5)
+shape = SubResource("RectangleShape2D_parxu")
+
+[connection signal="body_entered" from="InteractableCupboard" to="InteractableCupboard" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractableCupboard" to="InteractableCupboard" method="_on_body_exited"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dg65sqg2m75g6"]
+
+[ext_resource type="Texture2D" uid="uid://ddeaonfj7lf2j" path="res://Assets/Character/Parents/Dad_Idle00.png" id="1_a74td"]
+[ext_resource type="Texture2D" uid="uid://b1dtqa3wi5h48" path="res://Assets/Character/Parents/Dad_Idle01.png" id="2_pxunw"]
+[ext_resource type="Script" uid="uid://cepm5iltqxoh8" path="res://Player/dad.gd" id="3_pxunw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oiatj"]
+atlas = ExtResource("1_a74td")
+region = Rect2(0, 0, 512, 769)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdk1a"]
+atlas = ExtResource("2_pxunw")
+region = Rect2(0, 0, 512, 769)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oiatj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdk1a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Dad" type="AnimatedSprite2D" unique_id=1206491169]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.024250112
+offset = Vector2(0, -350)
+script = ExtResource("3_pxunw")
+
+[node name="Marker" type="Marker2D" parent="." unique_id=783327313]
+position = Vector2(-530, -800)

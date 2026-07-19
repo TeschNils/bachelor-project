@@ -16,7 +16,7 @@ func interact():
 					animation_controller.play(str(current_state))
 				elif not remove_pickup_on_interaction:
 					pass #gießkanne in hand von player + richtige animation
-			_update_hud_container()
+			InteractionManager.evaluate_highest_priority_interaction()
 		1:
 			current_state += 1
 			animation_controller.play(str(current_state))
@@ -24,8 +24,10 @@ func interact():
 			await _calculate_operational_costs()
 			_end_visual_interaction()
 			animation_controller.play(str(current_state) + ".1")
-			_update_hud_container()
+			InteractionManager.evaluate_highest_priority_interaction()
 		2:
+			if not InteractionManager.current_interactable_list.is_empty() and show_popup:
+				popup_controller.show_popup()
 			current_state += 1
 			animation_controller.play(str(current_state))
 			InteractionManager.update_operational_costs_requested.emit(object_energy + ai_energy, object_water + ai_water)
@@ -36,7 +38,7 @@ func interact():
 			if crossout_task:
 				InteractionManager.cross_out_task_requested.emit(object_name)
 			is_interactable = false
-			_update_hud_container()
+			InteractionManager.evaluate_highest_priority_interaction()
 
 func _end_visual_interaction():
 	InteractionManager.player_end_interaction_requested.emit()
@@ -54,7 +56,7 @@ func _calculate_operational_costs():
 				var current_water = int(lerp(0.0, float(object_water + ai_water), progress))
 				var current_energy_to_str = str(current_energy)
 				var current_water_to_str = str(current_water)
-				operational_costs_controller.set_operational_costs_text(current_energy_to_str.lpad(5, "0") + "WH", current_water_to_str.lpad(5, "0") + "ML"),
+				operational_costs_controller.set_operational_costs_text(current_energy_to_str.lpad(5, "0") + " Wh", current_water_to_str.lpad(5, "0") + " ml"),
 			0.0,
 			1.0,
 			duration
@@ -69,20 +71,22 @@ func _update_hud_container(_argument = null):
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
 				InteractionManager.show_interaction_container_requested.emit("Toast Required", "main", true)
-				InteractionManager.hide_interaction_container_requested.emit("second")
+				if not _check_for_pickup():
+					InteractionManager.hide_interaction_container_requested.emit("second")
 		1:
 			InteractionManager.show_interaction_container_requested.emit("[F] Toast", "main")
-			InteractionManager.hide_interaction_container_requested.emit("second")
+			if not _check_for_pickup():
+				InteractionManager.hide_interaction_container_requested.emit("second")
 		2:
 			InteractionManager.show_interaction_container_requested.emit("[F] Take Toast", "main")
-			InteractionManager.hide_interaction_container_requested.emit("second")
+			if not _check_for_pickup():
+				InteractionManager.hide_interaction_container_requested.emit("second")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		InteractionManager.register(self)
-		if is_interactable:
-			_update_hud_container()
 		if show_popup:
 			popup_controller.show_popup()
 		if show_speech_bubble:
 			speech_bubble_controller.show_speech_bubble()
+		InteractionManager.evaluate_highest_priority_interaction()
