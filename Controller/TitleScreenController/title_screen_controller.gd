@@ -4,6 +4,8 @@ class_name MainMenuController extends Node
 @export var quit_game_button: TextureButton
 
 func _ready() -> void:
+	if OS.get_name() == "macOC" or OS.get_name() == "Web":
+		quit_game_button.hide()
 	play_button.pressed.connect(_on_play_button_pressed)
 	quit_game_button.pressed.connect(_on_quit_game_button_pressed)
 	quit_game_button.mouse_entered.connect(_on_quit_game_button_mouse_entered)
