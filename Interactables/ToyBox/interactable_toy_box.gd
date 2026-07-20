@@ -84,7 +84,7 @@ func _update_hud_container(_argument = null):
 				InteractionManager.show_interaction_container_requested.emit("[F] Put Away", "main")
 				InteractionManager.hide_interaction_container_requested.emit("second")
 			else:
-				InteractionManager.show_interaction_container_requested.emit("Wand Required", "main", true)
+				InteractionManager.show_interaction_container_requested.emit("Magic Wand Required", "main", true)
 				if not _check_for_pickup():
 					InteractionManager.hide_interaction_container_requested.emit("second")
 		2:

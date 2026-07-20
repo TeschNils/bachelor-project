@@ -170,7 +170,7 @@ func _apartment_tutorial():
 	
 	InteractionManager.enable_interactable_requested.emit("ToyBox")
 	InteractionManager.enable_interactable_requested.emit("FirefighterTruck")
-	InteractionManager.enable_interactable_requested.emit("Wand")
+	InteractionManager.enable_interactable_requested.emit("MagicWand")
 	InteractionManager.enable_interactable_requested.emit("Castle")
 	InteractionManager.enable_interactable_requested.emit("WoodenSword")
 	InteractionManager.enable_interactable_requested.emit("Dragon")
