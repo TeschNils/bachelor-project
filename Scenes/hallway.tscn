@@ -107,7 +107,7 @@ position = Vector2(-1451, 846)
 from_room = "Hallway"
 to_room = "Childsroom"
 is_interactable = true
-hud_interaction_text = "[F] Enter Nursery"
+hud_interaction_text = "[F] Enter Child's Room"
 
 [node name="HallwayLamp" type="Sprite2D" parent="Background" unique_id=1224546131]
 position = Vector2(-359, 308)
